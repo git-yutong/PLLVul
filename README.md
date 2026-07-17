@@ -11,7 +11,7 @@ The current implementation provides:
 - a dual-branch architecture that combines residual GCN/GGNN message passing with a BiGRU sequence branch;
 - gated fusion of structural and sequential line representations;
 - joint function-level detection and line-level localization;
-- validation-based threshold selection for function F1 and line IoU;
+- validation-based threshold selection for function F1;
 - ranking-oriented evaluation with Top-k accuracy, MAR, MFR, and IFA;
 
 ## Repository structure
