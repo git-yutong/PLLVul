@@ -1,0 +1,32 @@
+{
+  "predictions_csv": "graph_model/20260623_202838/cwe_detection/checkpoint-best-func_f1.predictions.csv",
+  "metrics_csv": "graph_model/20260623_202838/cwe_detection/checkpoint-best-func_f1.cwe_metrics.csv",
+  "test_csv": "Dataset/Big-vul/test.csv",
+  "threshold": 0.9629663825035095,
+  "filter": {
+    "label": 1,
+    "pred": 0,
+    "max_tokens": 300,
+    "exclude_cwe": [
+      "UNKNOWN"
+    ]
+  },
+  "all_fn": 113,
+  "token_limited_fn_known_cwe": 75,
+  "selected_cwes": [
+    "CWE-404",
+    "CWE-19",
+    "CWE-310",
+    "CWE-416",
+    "CWE-399",
+    "CWE-362",
+    "CWE-264",
+    "CWE-20"
+  ],
+  "selected_samples": 16,
+  "outputs": {
+    "all_candidates_csv": "graph_model/20260623_202838/error_analysis_fn_tokens300/all_fn_candidates_token_le_300.csv",
+    "selected_csv": "graph_model/20260623_202838/error_analysis_fn_tokens300/selected_fn_error_analysis.csv",
+    "selected_markdown": "graph_model/20260623_202838/error_analysis_fn_tokens300/selected_fn_error_analysis.md"
+  }
+}

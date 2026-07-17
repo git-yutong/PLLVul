@@ -1,0 +1,1954 @@
+06/23/2026 20:28:38 - INFO - __main__ -   device: cuda:1
+06/23/2026 20:28:38 - INFO - __main__ -   Graph-SG-VUL Line-level Training
+06/23/2026 20:28:38 - INFO - __main__ -   Args: Namespace(train_data_file='./Dataset/Big-vul/train.csv', eval_data_file='./Dataset/Big-vul/val.csv', test_data_file='./Dataset/Big-vul/test.csv', output_dir='./graph_model/', pretrained_model='microsoft/unixcoder-base-nine', hidden_dim=384, num_layers=3, dropout=0.2, train_batch_size=192, eval_batch_size=192, learning_rate=0.0005, weight_decay=0.0, max_grad_norm=1.0, warmup_steps=786, adam_epsilon=1e-08, gradient_accumulation_steps=1, evaluate_during_training=True, block_size=512, seg_num=4, do_train=True, do_test=True, seed=12345, epochs=120, early_stop_number=30, num_workers=4, prefetch_factor=2, use_A1=0, use_A2=0, use_A3=0, gpu_id=1, func_loss_weight=0.2, negative_line_loss_weight=0.5, negative_supervision='topk', line_supervision_loss='joint', consistency_weight=0.03, rank_consistency_weight=2.0, consistency_temperature=0.7, fixed_positive_top_k=6, consistency_start_epoch=1, rank_f1_gate=0.82, early_rank_stop=0, early_rank_check_epoch=5, early_rank_min_top1=0.08, early_rank_max_ifa=9.5, early_rank_min_f1=0.78, eval_checkpoint=None, focal_beta=2.0, device=device(type='cuda', index=1), n_gpu=1)
+06/23/2026 20:28:38 - INFO - __main__ -   Graph ablation setting: A10_A20_A30
+06/23/2026 20:41:22 - INFO - __main__ -   Total training steps: 94320, warmup_steps: 786
+06/23/2026 20:41:22 - INFO - __main__ -   ******** Epoch 1/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 20:43:12 - INFO - __main__ -   Epoch 1 finished. train_loss=0.26464, line_loss=0.20241, func_loss=0.29497, consistency_loss=0.10813, grad_norm_pre_clip=3.93938
+06/23/2026 20:43:16 - INFO - __main__ -       Accuracy            = 0.9809
+06/23/2026 20:43:16 - INFO - __main__ -       Precision           = 0.9479
+06/23/2026 20:43:16 - INFO - __main__ -       Recall              = 0.7116
+06/23/2026 20:43:16 - INFO - __main__ -       F1                  = 0.8129
+06/23/2026 20:43:16 - INFO - __main__ -       IoU                 = 0.1302
+06/23/2026 20:43:16 - INFO - __main__ -       MAR                 = 21.1639
+06/23/2026 20:43:16 - INFO - __main__ -       MFR                 = 16.7695
+06/23/2026 20:43:16 - INFO - __main__ -       IFA                 = 15.7695
+06/23/2026 20:43:16 - INFO - __main__ -       Top_5%_accuracy     = 0.1358
+06/23/2026 20:43:16 - INFO - __main__ -       Top_10%_accuracy    = 0.1935
+06/23/2026 20:43:16 - INFO - __main__ -       Top_1_accuracy      = 0.0962
+06/23/2026 20:43:16 - INFO - __main__ -       Top_3_accuracy      = 0.3089
+06/23/2026 20:43:16 - INFO - __main__ -       Top_5_accuracy      = 0.4663
+06/23/2026 20:43:16 - INFO - __main__ -       Top_10_accuracy     = 0.6286
+06/23/2026 20:43:16 - INFO - __main__ -   New best eval_f1=0.8129, best_func_threshold=0.9893, saved to ./graph_model/20260623_202838/checkpoint-best-func_f1.pt
+06/23/2026 20:43:16 - INFO - __main__ -   ******** Epoch 2/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 20:45:04 - INFO - __main__ -   Epoch 2 finished. train_loss=0.12335, line_loss=0.11318, func_loss=0.04656, consistency_loss=0.02873, grad_norm_pre_clip=0.65147
+06/23/2026 20:45:07 - INFO - __main__ -       Accuracy            = 0.9821
+06/23/2026 20:45:07 - INFO - __main__ -       Precision           = 0.9389
+06/23/2026 20:45:07 - INFO - __main__ -       Recall              = 0.7407
+06/23/2026 20:45:07 - INFO - __main__ -       F1                  = 0.8281
+06/23/2026 20:45:07 - INFO - __main__ -       IoU                 = 0.1172
+06/23/2026 20:45:07 - INFO - __main__ -       MAR                 = 19.1815
+06/23/2026 20:45:07 - INFO - __main__ -       MFR                 = 14.6256
+06/23/2026 20:45:07 - INFO - __main__ -       IFA                 = 13.6256
+06/23/2026 20:45:07 - INFO - __main__ -       Top_5%_accuracy     = 0.2091
+06/23/2026 20:45:07 - INFO - __main__ -       Top_10%_accuracy    = 0.2752
+06/23/2026 20:45:07 - INFO - __main__ -       Top_1_accuracy      = 0.1683
+06/23/2026 20:45:07 - INFO - __main__ -       Top_3_accuracy      = 0.3882
+06/23/2026 20:45:07 - INFO - __main__ -       Top_5_accuracy      = 0.5240
+06/23/2026 20:45:07 - INFO - __main__ -       Top_10_accuracy     = 0.6671
+06/23/2026 20:45:07 - INFO - __main__ -   New best eval_f1=0.8281, best_func_threshold=0.8531, saved to ./graph_model/20260623_202838/checkpoint-best-func_f1.pt
+06/23/2026 20:45:07 - INFO - __main__ -   New best ranking checkpoint under F1>=0.82: IFA=13.6256, Top1=0.1683, F1=0.8281, best_func_threshold=0.8531, saved to ./graph_model/20260623_202838/checkpoint-best-ifa-top1-under-f1.pt
+06/23/2026 20:45:07 - INFO - __main__ -   ******** Epoch 3/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 20:46:56 - INFO - __main__ -   Epoch 3 finished. train_loss=0.11308, line_loss=0.10426, func_loss=0.04170, consistency_loss=0.01617, grad_norm_pre_clip=0.49617
+06/23/2026 20:46:59 - INFO - __main__ -       Accuracy            = 0.9833
+06/23/2026 20:46:59 - INFO - __main__ -       Precision           = 0.9356
+06/23/2026 20:46:59 - INFO - __main__ -       Recall              = 0.7662
+06/23/2026 20:46:59 - INFO - __main__ -       F1                  = 0.8424
+06/23/2026 20:46:59 - INFO - __main__ -       IoU                 = 0.1100
+06/23/2026 20:46:59 - INFO - __main__ -       MAR                 = 18.3854
+06/23/2026 20:46:59 - INFO - __main__ -       MFR                 = 14.0220
+06/23/2026 20:46:59 - INFO - __main__ -       IFA                 = 13.0220
+06/23/2026 20:46:59 - INFO - __main__ -       Top_5%_accuracy     = 0.2608
+06/23/2026 20:46:59 - INFO - __main__ -       Top_10%_accuracy    = 0.3221
+06/23/2026 20:46:59 - INFO - __main__ -       Top_1_accuracy      = 0.1995
+06/23/2026 20:46:59 - INFO - __main__ -       Top_3_accuracy      = 0.4267
+06/23/2026 20:46:59 - INFO - __main__ -       Top_5_accuracy      = 0.5457
+06/23/2026 20:46:59 - INFO - __main__ -       Top_10_accuracy     = 0.6647
+06/23/2026 20:46:59 - INFO - __main__ -   New best eval_f1=0.8424, best_func_threshold=0.6381, saved to ./graph_model/20260623_202838/checkpoint-best-func_f1.pt
+06/23/2026 20:46:59 - INFO - __main__ -   New best ranking checkpoint under F1>=0.82: IFA=13.0220, Top1=0.1995, F1=0.8424, best_func_threshold=0.6381, saved to ./graph_model/20260623_202838/checkpoint-best-ifa-top1-under-f1.pt
+06/23/2026 20:46:59 - INFO - __main__ -   ******** Epoch 4/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 20:48:48 - INFO - __main__ -   Epoch 4 finished. train_loss=0.10323, line_loss=0.09496, func_loss=0.03952, consistency_loss=0.01204, grad_norm_pre_clip=0.43810
+06/23/2026 20:48:51 - INFO - __main__ -       Accuracy            = 0.9848
+06/23/2026 20:48:51 - INFO - __main__ -       Precision           = 0.9542
+06/23/2026 20:48:51 - INFO - __main__ -       Recall              = 0.7771
+06/23/2026 20:48:51 - INFO - __main__ -       F1                  = 0.8566
+06/23/2026 20:48:51 - INFO - __main__ -       IoU                 = 0.1362
+06/23/2026 20:48:51 - INFO - __main__ -       MAR                 = 13.4891
+06/23/2026 20:48:51 - INFO - __main__ -       MFR                 = 9.2012
+06/23/2026 20:48:51 - INFO - __main__ -       IFA                 = 8.2012
+06/23/2026 20:48:51 - INFO - __main__ -       Top_5%_accuracy     = 0.3810
+06/23/2026 20:48:51 - INFO - __main__ -       Top_10%_accuracy    = 0.4543
+06/23/2026 20:48:51 - INFO - __main__ -       Top_1_accuracy      = 0.2945
+06/23/2026 20:48:51 - INFO - __main__ -       Top_3_accuracy      = 0.5373
+06/23/2026 20:48:51 - INFO - __main__ -       Top_5_accuracy      = 0.6611
+06/23/2026 20:48:51 - INFO - __main__ -       Top_10_accuracy     = 0.7776
+06/23/2026 20:48:51 - INFO - __main__ -   New best eval_f1=0.8566, best_func_threshold=0.9973, saved to ./graph_model/20260623_202838/checkpoint-best-func_f1.pt
+06/23/2026 20:48:51 - INFO - __main__ -   New best ranking checkpoint under F1>=0.82: IFA=8.2012, Top1=0.2945, F1=0.8566, best_func_threshold=0.9973, saved to ./graph_model/20260623_202838/checkpoint-best-ifa-top1-under-f1.pt
+06/23/2026 20:48:51 - INFO - __main__ -   ******** Epoch 5/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 20:50:42 - INFO - __main__ -   Epoch 5 finished. train_loss=0.09580, line_loss=0.08785, func_loss=0.03827, consistency_loss=0.00991, grad_norm_pre_clip=0.43396
+06/23/2026 20:50:45 - INFO - __main__ -       Accuracy            = 0.9848
+06/23/2026 20:50:45 - INFO - __main__ -       Precision           = 0.9541
+06/23/2026 20:50:45 - INFO - __main__ -       Recall              = 0.7762
+06/23/2026 20:50:45 - INFO - __main__ -       F1                  = 0.8560
+06/23/2026 20:50:45 - INFO - __main__ -       IoU                 = 0.1283
+06/23/2026 20:50:45 - INFO - __main__ -       MAR                 = 16.8837
+06/23/2026 20:50:45 - INFO - __main__ -       MFR                 = 12.5963
+06/23/2026 20:50:45 - INFO - __main__ -       IFA                 = 11.5963
+06/23/2026 20:50:45 - INFO - __main__ -       Top_5%_accuracy     = 0.2969
+06/23/2026 20:50:45 - INFO - __main__ -       Top_10%_accuracy    = 0.3582
+06/23/2026 20:50:45 - INFO - __main__ -       Top_1_accuracy      = 0.2392
+06/23/2026 20:50:45 - INFO - __main__ -       Top_3_accuracy      = 0.4603
+06/23/2026 20:50:45 - INFO - __main__ -       Top_5_accuracy      = 0.5733
+06/23/2026 20:50:45 - INFO - __main__ -       Top_10_accuracy     = 0.6983
+06/23/2026 20:50:45 - INFO - __main__ -   ******** Epoch 6/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 20:52:34 - INFO - __main__ -   Epoch 6 finished. train_loss=0.08666, line_loss=0.07904, func_loss=0.03659, consistency_loss=0.00991, grad_norm_pre_clip=0.42148
+06/23/2026 20:52:37 - INFO - __main__ -       Accuracy            = 0.9858
+06/23/2026 20:52:37 - INFO - __main__ -       Precision           = 0.9551
+06/23/2026 20:52:37 - INFO - __main__ -       Recall              = 0.7944
+06/23/2026 20:52:37 - INFO - __main__ -       F1                  = 0.8674
+06/23/2026 20:52:37 - INFO - __main__ -       IoU                 = 0.1380
+06/23/2026 20:52:37 - INFO - __main__ -       MAR                 = 17.0442
+06/23/2026 20:52:37 - INFO - __main__ -       MFR                 = 12.6110
+06/23/2026 20:52:37 - INFO - __main__ -       IFA                 = 11.6110
+06/23/2026 20:52:37 - INFO - __main__ -       Top_5%_accuracy     = 0.3389
+06/23/2026 20:52:37 - INFO - __main__ -       Top_10%_accuracy    = 0.4099
+06/23/2026 20:52:37 - INFO - __main__ -       Top_1_accuracy      = 0.2764
+06/23/2026 20:52:37 - INFO - __main__ -       Top_3_accuracy      = 0.5024
+06/23/2026 20:52:37 - INFO - __main__ -       Top_5_accuracy      = 0.5913
+06/23/2026 20:52:37 - INFO - __main__ -       Top_10_accuracy     = 0.7224
+06/23/2026 20:52:37 - INFO - __main__ -   New best eval_f1=0.8674, best_func_threshold=0.9161, saved to ./graph_model/20260623_202838/checkpoint-best-func_f1.pt
+06/23/2026 20:52:37 - INFO - __main__ -   ******** Epoch 7/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 20:54:28 - INFO - __main__ -   Epoch 7 finished. train_loss=0.08091, line_loss=0.07381, func_loss=0.03411, consistency_loss=0.00936, grad_norm_pre_clip=0.40131
+06/23/2026 20:54:31 - INFO - __main__ -       Accuracy            = 0.9858
+06/23/2026 20:54:31 - INFO - __main__ -       Precision           = 0.9612
+06/23/2026 20:54:31 - INFO - __main__ -       Recall              = 0.7880
+06/23/2026 20:54:31 - INFO - __main__ -       F1                  = 0.8660
+06/23/2026 20:54:31 - INFO - __main__ -       IoU                 = 0.1564
+06/23/2026 20:54:31 - INFO - __main__ -       MAR                 = 14.2304
+06/23/2026 20:54:31 - INFO - __main__ -       MFR                 = 10.2683
+06/23/2026 20:54:31 - INFO - __main__ -       IFA                 = 9.2683
+06/23/2026 20:54:31 - INFO - __main__ -       Top_5%_accuracy     = 0.4111
+06/23/2026 20:54:31 - INFO - __main__ -       Top_10%_accuracy    = 0.4940
+06/23/2026 20:54:31 - INFO - __main__ -       Top_1_accuracy      = 0.3498
+06/23/2026 20:54:31 - INFO - __main__ -       Top_3_accuracy      = 0.5577
+06/23/2026 20:54:31 - INFO - __main__ -       Top_5_accuracy      = 0.6478
+06/23/2026 20:54:31 - INFO - __main__ -       Top_10_accuracy     = 0.7608
+06/23/2026 20:54:31 - INFO - __main__ -   ******** Epoch 8/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 20:56:20 - INFO - __main__ -   Epoch 8 finished. train_loss=0.07197, line_loss=0.06567, func_loss=0.03028, consistency_loss=0.00840, grad_norm_pre_clip=0.37162
+06/23/2026 20:56:23 - INFO - __main__ -       Accuracy            = 0.9865
+06/23/2026 20:56:23 - INFO - __main__ -       Precision           = 0.9528
+06/23/2026 20:56:23 - INFO - __main__ -       Recall              = 0.8089
+06/23/2026 20:56:23 - INFO - __main__ -       F1                  = 0.8750
+06/23/2026 20:56:23 - INFO - __main__ -       IoU                 = 0.1443
+06/23/2026 20:56:23 - INFO - __main__ -       MAR                 = 15.7858
+06/23/2026 20:56:23 - INFO - __main__ -       MFR                 = 11.3817
+06/23/2026 20:56:23 - INFO - __main__ -       IFA                 = 10.3817
+06/23/2026 20:56:23 - INFO - __main__ -       Top_5%_accuracy     = 0.3462
+06/23/2026 20:56:23 - INFO - __main__ -       Top_10%_accuracy    = 0.4327
+06/23/2026 20:56:23 - INFO - __main__ -       Top_1_accuracy      = 0.2812
+06/23/2026 20:56:23 - INFO - __main__ -       Top_3_accuracy      = 0.5168
+06/23/2026 20:56:23 - INFO - __main__ -       Top_5_accuracy      = 0.6022
+06/23/2026 20:56:23 - INFO - __main__ -       Top_10_accuracy     = 0.7308
+06/23/2026 20:56:23 - INFO - __main__ -   New best eval_f1=0.8750, best_func_threshold=0.8281, saved to ./graph_model/20260623_202838/checkpoint-best-func_f1.pt
+06/23/2026 20:56:23 - INFO - __main__ -   ******** Epoch 9/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 20:58:15 - INFO - __main__ -   Epoch 9 finished. train_loss=0.06790, line_loss=0.06173, func_loss=0.02973, consistency_loss=0.00735, grad_norm_pre_clip=0.36316
+06/23/2026 20:58:18 - INFO - __main__ -       Accuracy            = 0.9863
+06/23/2026 20:58:18 - INFO - __main__ -       Precision           = 0.9615
+06/23/2026 20:58:18 - INFO - __main__ -       Recall              = 0.7962
+06/23/2026 20:58:18 - INFO - __main__ -       F1                  = 0.8711
+06/23/2026 20:58:18 - INFO - __main__ -       IoU                 = 0.1761
+06/23/2026 20:58:18 - INFO - __main__ -       MAR                 = 17.0402
+06/23/2026 20:58:18 - INFO - __main__ -       MFR                 = 12.5768
+06/23/2026 20:58:18 - INFO - __main__ -       IFA                 = 11.5768
+06/23/2026 20:58:18 - INFO - __main__ -       Top_5%_accuracy     = 0.3654
+06/23/2026 20:58:18 - INFO - __main__ -       Top_10%_accuracy    = 0.4231
+06/23/2026 20:58:18 - INFO - __main__ -       Top_1_accuracy      = 0.3005
+06/23/2026 20:58:18 - INFO - __main__ -       Top_3_accuracy      = 0.5204
+06/23/2026 20:58:18 - INFO - __main__ -       Top_5_accuracy      = 0.6034
+06/23/2026 20:58:18 - INFO - __main__ -       Top_10_accuracy     = 0.7212
+06/23/2026 20:58:18 - INFO - __main__ -   ******** Epoch 10/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:00:09 - INFO - __main__ -   Epoch 10 finished. train_loss=0.06277, line_loss=0.05715, func_loss=0.02697, consistency_loss=0.00739, grad_norm_pre_clip=0.34585
+06/23/2026 21:00:12 - INFO - __main__ -       Accuracy            = 0.9880
+06/23/2026 21:00:12 - INFO - __main__ -       Precision           = 0.9284
+06/23/2026 21:00:12 - INFO - __main__ -       Recall              = 0.8608
+06/23/2026 21:00:12 - INFO - __main__ -       F1                  = 0.8933
+06/23/2026 21:00:12 - INFO - __main__ -       IoU                 = 0.1650
+06/23/2026 21:00:12 - INFO - __main__ -       MAR                 = 18.1613
+06/23/2026 21:00:12 - INFO - __main__ -       MFR                 = 13.6354
+06/23/2026 21:00:12 - INFO - __main__ -       IFA                 = 12.6354
+06/23/2026 21:00:12 - INFO - __main__ -       Top_5%_accuracy     = 0.3077
+06/23/2026 21:00:12 - INFO - __main__ -       Top_10%_accuracy    = 0.3726
+06/23/2026 21:00:12 - INFO - __main__ -       Top_1_accuracy      = 0.2524
+06/23/2026 21:00:12 - INFO - __main__ -       Top_3_accuracy      = 0.4531
+06/23/2026 21:00:12 - INFO - __main__ -       Top_5_accuracy      = 0.5493
+06/23/2026 21:00:12 - INFO - __main__ -       Top_10_accuracy     = 0.6923
+06/23/2026 21:00:13 - INFO - __main__ -   New best eval_f1=0.8933, best_func_threshold=0.9097, saved to ./graph_model/20260623_202838/checkpoint-best-func_f1.pt
+06/23/2026 21:00:13 - INFO - __main__ -   ******** Epoch 11/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:02:02 - INFO - __main__ -   Epoch 11 finished. train_loss=0.05920, line_loss=0.05358, func_loss=0.02714, consistency_loss=0.00671, grad_norm_pre_clip=0.34807
+06/23/2026 21:02:05 - INFO - __main__ -       Accuracy            = 0.9882
+06/23/2026 21:02:05 - INFO - __main__ -       Precision           = 0.9640
+06/23/2026 21:02:05 - INFO - __main__ -       Recall              = 0.8289
+06/23/2026 21:02:05 - INFO - __main__ -       F1                  = 0.8914
+06/23/2026 21:02:05 - INFO - __main__ -       IoU                 = 0.1589
+06/23/2026 21:02:05 - INFO - __main__ -       MAR                 = 18.4587
+06/23/2026 21:02:05 - INFO - __main__ -       MFR                 = 13.8232
+06/23/2026 21:02:05 - INFO - __main__ -       IFA                 = 12.8232
+06/23/2026 21:02:05 - INFO - __main__ -       Top_5%_accuracy     = 0.2572
+06/23/2026 21:02:05 - INFO - __main__ -       Top_10%_accuracy    = 0.3185
+06/23/2026 21:02:05 - INFO - __main__ -       Top_1_accuracy      = 0.2175
+06/23/2026 21:02:05 - INFO - __main__ -       Top_3_accuracy      = 0.4219
+06/23/2026 21:02:05 - INFO - __main__ -       Top_5_accuracy      = 0.5204
+06/23/2026 21:02:05 - INFO - __main__ -       Top_10_accuracy     = 0.6719
+06/23/2026 21:02:05 - INFO - __main__ -   ******** Epoch 12/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:03:55 - INFO - __main__ -   Epoch 12 finished. train_loss=0.05305, line_loss=0.04838, func_loss=0.02229, consistency_loss=0.00714, grad_norm_pre_clip=0.31244
+06/23/2026 21:03:58 - INFO - __main__ -       Accuracy            = 0.9872
+06/23/2026 21:03:58 - INFO - __main__ -       Precision           = 0.9441
+06/23/2026 21:03:58 - INFO - __main__ -       Recall              = 0.8298
+06/23/2026 21:03:58 - INFO - __main__ -       F1                  = 0.8833
+06/23/2026 21:03:58 - INFO - __main__ -       IoU                 = 0.1888
+06/23/2026 21:03:58 - INFO - __main__ -       MAR                 = 17.9438
+06/23/2026 21:03:58 - INFO - __main__ -       MFR                 = 13.2256
+06/23/2026 21:03:58 - INFO - __main__ -       IFA                 = 12.2256
+06/23/2026 21:03:58 - INFO - __main__ -       Top_5%_accuracy     = 0.2993
+06/23/2026 21:03:58 - INFO - __main__ -       Top_10%_accuracy    = 0.3594
+06/23/2026 21:03:58 - INFO - __main__ -       Top_1_accuracy      = 0.2452
+06/23/2026 21:03:58 - INFO - __main__ -       Top_3_accuracy      = 0.4423
+06/23/2026 21:03:58 - INFO - __main__ -       Top_5_accuracy      = 0.5373
+06/23/2026 21:03:58 - INFO - __main__ -       Top_10_accuracy     = 0.6947
+06/23/2026 21:03:58 - INFO - __main__ -   ******** Epoch 13/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:05:47 - INFO - __main__ -   Epoch 13 finished. train_loss=0.05132, line_loss=0.04663, func_loss=0.02243, consistency_loss=0.00679, grad_norm_pre_clip=0.31691
+06/23/2026 21:05:50 - INFO - __main__ -       Accuracy            = 0.9887
+06/23/2026 21:05:50 - INFO - __main__ -       Precision           = 0.9377
+06/23/2026 21:05:50 - INFO - __main__ -       Recall              = 0.8635
+06/23/2026 21:05:50 - INFO - __main__ -       F1                  = 0.8991
+06/23/2026 21:05:50 - INFO - __main__ -       IoU                 = 0.1606
+06/23/2026 21:05:50 - INFO - __main__ -       MAR                 = 18.4787
+06/23/2026 21:05:50 - INFO - __main__ -       MFR                 = 13.7915
+06/23/2026 21:05:50 - INFO - __main__ -       IFA                 = 12.7915
+06/23/2026 21:05:50 - INFO - __main__ -       Top_5%_accuracy     = 0.2716
+06/23/2026 21:05:50 - INFO - __main__ -       Top_10%_accuracy    = 0.3305
+06/23/2026 21:05:50 - INFO - __main__ -       Top_1_accuracy      = 0.2188
+06/23/2026 21:05:50 - INFO - __main__ -       Top_3_accuracy      = 0.4399
+06/23/2026 21:05:50 - INFO - __main__ -       Top_5_accuracy      = 0.5385
+06/23/2026 21:05:50 - INFO - __main__ -       Top_10_accuracy     = 0.6743
+06/23/2026 21:05:50 - INFO - __main__ -   New best eval_f1=0.8991, best_func_threshold=0.7828, saved to ./graph_model/20260623_202838/checkpoint-best-func_f1.pt
+06/23/2026 21:05:50 - INFO - __main__ -   ******** Epoch 14/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:07:40 - INFO - __main__ -   Epoch 14 finished. train_loss=0.04878, line_loss=0.04416, func_loss=0.02212, consistency_loss=0.00646, grad_norm_pre_clip=0.31569
+06/23/2026 21:07:42 - INFO - __main__ -       Accuracy            = 0.9897
+06/23/2026 21:07:42 - INFO - __main__ -       Precision           = 0.9547
+06/23/2026 21:07:42 - INFO - __main__ -       Recall              = 0.8635
+06/23/2026 21:07:42 - INFO - __main__ -       F1                  = 0.9068
+06/23/2026 21:07:42 - INFO - __main__ -       IoU                 = 0.1632
+06/23/2026 21:07:42 - INFO - __main__ -       MAR                 = 18.9383
+06/23/2026 21:07:42 - INFO - __main__ -       MFR                 = 14.3683
+06/23/2026 21:07:42 - INFO - __main__ -       IFA                 = 13.3683
+06/23/2026 21:07:42 - INFO - __main__ -       Top_5%_accuracy     = 0.2644
+06/23/2026 21:07:42 - INFO - __main__ -       Top_10%_accuracy    = 0.3233
+06/23/2026 21:07:42 - INFO - __main__ -       Top_1_accuracy      = 0.2151
+06/23/2026 21:07:42 - INFO - __main__ -       Top_3_accuracy      = 0.4171
+06/23/2026 21:07:42 - INFO - __main__ -       Top_5_accuracy      = 0.5312
+06/23/2026 21:07:42 - INFO - __main__ -       Top_10_accuracy     = 0.6803
+06/23/2026 21:07:42 - INFO - __main__ -   New best eval_f1=0.9068, best_func_threshold=0.9405, saved to ./graph_model/20260623_202838/checkpoint-best-func_f1.pt
+06/23/2026 21:07:42 - INFO - __main__ -   ******** Epoch 15/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:09:32 - INFO - __main__ -   Epoch 15 finished. train_loss=0.04497, line_loss=0.04077, func_loss=0.02003, consistency_loss=0.00627, grad_norm_pre_clip=0.30326
+06/23/2026 21:09:35 - INFO - __main__ -       Accuracy            = 0.9890
+06/23/2026 21:09:35 - INFO - __main__ -       Precision           = 0.9551
+06/23/2026 21:09:35 - INFO - __main__ -       Recall              = 0.8508
+06/23/2026 21:09:35 - INFO - __main__ -       F1                  = 0.8999
+06/23/2026 21:09:35 - INFO - __main__ -       IoU                 = 0.1622
+06/23/2026 21:09:35 - INFO - __main__ -       MAR                 = 18.5437
+06/23/2026 21:09:35 - INFO - __main__ -       MFR                 = 14.1024
+06/23/2026 21:09:35 - INFO - __main__ -       IFA                 = 13.1024
+06/23/2026 21:09:35 - INFO - __main__ -       Top_5%_accuracy     = 0.3077
+06/23/2026 21:09:35 - INFO - __main__ -       Top_10%_accuracy    = 0.3630
+06/23/2026 21:09:35 - INFO - __main__ -       Top_1_accuracy      = 0.2548
+06/23/2026 21:09:35 - INFO - __main__ -       Top_3_accuracy      = 0.4579
+06/23/2026 21:09:35 - INFO - __main__ -       Top_5_accuracy      = 0.5541
+06/23/2026 21:09:35 - INFO - __main__ -       Top_10_accuracy     = 0.6851
+06/23/2026 21:09:35 - INFO - __main__ -   ******** Epoch 16/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:11:25 - INFO - __main__ -   Epoch 16 finished. train_loss=0.04043, line_loss=0.03665, func_loss=0.01789, consistency_loss=0.00676, grad_norm_pre_clip=0.28638
+06/23/2026 21:11:28 - INFO - __main__ -       Accuracy            = 0.9893
+06/23/2026 21:11:28 - INFO - __main__ -       Precision           = 0.9526
+06/23/2026 21:11:28 - INFO - __main__ -       Recall              = 0.8599
+06/23/2026 21:11:28 - INFO - __main__ -       F1                  = 0.9039
+06/23/2026 21:11:28 - INFO - __main__ -       IoU                 = 0.1669
+06/23/2026 21:11:28 - INFO - __main__ -       MAR                 = 18.0286
+06/23/2026 21:11:28 - INFO - __main__ -       MFR                 = 13.5256
+06/23/2026 21:11:28 - INFO - __main__ -       IFA                 = 12.5256
+06/23/2026 21:11:28 - INFO - __main__ -       Top_5%_accuracy     = 0.2800
+06/23/2026 21:11:28 - INFO - __main__ -       Top_10%_accuracy    = 0.3413
+06/23/2026 21:11:28 - INFO - __main__ -       Top_1_accuracy      = 0.2296
+06/23/2026 21:11:28 - INFO - __main__ -       Top_3_accuracy      = 0.4495
+06/23/2026 21:11:28 - INFO - __main__ -       Top_5_accuracy      = 0.5385
+06/23/2026 21:11:28 - INFO - __main__ -       Top_10_accuracy     = 0.6791
+06/23/2026 21:11:28 - INFO - __main__ -   ******** Epoch 17/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:13:18 - INFO - __main__ -   Epoch 17 finished. train_loss=0.03848, line_loss=0.03492, func_loss=0.01684, consistency_loss=0.00659, grad_norm_pre_clip=0.28401
+06/23/2026 21:13:21 - INFO - __main__ -       Accuracy            = 0.9890
+06/23/2026 21:13:21 - INFO - __main__ -       Precision           = 0.9607
+06/23/2026 21:13:21 - INFO - __main__ -       Recall              = 0.8453
+06/23/2026 21:13:21 - INFO - __main__ -       F1                  = 0.8993
+06/23/2026 21:13:21 - INFO - __main__ -       IoU                 = 0.1661
+06/23/2026 21:13:21 - INFO - __main__ -       MAR                 = 18.0047
+06/23/2026 21:13:21 - INFO - __main__ -       MFR                 = 13.4585
+06/23/2026 21:13:21 - INFO - __main__ -       IFA                 = 12.4585
+06/23/2026 21:13:21 - INFO - __main__ -       Top_5%_accuracy     = 0.2825
+06/23/2026 21:13:21 - INFO - __main__ -       Top_10%_accuracy    = 0.3546
+06/23/2026 21:13:21 - INFO - __main__ -       Top_1_accuracy      = 0.2332
+06/23/2026 21:13:21 - INFO - __main__ -       Top_3_accuracy      = 0.4351
+06/23/2026 21:13:21 - INFO - __main__ -       Top_5_accuracy      = 0.5337
+06/23/2026 21:13:21 - INFO - __main__ -       Top_10_accuracy     = 0.6743
+06/23/2026 21:13:21 - INFO - __main__ -   ******** Epoch 18/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:15:10 - INFO - __main__ -   Epoch 18 finished. train_loss=0.03669, line_loss=0.03330, func_loss=0.01608, consistency_loss=0.00584, grad_norm_pre_clip=0.27494
+06/23/2026 21:15:13 - INFO - __main__ -       Accuracy            = 0.9906
+06/23/2026 21:15:13 - INFO - __main__ -       Precision           = 0.9713
+06/23/2026 21:15:13 - INFO - __main__ -       Recall              = 0.8635
+06/23/2026 21:15:13 - INFO - __main__ -       F1                  = 0.9143
+06/23/2026 21:15:13 - INFO - __main__ -       IoU                 = 0.1725
+06/23/2026 21:15:13 - INFO - __main__ -       MAR                 = 17.8163
+06/23/2026 21:15:13 - INFO - __main__ -       MFR                 = 13.4195
+06/23/2026 21:15:13 - INFO - __main__ -       IFA                 = 12.4195
+06/23/2026 21:15:13 - INFO - __main__ -       Top_5%_accuracy     = 0.2716
+06/23/2026 21:15:13 - INFO - __main__ -       Top_10%_accuracy    = 0.3293
+06/23/2026 21:15:13 - INFO - __main__ -       Top_1_accuracy      = 0.2188
+06/23/2026 21:15:13 - INFO - __main__ -       Top_3_accuracy      = 0.4219
+06/23/2026 21:15:13 - INFO - __main__ -       Top_5_accuracy      = 0.5204
+06/23/2026 21:15:13 - INFO - __main__ -       Top_10_accuracy     = 0.6779
+06/23/2026 21:15:13 - INFO - __main__ -   New best eval_f1=0.9143, best_func_threshold=0.9511, saved to ./graph_model/20260623_202838/checkpoint-best-func_f1.pt
+06/23/2026 21:15:13 - INFO - __main__ -   ******** Epoch 19/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:17:02 - INFO - __main__ -   Epoch 19 finished. train_loss=0.03285, line_loss=0.02975, func_loss=0.01465, consistency_loss=0.00556, grad_norm_pre_clip=0.25748
+06/23/2026 21:17:05 - INFO - __main__ -       Accuracy            = 0.9899
+06/23/2026 21:17:05 - INFO - __main__ -       Precision           = 0.9504
+06/23/2026 21:17:05 - INFO - __main__ -       Recall              = 0.8717
+06/23/2026 21:17:05 - INFO - __main__ -       F1                  = 0.9093
+06/23/2026 21:17:05 - INFO - __main__ -       IoU                 = 0.1780
+06/23/2026 21:17:05 - INFO - __main__ -       MAR                 = 18.0319
+06/23/2026 21:17:05 - INFO - __main__ -       MFR                 = 13.6500
+06/23/2026 21:17:05 - INFO - __main__ -       IFA                 = 12.6500
+06/23/2026 21:17:05 - INFO - __main__ -       Top_5%_accuracy     = 0.2668
+06/23/2026 21:17:05 - INFO - __main__ -       Top_10%_accuracy    = 0.3245
+06/23/2026 21:17:05 - INFO - __main__ -       Top_1_accuracy      = 0.2163
+06/23/2026 21:17:05 - INFO - __main__ -       Top_3_accuracy      = 0.4231
+06/23/2026 21:17:05 - INFO - __main__ -       Top_5_accuracy      = 0.5072
+06/23/2026 21:17:05 - INFO - __main__ -       Top_10_accuracy     = 0.6659
+06/23/2026 21:17:05 - INFO - __main__ -   ******** Epoch 20/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:18:55 - INFO - __main__ -   Epoch 20 finished. train_loss=0.03305, line_loss=0.02993, func_loss=0.01475, consistency_loss=0.00553, grad_norm_pre_clip=0.26267
+06/23/2026 21:18:58 - INFO - __main__ -       Accuracy            = 0.9900
+06/23/2026 21:18:58 - INFO - __main__ -       Precision           = 0.9550
+06/23/2026 21:18:58 - INFO - __main__ -       Recall              = 0.8690
+06/23/2026 21:18:58 - INFO - __main__ -       F1                  = 0.9100
+06/23/2026 21:18:58 - INFO - __main__ -       IoU                 = 0.1738
+06/23/2026 21:18:58 - INFO - __main__ -       MAR                 = 17.6218
+06/23/2026 21:18:58 - INFO - __main__ -       MFR                 = 13.3634
+06/23/2026 21:18:58 - INFO - __main__ -       IFA                 = 12.3634
+06/23/2026 21:18:58 - INFO - __main__ -       Top_5%_accuracy     = 0.3041
+06/23/2026 21:18:58 - INFO - __main__ -       Top_10%_accuracy    = 0.3678
+06/23/2026 21:18:58 - INFO - __main__ -       Top_1_accuracy      = 0.2524
+06/23/2026 21:18:58 - INFO - __main__ -       Top_3_accuracy      = 0.4255
+06/23/2026 21:18:58 - INFO - __main__ -       Top_5_accuracy      = 0.5252
+06/23/2026 21:18:58 - INFO - __main__ -       Top_10_accuracy     = 0.6755
+06/23/2026 21:18:58 - INFO - __main__ -   ******** Epoch 21/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:20:49 - INFO - __main__ -   Epoch 21 finished. train_loss=0.03002, line_loss=0.02729, func_loss=0.01287, consistency_loss=0.00510, grad_norm_pre_clip=0.24558
+06/23/2026 21:20:52 - INFO - __main__ -       Accuracy            = 0.9905
+06/23/2026 21:20:52 - INFO - __main__ -       Precision           = 0.9501
+06/23/2026 21:20:52 - INFO - __main__ -       Recall              = 0.8835
+06/23/2026 21:20:52 - INFO - __main__ -       F1                  = 0.9156
+06/23/2026 21:20:52 - INFO - __main__ -       IoU                 = 0.1733
+06/23/2026 21:20:52 - INFO - __main__ -       MAR                 = 17.3936
+06/23/2026 21:20:52 - INFO - __main__ -       MFR                 = 13.2622
+06/23/2026 21:20:52 - INFO - __main__ -       IFA                 = 12.2622
+06/23/2026 21:20:52 - INFO - __main__ -       Top_5%_accuracy     = 0.2897
+06/23/2026 21:20:52 - INFO - __main__ -       Top_10%_accuracy    = 0.3510
+06/23/2026 21:20:52 - INFO - __main__ -       Top_1_accuracy      = 0.2452
+06/23/2026 21:20:52 - INFO - __main__ -       Top_3_accuracy      = 0.4291
+06/23/2026 21:20:52 - INFO - __main__ -       Top_5_accuracy      = 0.5288
+06/23/2026 21:20:52 - INFO - __main__ -       Top_10_accuracy     = 0.6803
+06/23/2026 21:20:52 - INFO - __main__ -   New best eval_f1=0.9156, best_func_threshold=0.8797, saved to ./graph_model/20260623_202838/checkpoint-best-func_f1.pt
+06/23/2026 21:20:52 - INFO - __main__ -   ******** Epoch 22/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:22:39 - INFO - __main__ -   Epoch 22 finished. train_loss=0.02688, line_loss=0.02441, func_loss=0.01152, consistency_loss=0.00533, grad_norm_pre_clip=0.22811
+06/23/2026 21:22:42 - INFO - __main__ -       Accuracy            = 0.9897
+06/23/2026 21:22:42 - INFO - __main__ -       Precision           = 0.9338
+06/23/2026 21:22:42 - INFO - __main__ -       Recall              = 0.8854
+06/23/2026 21:22:42 - INFO - __main__ -       F1                  = 0.9089
+06/23/2026 21:22:42 - INFO - __main__ -       IoU                 = 0.1839
+06/23/2026 21:22:42 - INFO - __main__ -       MAR                 = 17.7213
+06/23/2026 21:22:42 - INFO - __main__ -       MFR                 = 13.6061
+06/23/2026 21:22:42 - INFO - __main__ -       IFA                 = 12.6061
+06/23/2026 21:22:42 - INFO - __main__ -       Top_5%_accuracy     = 0.2921
+06/23/2026 21:22:42 - INFO - __main__ -       Top_10%_accuracy    = 0.3558
+06/23/2026 21:22:42 - INFO - __main__ -       Top_1_accuracy      = 0.2488
+06/23/2026 21:22:42 - INFO - __main__ -       Top_3_accuracy      = 0.4363
+06/23/2026 21:22:42 - INFO - __main__ -       Top_5_accuracy      = 0.5240
+06/23/2026 21:22:42 - INFO - __main__ -       Top_10_accuracy     = 0.6695
+06/23/2026 21:22:42 - INFO - __main__ -   ******** Epoch 23/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:24:33 - INFO - __main__ -   Epoch 23 finished. train_loss=0.02736, line_loss=0.02492, func_loss=0.01149, consistency_loss=0.00480, grad_norm_pre_clip=0.24278
+06/23/2026 21:24:36 - INFO - __main__ -       Accuracy            = 0.9904
+06/23/2026 21:24:36 - INFO - __main__ -       Precision           = 0.9655
+06/23/2026 21:24:36 - INFO - __main__ -       Recall              = 0.8662
+06/23/2026 21:24:36 - INFO - __main__ -       F1                  = 0.9132
+06/23/2026 21:24:36 - INFO - __main__ -       IoU                 = 0.1769
+06/23/2026 21:24:36 - INFO - __main__ -       MAR                 = 18.1425
+06/23/2026 21:24:36 - INFO - __main__ -       MFR                 = 13.8854
+06/23/2026 21:24:36 - INFO - __main__ -       IFA                 = 12.8854
+06/23/2026 21:24:36 - INFO - __main__ -       Top_5%_accuracy     = 0.2668
+06/23/2026 21:24:36 - INFO - __main__ -       Top_10%_accuracy    = 0.3209
+06/23/2026 21:24:36 - INFO - __main__ -       Top_1_accuracy      = 0.2163
+06/23/2026 21:24:36 - INFO - __main__ -       Top_3_accuracy      = 0.3978
+06/23/2026 21:24:36 - INFO - __main__ -       Top_5_accuracy      = 0.5000
+06/23/2026 21:24:36 - INFO - __main__ -       Top_10_accuracy     = 0.6611
+06/23/2026 21:24:36 - INFO - __main__ -   ******** Epoch 24/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:26:26 - INFO - __main__ -   Epoch 24 finished. train_loss=0.02614, line_loss=0.02370, func_loss=0.01151, consistency_loss=0.00467, grad_norm_pre_clip=0.23989
+06/23/2026 21:26:29 - INFO - __main__ -       Accuracy            = 0.9905
+06/23/2026 21:26:29 - INFO - __main__ -       Precision           = 0.9448
+06/23/2026 21:26:29 - INFO - __main__ -       Recall              = 0.8881
+06/23/2026 21:26:29 - INFO - __main__ -       F1                  = 0.9156
+06/23/2026 21:26:29 - INFO - __main__ -       IoU                 = 0.1807
+06/23/2026 21:26:29 - INFO - __main__ -       MAR                 = 17.4421
+06/23/2026 21:26:29 - INFO - __main__ -       MFR                 = 13.2000
+06/23/2026 21:26:29 - INFO - __main__ -       IFA                 = 12.2000
+06/23/2026 21:26:29 - INFO - __main__ -       Top_5%_accuracy     = 0.3125
+06/23/2026 21:26:29 - INFO - __main__ -       Top_10%_accuracy    = 0.3714
+06/23/2026 21:26:29 - INFO - __main__ -       Top_1_accuracy      = 0.2584
+06/23/2026 21:26:29 - INFO - __main__ -       Top_3_accuracy      = 0.4507
+06/23/2026 21:26:29 - INFO - __main__ -       Top_5_accuracy      = 0.5385
+06/23/2026 21:26:29 - INFO - __main__ -       Top_10_accuracy     = 0.6647
+06/23/2026 21:26:29 - INFO - __main__ -   ******** Epoch 25/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:28:19 - INFO - __main__ -   Epoch 25 finished. train_loss=0.02423, line_loss=0.02190, func_loss=0.01100, consistency_loss=0.00439, grad_norm_pre_clip=0.23463
+06/23/2026 21:28:22 - INFO - __main__ -       Accuracy            = 0.9895
+06/23/2026 21:28:22 - INFO - __main__ -       Precision           = 0.9438
+06/23/2026 21:28:22 - INFO - __main__ -       Recall              = 0.8717
+06/23/2026 21:28:22 - INFO - __main__ -       F1                  = 0.9063
+06/23/2026 21:28:22 - INFO - __main__ -       IoU                 = 0.1779
+06/23/2026 21:28:22 - INFO - __main__ -       MAR                 = 18.0175
+06/23/2026 21:28:22 - INFO - __main__ -       MFR                 = 13.9000
+06/23/2026 21:28:22 - INFO - __main__ -       IFA                 = 12.9000
+06/23/2026 21:28:22 - INFO - __main__ -       Top_5%_accuracy     = 0.2837
+06/23/2026 21:28:22 - INFO - __main__ -       Top_10%_accuracy    = 0.3401
+06/23/2026 21:28:22 - INFO - __main__ -       Top_1_accuracy      = 0.2404
+06/23/2026 21:28:22 - INFO - __main__ -       Top_3_accuracy      = 0.4387
+06/23/2026 21:28:22 - INFO - __main__ -       Top_5_accuracy      = 0.5228
+06/23/2026 21:28:22 - INFO - __main__ -       Top_10_accuracy     = 0.6683
+06/23/2026 21:28:22 - INFO - __main__ -   ******** Epoch 26/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:30:10 - INFO - __main__ -   Epoch 26 finished. train_loss=0.02100, line_loss=0.01890, func_loss=0.00987, consistency_loss=0.00416, grad_norm_pre_clip=0.20753
+06/23/2026 21:30:13 - INFO - __main__ -       Accuracy            = 0.9901
+06/23/2026 21:30:13 - INFO - __main__ -       Precision           = 0.9411
+06/23/2026 21:30:13 - INFO - __main__ -       Recall              = 0.8863
+06/23/2026 21:30:13 - INFO - __main__ -       F1                  = 0.9128
+06/23/2026 21:30:13 - INFO - __main__ -       IoU                 = 0.1817
+06/23/2026 21:30:13 - INFO - __main__ -       MAR                 = 18.4935
+06/23/2026 21:30:13 - INFO - __main__ -       MFR                 = 14.2402
+06/23/2026 21:30:13 - INFO - __main__ -       IFA                 = 13.2402
+06/23/2026 21:30:13 - INFO - __main__ -       Top_5%_accuracy     = 0.2861
+06/23/2026 21:30:13 - INFO - __main__ -       Top_10%_accuracy    = 0.3413
+06/23/2026 21:30:13 - INFO - __main__ -       Top_1_accuracy      = 0.2380
+06/23/2026 21:30:13 - INFO - __main__ -       Top_3_accuracy      = 0.4243
+06/23/2026 21:30:13 - INFO - __main__ -       Top_5_accuracy      = 0.5084
+06/23/2026 21:30:13 - INFO - __main__ -       Top_10_accuracy     = 0.6550
+06/23/2026 21:30:13 - INFO - __main__ -   ******** Epoch 27/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:32:03 - INFO - __main__ -   Epoch 27 finished. train_loss=0.02122, line_loss=0.01917, func_loss=0.00966, consistency_loss=0.00383, grad_norm_pre_clip=0.22302
+06/23/2026 21:32:06 - INFO - __main__ -       Accuracy            = 0.9894
+06/23/2026 21:32:06 - INFO - __main__ -       Precision           = 0.9446
+06/23/2026 21:32:06 - INFO - __main__ -       Recall              = 0.8690
+06/23/2026 21:32:06 - INFO - __main__ -       F1                  = 0.9052
+06/23/2026 21:32:06 - INFO - __main__ -       IoU                 = 0.1694
+06/23/2026 21:32:06 - INFO - __main__ -       MAR                 = 18.6394
+06/23/2026 21:32:06 - INFO - __main__ -       MFR                 = 14.4463
+06/23/2026 21:32:06 - INFO - __main__ -       IFA                 = 13.4463
+06/23/2026 21:32:06 - INFO - __main__ -       Top_5%_accuracy     = 0.2668
+06/23/2026 21:32:06 - INFO - __main__ -       Top_10%_accuracy    = 0.3245
+06/23/2026 21:32:06 - INFO - __main__ -       Top_1_accuracy      = 0.2224
+06/23/2026 21:32:06 - INFO - __main__ -       Top_3_accuracy      = 0.3954
+06/23/2026 21:32:06 - INFO - __main__ -       Top_5_accuracy      = 0.4928
+06/23/2026 21:32:06 - INFO - __main__ -       Top_10_accuracy     = 0.6562
+06/23/2026 21:32:06 - INFO - __main__ -   ******** Epoch 28/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:33:56 - INFO - __main__ -   Epoch 28 finished. train_loss=0.02096, line_loss=0.01882, func_loss=0.01007, consistency_loss=0.00391, grad_norm_pre_clip=0.23016
+06/23/2026 21:33:59 - INFO - __main__ -       Accuracy            = 0.9903
+06/23/2026 21:33:59 - INFO - __main__ -       Precision           = 0.9508
+06/23/2026 21:33:59 - INFO - __main__ -       Recall              = 0.8799
+06/23/2026 21:33:59 - INFO - __main__ -       F1                  = 0.9140
+06/23/2026 21:33:59 - INFO - __main__ -       IoU                 = 0.1833
+06/23/2026 21:33:59 - INFO - __main__ -       MAR                 = 17.7428
+06/23/2026 21:33:59 - INFO - __main__ -       MFR                 = 13.6512
+06/23/2026 21:33:59 - INFO - __main__ -       IFA                 = 12.6512
+06/23/2026 21:33:59 - INFO - __main__ -       Top_5%_accuracy     = 0.2861
+06/23/2026 21:33:59 - INFO - __main__ -       Top_10%_accuracy    = 0.3462
+06/23/2026 21:33:59 - INFO - __main__ -       Top_1_accuracy      = 0.2296
+06/23/2026 21:33:59 - INFO - __main__ -       Top_3_accuracy      = 0.4147
+06/23/2026 21:33:59 - INFO - __main__ -       Top_5_accuracy      = 0.5156
+06/23/2026 21:33:59 - INFO - __main__ -       Top_10_accuracy     = 0.6719
+06/23/2026 21:33:59 - INFO - __main__ -   ******** Epoch 29/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:35:50 - INFO - __main__ -   Epoch 29 finished. train_loss=0.01838, line_loss=0.01650, func_loss=0.00882, consistency_loss=0.00388, grad_norm_pre_clip=0.20493
+06/23/2026 21:35:53 - INFO - __main__ -       Accuracy            = 0.9894
+06/23/2026 21:35:53 - INFO - __main__ -       Precision           = 0.9611
+06/23/2026 21:35:53 - INFO - __main__ -       Recall              = 0.8535
+06/23/2026 21:35:53 - INFO - __main__ -       F1                  = 0.9041
+06/23/2026 21:35:53 - INFO - __main__ -       IoU                 = 0.1814
+06/23/2026 21:35:53 - INFO - __main__ -       MAR                 = 18.4489
+06/23/2026 21:35:53 - INFO - __main__ -       MFR                 = 14.3963
+06/23/2026 21:35:53 - INFO - __main__ -       IFA                 = 13.3963
+06/23/2026 21:35:53 - INFO - __main__ -       Top_5%_accuracy     = 0.2668
+06/23/2026 21:35:53 - INFO - __main__ -       Top_10%_accuracy    = 0.3245
+06/23/2026 21:35:53 - INFO - __main__ -       Top_1_accuracy      = 0.2151
+06/23/2026 21:35:53 - INFO - __main__ -       Top_3_accuracy      = 0.4050
+06/23/2026 21:35:53 - INFO - __main__ -       Top_5_accuracy      = 0.4880
+06/23/2026 21:35:53 - INFO - __main__ -       Top_10_accuracy     = 0.6611
+06/23/2026 21:35:53 - INFO - __main__ -   ******** Epoch 30/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:37:43 - INFO - __main__ -   Epoch 30 finished. train_loss=0.01909, line_loss=0.01718, func_loss=0.00904, consistency_loss=0.00355, grad_norm_pre_clip=0.21512
+06/23/2026 21:37:46 - INFO - __main__ -       Accuracy            = 0.9908
+06/23/2026 21:37:46 - INFO - __main__ -       Precision           = 0.9639
+06/23/2026 21:37:46 - INFO - __main__ -       Recall              = 0.8753
+06/23/2026 21:37:46 - INFO - __main__ -       F1                  = 0.9175
+06/23/2026 21:37:46 - INFO - __main__ -       IoU                 = 0.1774
+06/23/2026 21:37:46 - INFO - __main__ -       MAR                 = 18.1468
+06/23/2026 21:37:46 - INFO - __main__ -       MFR                 = 14.0329
+06/23/2026 21:37:46 - INFO - __main__ -       IFA                 = 13.0329
+06/23/2026 21:37:46 - INFO - __main__ -       Top_5%_accuracy     = 0.3005
+06/23/2026 21:37:46 - INFO - __main__ -       Top_10%_accuracy    = 0.3594
+06/23/2026 21:37:46 - INFO - __main__ -       Top_1_accuracy      = 0.2500
+06/23/2026 21:37:46 - INFO - __main__ -       Top_3_accuracy      = 0.4243
+06/23/2026 21:37:46 - INFO - __main__ -       Top_5_accuracy      = 0.5024
+06/23/2026 21:37:46 - INFO - __main__ -       Top_10_accuracy     = 0.6635
+06/23/2026 21:37:46 - INFO - __main__ -   New best eval_f1=0.9175, best_func_threshold=0.8527, saved to ./graph_model/20260623_202838/checkpoint-best-func_f1.pt
+06/23/2026 21:37:46 - INFO - __main__ -   ******** Epoch 31/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:39:37 - INFO - __main__ -   Epoch 31 finished. train_loss=0.01611, line_loss=0.01446, func_loss=0.00777, consistency_loss=0.00327, grad_norm_pre_clip=0.18711
+06/23/2026 21:39:39 - INFO - __main__ -       Accuracy            = 0.9911
+06/23/2026 21:39:39 - INFO - __main__ -       Precision           = 0.9623
+06/23/2026 21:39:39 - INFO - __main__ -       Recall              = 0.8826
+06/23/2026 21:39:39 - INFO - __main__ -       F1                  = 0.9207
+06/23/2026 21:39:39 - INFO - __main__ -       IoU                 = 0.1838
+06/23/2026 21:39:39 - INFO - __main__ -       MAR                 = 17.9148
+06/23/2026 21:39:39 - INFO - __main__ -       MFR                 = 13.7159
+06/23/2026 21:39:39 - INFO - __main__ -       IFA                 = 12.7159
+06/23/2026 21:39:39 - INFO - __main__ -       Top_5%_accuracy     = 0.2825
+06/23/2026 21:39:39 - INFO - __main__ -       Top_10%_accuracy    = 0.3389
+06/23/2026 21:39:39 - INFO - __main__ -       Top_1_accuracy      = 0.2320
+06/23/2026 21:39:39 - INFO - __main__ -       Top_3_accuracy      = 0.4255
+06/23/2026 21:39:39 - INFO - __main__ -       Top_5_accuracy      = 0.5096
+06/23/2026 21:39:39 - INFO - __main__ -       Top_10_accuracy     = 0.6719
+06/23/2026 21:39:40 - INFO - __main__ -   New best eval_f1=0.9207, best_func_threshold=0.9556, saved to ./graph_model/20260623_202838/checkpoint-best-func_f1.pt
+06/23/2026 21:39:40 - INFO - __main__ -   ******** Epoch 32/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:41:29 - INFO - __main__ -   Epoch 32 finished. train_loss=0.01568, line_loss=0.01403, func_loss=0.00769, consistency_loss=0.00350, grad_norm_pre_clip=0.19259
+06/23/2026 21:41:32 - INFO - __main__ -       Accuracy            = 0.9905
+06/23/2026 21:41:32 - INFO - __main__ -       Precision           = 0.9713
+06/23/2026 21:41:32 - INFO - __main__ -       Recall              = 0.8617
+06/23/2026 21:41:32 - INFO - __main__ -       F1                  = 0.9132
+06/23/2026 21:41:32 - INFO - __main__ -       IoU                 = 0.1863
+06/23/2026 21:41:32 - INFO - __main__ -       MAR                 = 17.9486
+06/23/2026 21:41:32 - INFO - __main__ -       MFR                 = 13.6890
+06/23/2026 21:41:32 - INFO - __main__ -       IFA                 = 12.6890
+06/23/2026 21:41:32 - INFO - __main__ -       Top_5%_accuracy     = 0.3113
+06/23/2026 21:41:32 - INFO - __main__ -       Top_10%_accuracy    = 0.3690
+06/23/2026 21:41:32 - INFO - __main__ -       Top_1_accuracy      = 0.2608
+06/23/2026 21:41:32 - INFO - __main__ -       Top_3_accuracy      = 0.4471
+06/23/2026 21:41:32 - INFO - __main__ -       Top_5_accuracy      = 0.5288
+06/23/2026 21:41:32 - INFO - __main__ -       Top_10_accuracy     = 0.6731
+06/23/2026 21:41:32 - INFO - __main__ -   ******** Epoch 33/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:43:23 - INFO - __main__ -   Epoch 33 finished. train_loss=0.01483, line_loss=0.01324, func_loss=0.00748, consistency_loss=0.00315, grad_norm_pre_clip=0.19240
+06/23/2026 21:43:26 - INFO - __main__ -       Accuracy            = 0.9899
+06/23/2026 21:43:26 - INFO - __main__ -       Precision           = 0.9633
+06/23/2026 21:43:26 - INFO - __main__ -       Recall              = 0.8590
+06/23/2026 21:43:26 - INFO - __main__ -       F1                  = 0.9081
+06/23/2026 21:43:26 - INFO - __main__ -       IoU                 = 0.1727
+06/23/2026 21:43:26 - INFO - __main__ -       MAR                 = 17.8649
+06/23/2026 21:43:26 - INFO - __main__ -       MFR                 = 13.6354
+06/23/2026 21:43:26 - INFO - __main__ -       IFA                 = 12.6354
+06/23/2026 21:43:26 - INFO - __main__ -       Top_5%_accuracy     = 0.2788
+06/23/2026 21:43:26 - INFO - __main__ -       Top_10%_accuracy    = 0.3365
+06/23/2026 21:43:26 - INFO - __main__ -       Top_1_accuracy      = 0.2200
+06/23/2026 21:43:26 - INFO - __main__ -       Top_3_accuracy      = 0.4159
+06/23/2026 21:43:26 - INFO - __main__ -       Top_5_accuracy      = 0.5216
+06/23/2026 21:43:26 - INFO - __main__ -       Top_10_accuracy     = 0.6719
+06/23/2026 21:43:26 - INFO - __main__ -   ******** Epoch 34/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:45:15 - INFO - __main__ -   Epoch 34 finished. train_loss=0.01390, line_loss=0.01246, func_loss=0.00678, consistency_loss=0.00286, grad_norm_pre_clip=0.17669
+06/23/2026 21:45:18 - INFO - __main__ -       Accuracy            = 0.9906
+06/23/2026 21:45:18 - INFO - __main__ -       Precision           = 0.9511
+06/23/2026 21:45:18 - INFO - __main__ -       Recall              = 0.8844
+06/23/2026 21:45:18 - INFO - __main__ -       F1                  = 0.9165
+06/23/2026 21:45:18 - INFO - __main__ -       IoU                 = 0.1762
+06/23/2026 21:45:18 - INFO - __main__ -       MAR                 = 18.3168
+06/23/2026 21:45:18 - INFO - __main__ -       MFR                 = 14.2098
+06/23/2026 21:45:18 - INFO - __main__ -       IFA                 = 13.2098
+06/23/2026 21:45:18 - INFO - __main__ -       Top_5%_accuracy     = 0.2692
+06/23/2026 21:45:18 - INFO - __main__ -       Top_10%_accuracy    = 0.3245
+06/23/2026 21:45:18 - INFO - __main__ -       Top_1_accuracy      = 0.2175
+06/23/2026 21:45:18 - INFO - __main__ -       Top_3_accuracy      = 0.4135
+06/23/2026 21:45:18 - INFO - __main__ -       Top_5_accuracy      = 0.5000
+06/23/2026 21:45:18 - INFO - __main__ -       Top_10_accuracy     = 0.6695
+06/23/2026 21:45:18 - INFO - __main__ -   ******** Epoch 35/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:47:07 - INFO - __main__ -   Epoch 35 finished. train_loss=0.01408, line_loss=0.01256, func_loss=0.00720, consistency_loss=0.00260, grad_norm_pre_clip=0.18866
+06/23/2026 21:47:10 - INFO - __main__ -       Accuracy            = 0.9903
+06/23/2026 21:47:10 - INFO - __main__ -       Precision           = 0.9712
+06/23/2026 21:47:10 - INFO - __main__ -       Recall              = 0.8590
+06/23/2026 21:47:10 - INFO - __main__ -       F1                  = 0.9116
+06/23/2026 21:47:10 - INFO - __main__ -       IoU                 = 0.1791
+06/23/2026 21:47:10 - INFO - __main__ -       MAR                 = 17.9923
+06/23/2026 21:47:10 - INFO - __main__ -       MFR                 = 13.7927
+06/23/2026 21:47:10 - INFO - __main__ -       IFA                 = 12.7927
+06/23/2026 21:47:10 - INFO - __main__ -       Top_5%_accuracy     = 0.3017
+06/23/2026 21:47:10 - INFO - __main__ -       Top_10%_accuracy    = 0.3606
+06/23/2026 21:47:10 - INFO - __main__ -       Top_1_accuracy      = 0.2512
+06/23/2026 21:47:10 - INFO - __main__ -       Top_3_accuracy      = 0.4243
+06/23/2026 21:47:10 - INFO - __main__ -       Top_5_accuracy      = 0.5060
+06/23/2026 21:47:10 - INFO - __main__ -       Top_10_accuracy     = 0.6707
+06/23/2026 21:47:10 - INFO - __main__ -   ******** Epoch 36/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:49:00 - INFO - __main__ -   Epoch 36 finished. train_loss=0.01393, line_loss=0.01238, func_loss=0.00732, consistency_loss=0.00273, grad_norm_pre_clip=0.19276
+06/23/2026 21:49:03 - INFO - __main__ -       Accuracy            = 0.9905
+06/23/2026 21:49:03 - INFO - __main__ -       Precision           = 0.9563
+06/23/2026 21:49:03 - INFO - __main__ -       Recall              = 0.8772
+06/23/2026 21:49:03 - INFO - __main__ -       F1                  = 0.9150
+06/23/2026 21:49:03 - INFO - __main__ -       IoU                 = 0.1727
+06/23/2026 21:49:03 - INFO - __main__ -       MAR                 = 17.7445
+06/23/2026 21:49:03 - INFO - __main__ -       MFR                 = 13.6524
+06/23/2026 21:49:03 - INFO - __main__ -       IFA                 = 12.6524
+06/23/2026 21:49:03 - INFO - __main__ -       Top_5%_accuracy     = 0.2837
+06/23/2026 21:49:03 - INFO - __main__ -       Top_10%_accuracy    = 0.3450
+06/23/2026 21:49:03 - INFO - __main__ -       Top_1_accuracy      = 0.2272
+06/23/2026 21:49:03 - INFO - __main__ -       Top_3_accuracy      = 0.4255
+06/23/2026 21:49:03 - INFO - __main__ -       Top_5_accuracy      = 0.5192
+06/23/2026 21:49:03 - INFO - __main__ -       Top_10_accuracy     = 0.6707
+06/23/2026 21:49:03 - INFO - __main__ -   ******** Epoch 37/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:50:53 - INFO - __main__ -   Epoch 37 finished. train_loss=0.01206, line_loss=0.01081, func_loss=0.00586, consistency_loss=0.00266, grad_norm_pre_clip=0.17527
+06/23/2026 21:50:56 - INFO - __main__ -       Accuracy            = 0.9901
+06/23/2026 21:50:56 - INFO - __main__ -       Precision           = 0.9506
+06/23/2026 21:50:56 - INFO - __main__ -       Recall              = 0.8753
+06/23/2026 21:50:56 - INFO - __main__ -       F1                  = 0.9114
+06/23/2026 21:50:56 - INFO - __main__ -       IoU                 = 0.1847
+06/23/2026 21:50:56 - INFO - __main__ -       MAR                 = 17.6928
+06/23/2026 21:50:56 - INFO - __main__ -       MFR                 = 13.5037
+06/23/2026 21:50:56 - INFO - __main__ -       IFA                 = 12.5037
+06/23/2026 21:50:56 - INFO - __main__ -       Top_5%_accuracy     = 0.3365
+06/23/2026 21:50:56 - INFO - __main__ -       Top_10%_accuracy    = 0.4014
+06/23/2026 21:50:56 - INFO - __main__ -       Top_1_accuracy      = 0.2849
+06/23/2026 21:50:56 - INFO - __main__ -       Top_3_accuracy      = 0.4543
+06/23/2026 21:50:56 - INFO - __main__ -       Top_5_accuracy      = 0.5325
+06/23/2026 21:50:56 - INFO - __main__ -       Top_10_accuracy     = 0.6851
+06/23/2026 21:50:56 - INFO - __main__ -   ******** Epoch 38/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:52:45 - INFO - __main__ -   Epoch 38 finished. train_loss=0.01300, line_loss=0.01150, func_loss=0.00710, consistency_loss=0.00257, grad_norm_pre_clip=0.18790
+06/23/2026 21:52:48 - INFO - __main__ -       Accuracy            = 0.9900
+06/23/2026 21:52:48 - INFO - __main__ -       Precision           = 0.9435
+06/23/2026 21:52:48 - INFO - __main__ -       Recall              = 0.8817
+06/23/2026 21:52:48 - INFO - __main__ -       F1                  = 0.9116
+06/23/2026 21:52:48 - INFO - __main__ -       IoU                 = 0.1806
+06/23/2026 21:52:48 - INFO - __main__ -       MAR                 = 18.0770
+06/23/2026 21:52:48 - INFO - __main__ -       MFR                 = 13.9232
+06/23/2026 21:52:48 - INFO - __main__ -       IFA                 = 12.9232
+06/23/2026 21:52:48 - INFO - __main__ -       Top_5%_accuracy     = 0.3221
+06/23/2026 21:52:48 - INFO - __main__ -       Top_10%_accuracy    = 0.3750
+06/23/2026 21:52:48 - INFO - __main__ -       Top_1_accuracy      = 0.2668
+06/23/2026 21:52:48 - INFO - __main__ -       Top_3_accuracy      = 0.4411
+06/23/2026 21:52:48 - INFO - __main__ -       Top_5_accuracy      = 0.5252
+06/23/2026 21:52:48 - INFO - __main__ -       Top_10_accuracy     = 0.6767
+06/23/2026 21:52:48 - INFO - __main__ -   ******** Epoch 39/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:54:38 - INFO - __main__ -   Epoch 39 finished. train_loss=0.01138, line_loss=0.01011, func_loss=0.00596, consistency_loss=0.00255, grad_norm_pre_clip=0.17608
+06/23/2026 21:54:41 - INFO - __main__ -       Accuracy            = 0.9899
+06/23/2026 21:54:41 - INFO - __main__ -       Precision           = 0.9540
+06/23/2026 21:54:41 - INFO - __main__ -       Recall              = 0.8681
+06/23/2026 21:54:41 - INFO - __main__ -       F1                  = 0.9090
+06/23/2026 21:54:41 - INFO - __main__ -       IoU                 = 0.1839
+06/23/2026 21:54:41 - INFO - __main__ -       MAR                 = 17.6248
+06/23/2026 21:54:41 - INFO - __main__ -       MFR                 = 13.3939
+06/23/2026 21:54:41 - INFO - __main__ -       IFA                 = 12.3939
+06/23/2026 21:54:41 - INFO - __main__ -       Top_5%_accuracy     = 0.3077
+06/23/2026 21:54:41 - INFO - __main__ -       Top_10%_accuracy    = 0.3690
+06/23/2026 21:54:41 - INFO - __main__ -       Top_1_accuracy      = 0.2572
+06/23/2026 21:54:41 - INFO - __main__ -       Top_3_accuracy      = 0.4387
+06/23/2026 21:54:41 - INFO - __main__ -       Top_5_accuracy      = 0.5288
+06/23/2026 21:54:41 - INFO - __main__ -       Top_10_accuracy     = 0.6779
+06/23/2026 21:54:41 - INFO - __main__ -   ******** Epoch 40/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:56:30 - INFO - __main__ -   Epoch 40 finished. train_loss=0.01008, line_loss=0.00893, func_loss=0.00541, consistency_loss=0.00224, grad_norm_pre_clip=0.15298
+06/23/2026 21:56:33 - INFO - __main__ -       Accuracy            = 0.9909
+06/23/2026 21:56:33 - INFO - __main__ -       Precision           = 0.9668
+06/23/2026 21:56:33 - INFO - __main__ -       Recall              = 0.8735
+06/23/2026 21:56:33 - INFO - __main__ -       F1                  = 0.9178
+06/23/2026 21:56:33 - INFO - __main__ -       IoU                 = 0.1814
+06/23/2026 21:56:33 - INFO - __main__ -       MAR                 = 17.7876
+06/23/2026 21:56:33 - INFO - __main__ -       MFR                 = 13.6232
+06/23/2026 21:56:33 - INFO - __main__ -       IFA                 = 12.6232
+06/23/2026 21:56:33 - INFO - __main__ -       Top_5%_accuracy     = 0.3065
+06/23/2026 21:56:33 - INFO - __main__ -       Top_10%_accuracy    = 0.3678
+06/23/2026 21:56:33 - INFO - __main__ -       Top_1_accuracy      = 0.2536
+06/23/2026 21:56:33 - INFO - __main__ -       Top_3_accuracy      = 0.4399
+06/23/2026 21:56:33 - INFO - __main__ -       Top_5_accuracy      = 0.5264
+06/23/2026 21:56:33 - INFO - __main__ -       Top_10_accuracy     = 0.6779
+06/23/2026 21:56:33 - INFO - __main__ -   ******** Epoch 41/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 21:58:23 - INFO - __main__ -   Epoch 41 finished. train_loss=0.01005, line_loss=0.00889, func_loss=0.00542, consistency_loss=0.00234, grad_norm_pre_clip=0.16059
+06/23/2026 21:58:26 - INFO - __main__ -       Accuracy            = 0.9908
+06/23/2026 21:58:26 - INFO - __main__ -       Precision           = 0.9658
+06/23/2026 21:58:26 - INFO - __main__ -       Recall              = 0.8726
+06/23/2026 21:58:26 - INFO - __main__ -       F1                  = 0.9168
+06/23/2026 21:58:26 - INFO - __main__ -       IoU                 = 0.1797
+06/23/2026 21:58:26 - INFO - __main__ -       MAR                 = 18.0138
+06/23/2026 21:58:26 - INFO - __main__ -       MFR                 = 13.8720
+06/23/2026 21:58:26 - INFO - __main__ -       IFA                 = 12.8720
+06/23/2026 21:58:26 - INFO - __main__ -       Top_5%_accuracy     = 0.2837
+06/23/2026 21:58:26 - INFO - __main__ -       Top_10%_accuracy    = 0.3413
+06/23/2026 21:58:26 - INFO - __main__ -       Top_1_accuracy      = 0.2320
+06/23/2026 21:58:26 - INFO - __main__ -       Top_3_accuracy      = 0.4183
+06/23/2026 21:58:26 - INFO - __main__ -       Top_5_accuracy      = 0.5072
+06/23/2026 21:58:26 - INFO - __main__ -       Top_10_accuracy     = 0.6695
+06/23/2026 21:58:26 - INFO - __main__ -   ******** Epoch 42/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:00:16 - INFO - __main__ -   Epoch 42 finished. train_loss=0.01064, line_loss=0.00944, func_loss=0.00565, consistency_loss=0.00231, grad_norm_pre_clip=0.17880
+06/23/2026 22:00:19 - INFO - __main__ -       Accuracy            = 0.9900
+06/23/2026 22:00:19 - INFO - __main__ -       Precision           = 0.9443
+06/23/2026 22:00:19 - INFO - __main__ -       Recall              = 0.8799
+06/23/2026 22:00:19 - INFO - __main__ -       F1                  = 0.9110
+06/23/2026 22:00:19 - INFO - __main__ -       IoU                 = 0.1848
+06/23/2026 22:00:19 - INFO - __main__ -       MAR                 = 17.8611
+06/23/2026 22:00:19 - INFO - __main__ -       MFR                 = 13.6537
+06/23/2026 22:00:19 - INFO - __main__ -       IFA                 = 12.6537
+06/23/2026 22:00:19 - INFO - __main__ -       Top_5%_accuracy     = 0.2921
+06/23/2026 22:00:19 - INFO - __main__ -       Top_10%_accuracy    = 0.3474
+06/23/2026 22:00:19 - INFO - __main__ -       Top_1_accuracy      = 0.2344
+06/23/2026 22:00:19 - INFO - __main__ -       Top_3_accuracy      = 0.4219
+06/23/2026 22:00:19 - INFO - __main__ -       Top_5_accuracy      = 0.5168
+06/23/2026 22:00:19 - INFO - __main__ -       Top_10_accuracy     = 0.6839
+06/23/2026 22:00:19 - INFO - __main__ -   ******** Epoch 43/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:02:11 - INFO - __main__ -   Epoch 43 finished. train_loss=0.00917, line_loss=0.00813, func_loss=0.00493, consistency_loss=0.00176, grad_norm_pre_clip=0.14351
+06/23/2026 22:02:14 - INFO - __main__ -       Accuracy            = 0.9908
+06/23/2026 22:02:14 - INFO - __main__ -       Precision           = 0.9584
+06/23/2026 22:02:14 - INFO - __main__ -       Recall              = 0.8799
+06/23/2026 22:02:14 - INFO - __main__ -       F1                  = 0.9175
+06/23/2026 22:02:14 - INFO - __main__ -       IoU                 = 0.1780
+06/23/2026 22:02:14 - INFO - __main__ -       MAR                 = 17.8374
+06/23/2026 22:02:14 - INFO - __main__ -       MFR                 = 13.7195
+06/23/2026 22:02:14 - INFO - __main__ -       IFA                 = 12.7195
+06/23/2026 22:02:14 - INFO - __main__ -       Top_5%_accuracy     = 0.2849
+06/23/2026 22:02:14 - INFO - __main__ -       Top_10%_accuracy    = 0.3377
+06/23/2026 22:02:14 - INFO - __main__ -       Top_1_accuracy      = 0.2272
+06/23/2026 22:02:14 - INFO - __main__ -       Top_3_accuracy      = 0.4207
+06/23/2026 22:02:14 - INFO - __main__ -       Top_5_accuracy      = 0.5084
+06/23/2026 22:02:14 - INFO - __main__ -       Top_10_accuracy     = 0.6719
+06/23/2026 22:02:14 - INFO - __main__ -   ******** Epoch 44/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:04:04 - INFO - __main__ -   Epoch 44 finished. train_loss=0.00741, line_loss=0.00660, func_loss=0.00379, consistency_loss=0.00179, grad_norm_pre_clip=0.11801
+06/23/2026 22:04:07 - INFO - __main__ -       Accuracy            = 0.9912
+06/23/2026 22:04:07 - INFO - __main__ -       Precision           = 0.9614
+06/23/2026 22:04:07 - INFO - __main__ -       Recall              = 0.8844
+06/23/2026 22:04:07 - INFO - __main__ -       F1                  = 0.9213
+06/23/2026 22:04:07 - INFO - __main__ -       IoU                 = 0.1831
+06/23/2026 22:04:07 - INFO - __main__ -       MAR                 = 17.9966
+06/23/2026 22:04:07 - INFO - __main__ -       MFR                 = 13.9305
+06/23/2026 22:04:07 - INFO - __main__ -       IFA                 = 12.9305
+06/23/2026 22:04:07 - INFO - __main__ -       Top_5%_accuracy     = 0.2788
+06/23/2026 22:04:07 - INFO - __main__ -       Top_10%_accuracy    = 0.3293
+06/23/2026 22:04:07 - INFO - __main__ -       Top_1_accuracy      = 0.2188
+06/23/2026 22:04:07 - INFO - __main__ -       Top_3_accuracy      = 0.4207
+06/23/2026 22:04:07 - INFO - __main__ -       Top_5_accuracy      = 0.5000
+06/23/2026 22:04:07 - INFO - __main__ -       Top_10_accuracy     = 0.6695
+06/23/2026 22:04:07 - INFO - __main__ -   New best eval_f1=0.9213, best_func_threshold=0.9974, saved to ./graph_model/20260623_202838/checkpoint-best-func_f1.pt
+06/23/2026 22:04:07 - INFO - __main__ -   ******** Epoch 45/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:05:57 - INFO - __main__ -   Epoch 45 finished. train_loss=0.00943, line_loss=0.00836, func_loss=0.00502, consistency_loss=0.00222, grad_norm_pre_clip=0.17327
+06/23/2026 22:05:59 - INFO - __main__ -       Accuracy            = 0.9904
+06/23/2026 22:05:59 - INFO - __main__ -       Precision           = 0.9509
+06/23/2026 22:05:59 - INFO - __main__ -       Recall              = 0.8808
+06/23/2026 22:05:59 - INFO - __main__ -       F1                  = 0.9145
+06/23/2026 22:05:59 - INFO - __main__ -       IoU                 = 0.1746
+06/23/2026 22:05:59 - INFO - __main__ -       MAR                 = 17.9577
+06/23/2026 22:05:59 - INFO - __main__ -       MFR                 = 13.6037
+06/23/2026 22:05:59 - INFO - __main__ -       IFA                 = 12.6037
+06/23/2026 22:05:59 - INFO - __main__ -       Top_5%_accuracy     = 0.2909
+06/23/2026 22:05:59 - INFO - __main__ -       Top_10%_accuracy    = 0.3534
+06/23/2026 22:05:59 - INFO - __main__ -       Top_1_accuracy      = 0.2380
+06/23/2026 22:05:59 - INFO - __main__ -       Top_3_accuracy      = 0.4327
+06/23/2026 22:05:59 - INFO - __main__ -       Top_5_accuracy      = 0.5156
+06/23/2026 22:05:59 - INFO - __main__ -       Top_10_accuracy     = 0.6755
+06/23/2026 22:05:59 - INFO - __main__ -   ******** Epoch 46/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:07:49 - INFO - __main__ -   Epoch 46 finished. train_loss=0.00680, line_loss=0.00604, func_loss=0.00350, consistency_loss=0.00192, grad_norm_pre_clip=0.12406
+06/23/2026 22:07:52 - INFO - __main__ -       Accuracy            = 0.9898
+06/23/2026 22:07:52 - INFO - __main__ -       Precision           = 0.9503
+06/23/2026 22:07:52 - INFO - __main__ -       Recall              = 0.8708
+06/23/2026 22:07:52 - INFO - __main__ -       F1                  = 0.9088
+06/23/2026 22:07:52 - INFO - __main__ -       IoU                 = 0.1694
+06/23/2026 22:07:52 - INFO - __main__ -       MAR                 = 17.9642
+06/23/2026 22:07:52 - INFO - __main__ -       MFR                 = 13.8146
+06/23/2026 22:07:52 - INFO - __main__ -       IFA                 = 12.8146
+06/23/2026 22:07:52 - INFO - __main__ -       Top_5%_accuracy     = 0.2909
+06/23/2026 22:07:52 - INFO - __main__ -       Top_10%_accuracy    = 0.3413
+06/23/2026 22:07:52 - INFO - __main__ -       Top_1_accuracy      = 0.2356
+06/23/2026 22:07:52 - INFO - __main__ -       Top_3_accuracy      = 0.4207
+06/23/2026 22:07:52 - INFO - __main__ -       Top_5_accuracy      = 0.5084
+06/23/2026 22:07:52 - INFO - __main__ -       Top_10_accuracy     = 0.6719
+06/23/2026 22:07:52 - INFO - __main__ -   ******** Epoch 47/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:09:43 - INFO - __main__ -   Epoch 47 finished. train_loss=0.00738, line_loss=0.00649, func_loss=0.00417, consistency_loss=0.00178, grad_norm_pre_clip=0.13975
+06/23/2026 22:09:46 - INFO - __main__ -       Accuracy            = 0.9905
+06/23/2026 22:09:46 - INFO - __main__ -       Precision           = 0.9528
+06/23/2026 22:09:46 - INFO - __main__ -       Recall              = 0.8808
+06/23/2026 22:09:46 - INFO - __main__ -       F1                  = 0.9154
+06/23/2026 22:09:46 - INFO - __main__ -       IoU                 = 0.1800
+06/23/2026 22:09:46 - INFO - __main__ -       MAR                 = 17.8335
+06/23/2026 22:09:46 - INFO - __main__ -       MFR                 = 13.6927
+06/23/2026 22:09:46 - INFO - __main__ -       IFA                 = 12.6927
+06/23/2026 22:09:46 - INFO - __main__ -       Top_5%_accuracy     = 0.2909
+06/23/2026 22:09:46 - INFO - __main__ -       Top_10%_accuracy    = 0.3462
+06/23/2026 22:09:46 - INFO - __main__ -       Top_1_accuracy      = 0.2404
+06/23/2026 22:09:46 - INFO - __main__ -       Top_3_accuracy      = 0.4231
+06/23/2026 22:09:46 - INFO - __main__ -       Top_5_accuracy      = 0.5096
+06/23/2026 22:09:46 - INFO - __main__ -       Top_10_accuracy     = 0.6683
+06/23/2026 22:09:46 - INFO - __main__ -   ******** Epoch 48/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:11:36 - INFO - __main__ -   Epoch 48 finished. train_loss=0.00710, line_loss=0.00628, func_loss=0.00383, consistency_loss=0.00180, grad_norm_pre_clip=0.12804
+06/23/2026 22:11:39 - INFO - __main__ -       Accuracy            = 0.9908
+06/23/2026 22:11:39 - INFO - __main__ -       Precision           = 0.9584
+06/23/2026 22:11:39 - INFO - __main__ -       Recall              = 0.8808
+06/23/2026 22:11:39 - INFO - __main__ -       F1                  = 0.9180
+06/23/2026 22:11:39 - INFO - __main__ -       IoU                 = 0.1809
+06/23/2026 22:11:39 - INFO - __main__ -       MAR                 = 18.2788
+06/23/2026 22:11:39 - INFO - __main__ -       MFR                 = 14.1890
+06/23/2026 22:11:39 - INFO - __main__ -       IFA                 = 13.1890
+06/23/2026 22:11:39 - INFO - __main__ -       Top_5%_accuracy     = 0.2704
+06/23/2026 22:11:39 - INFO - __main__ -       Top_10%_accuracy    = 0.3245
+06/23/2026 22:11:39 - INFO - __main__ -       Top_1_accuracy      = 0.2188
+06/23/2026 22:11:39 - INFO - __main__ -       Top_3_accuracy      = 0.4207
+06/23/2026 22:11:39 - INFO - __main__ -       Top_5_accuracy      = 0.5060
+06/23/2026 22:11:39 - INFO - __main__ -       Top_10_accuracy     = 0.6683
+06/23/2026 22:11:39 - INFO - __main__ -   ******** Epoch 49/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:13:31 - INFO - __main__ -   Epoch 49 finished. train_loss=0.00677, line_loss=0.00593, func_loss=0.00390, consistency_loss=0.00177, grad_norm_pre_clip=0.12172
+06/23/2026 22:13:34 - INFO - __main__ -       Accuracy            = 0.9907
+06/23/2026 22:13:34 - INFO - __main__ -       Precision           = 0.9772
+06/23/2026 22:13:34 - INFO - __main__ -       Recall              = 0.8599
+06/23/2026 22:13:34 - INFO - __main__ -       F1                  = 0.9148
+06/23/2026 22:13:34 - INFO - __main__ -       IoU                 = 0.1737
+06/23/2026 22:13:34 - INFO - __main__ -       MAR                 = 18.0987
+06/23/2026 22:13:34 - INFO - __main__ -       MFR                 = 13.7829
+06/23/2026 22:13:34 - INFO - __main__ -       IFA                 = 12.7829
+06/23/2026 22:13:34 - INFO - __main__ -       Top_5%_accuracy     = 0.2716
+06/23/2026 22:13:34 - INFO - __main__ -       Top_10%_accuracy    = 0.3269
+06/23/2026 22:13:34 - INFO - __main__ -       Top_1_accuracy      = 0.2236
+06/23/2026 22:13:34 - INFO - __main__ -       Top_3_accuracy      = 0.4207
+06/23/2026 22:13:34 - INFO - __main__ -       Top_5_accuracy      = 0.5012
+06/23/2026 22:13:34 - INFO - __main__ -       Top_10_accuracy     = 0.6659
+06/23/2026 22:13:34 - INFO - __main__ -   ******** Epoch 50/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:15:25 - INFO - __main__ -   Epoch 50 finished. train_loss=0.00619, line_loss=0.00552, func_loss=0.00312, consistency_loss=0.00161, grad_norm_pre_clip=0.11376
+06/23/2026 22:15:28 - INFO - __main__ -       Accuracy            = 0.9895
+06/23/2026 22:15:28 - INFO - __main__ -       Precision           = 0.9500
+06/23/2026 22:15:28 - INFO - __main__ -       Recall              = 0.8653
+06/23/2026 22:15:28 - INFO - __main__ -       F1                  = 0.9057
+06/23/2026 22:15:28 - INFO - __main__ -       IoU                 = 0.1746
+06/23/2026 22:15:28 - INFO - __main__ -       MAR                 = 17.7685
+06/23/2026 22:15:28 - INFO - __main__ -       MFR                 = 13.6756
+06/23/2026 22:15:28 - INFO - __main__ -       IFA                 = 12.6756
+06/23/2026 22:15:28 - INFO - __main__ -       Top_5%_accuracy     = 0.2788
+06/23/2026 22:15:28 - INFO - __main__ -       Top_10%_accuracy    = 0.3305
+06/23/2026 22:15:28 - INFO - __main__ -       Top_1_accuracy      = 0.2284
+06/23/2026 22:15:28 - INFO - __main__ -       Top_3_accuracy      = 0.4183
+06/23/2026 22:15:28 - INFO - __main__ -       Top_5_accuracy      = 0.5168
+06/23/2026 22:15:28 - INFO - __main__ -       Top_10_accuracy     = 0.6743
+06/23/2026 22:15:28 - INFO - __main__ -   ******** Epoch 51/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:17:16 - INFO - __main__ -   Epoch 51 finished. train_loss=0.00732, line_loss=0.00640, func_loss=0.00430, consistency_loss=0.00191, grad_norm_pre_clip=0.14406
+06/23/2026 22:17:19 - INFO - __main__ -       Accuracy            = 0.9908
+06/23/2026 22:17:19 - INFO - __main__ -       Precision           = 0.9521
+06/23/2026 22:17:19 - INFO - __main__ -       Recall              = 0.8863
+06/23/2026 22:17:19 - INFO - __main__ -       F1                  = 0.9180
+06/23/2026 22:17:19 - INFO - __main__ -       IoU                 = 0.1762
+06/23/2026 22:17:19 - INFO - __main__ -       MAR                 = 18.2810
+06/23/2026 22:17:19 - INFO - __main__ -       MFR                 = 14.1902
+06/23/2026 22:17:19 - INFO - __main__ -       IFA                 = 13.1902
+06/23/2026 22:17:19 - INFO - __main__ -       Top_5%_accuracy     = 0.2776
+06/23/2026 22:17:19 - INFO - __main__ -       Top_10%_accuracy    = 0.3329
+06/23/2026 22:17:19 - INFO - __main__ -       Top_1_accuracy      = 0.2320
+06/23/2026 22:17:19 - INFO - __main__ -       Top_3_accuracy      = 0.4147
+06/23/2026 22:17:19 - INFO - __main__ -       Top_5_accuracy      = 0.5024
+06/23/2026 22:17:19 - INFO - __main__ -       Top_10_accuracy     = 0.6659
+06/23/2026 22:17:19 - INFO - __main__ -   ******** Epoch 52/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:19:09 - INFO - __main__ -   Epoch 52 finished. train_loss=0.00599, line_loss=0.00525, func_loss=0.00349, consistency_loss=0.00152, grad_norm_pre_clip=0.11775
+06/23/2026 22:19:12 - INFO - __main__ -       Accuracy            = 0.9908
+06/23/2026 22:19:12 - INFO - __main__ -       Precision           = 0.9566
+06/23/2026 22:19:12 - INFO - __main__ -       Recall              = 0.8817
+06/23/2026 22:19:12 - INFO - __main__ -       F1                  = 0.9176
+06/23/2026 22:19:12 - INFO - __main__ -       IoU                 = 0.1818
+06/23/2026 22:19:12 - INFO - __main__ -       MAR                 = 18.3181
+06/23/2026 22:19:12 - INFO - __main__ -       MFR                 = 14.1329
+06/23/2026 22:19:12 - INFO - __main__ -       IFA                 = 13.1329
+06/23/2026 22:19:12 - INFO - __main__ -       Top_5%_accuracy     = 0.2632
+06/23/2026 22:19:12 - INFO - __main__ -       Top_10%_accuracy    = 0.3209
+06/23/2026 22:19:12 - INFO - __main__ -       Top_1_accuracy      = 0.2127
+06/23/2026 22:19:12 - INFO - __main__ -       Top_3_accuracy      = 0.4147
+06/23/2026 22:19:12 - INFO - __main__ -       Top_5_accuracy      = 0.5012
+06/23/2026 22:19:12 - INFO - __main__ -       Top_10_accuracy     = 0.6623
+06/23/2026 22:19:12 - INFO - __main__ -   ******** Epoch 53/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:21:02 - INFO - __main__ -   Epoch 53 finished. train_loss=0.00565, line_loss=0.00489, func_loss=0.00356, consistency_loss=0.00154, grad_norm_pre_clip=0.11067
+06/23/2026 22:21:05 - INFO - __main__ -       Accuracy            = 0.9903
+06/23/2026 22:21:05 - INFO - __main__ -       Precision           = 0.9535
+06/23/2026 22:21:05 - INFO - __main__ -       Recall              = 0.8763
+06/23/2026 22:21:05 - INFO - __main__ -       F1                  = 0.9132
+06/23/2026 22:21:05 - INFO - __main__ -       IoU                 = 0.1902
+06/23/2026 22:21:05 - INFO - __main__ -       MAR                 = 18.3311
+06/23/2026 22:21:05 - INFO - __main__ -       MFR                 = 14.3110
+06/23/2026 22:21:05 - INFO - __main__ -       IFA                 = 13.3110
+06/23/2026 22:21:05 - INFO - __main__ -       Top_5%_accuracy     = 0.2873
+06/23/2026 22:21:05 - INFO - __main__ -       Top_10%_accuracy    = 0.3389
+06/23/2026 22:21:05 - INFO - __main__ -       Top_1_accuracy      = 0.2380
+06/23/2026 22:21:05 - INFO - __main__ -       Top_3_accuracy      = 0.4207
+06/23/2026 22:21:05 - INFO - __main__ -       Top_5_accuracy      = 0.5036
+06/23/2026 22:21:05 - INFO - __main__ -       Top_10_accuracy     = 0.6587
+06/23/2026 22:21:05 - INFO - __main__ -   ******** Epoch 54/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:22:54 - INFO - __main__ -   Epoch 54 finished. train_loss=0.00476, line_loss=0.00418, func_loss=0.00268, consistency_loss=0.00151, grad_norm_pre_clip=0.09613
+06/23/2026 22:22:56 - INFO - __main__ -       Accuracy            = 0.9908
+06/23/2026 22:22:56 - INFO - __main__ -       Precision           = 0.9773
+06/23/2026 22:22:56 - INFO - __main__ -       Recall              = 0.8617
+06/23/2026 22:22:56 - INFO - __main__ -       F1                  = 0.9159
+06/23/2026 22:22:56 - INFO - __main__ -       IoU                 = 0.1813
+06/23/2026 22:22:56 - INFO - __main__ -       MAR                 = 18.0693
+06/23/2026 22:22:56 - INFO - __main__ -       MFR                 = 13.9207
+06/23/2026 22:22:56 - INFO - __main__ -       IFA                 = 12.9207
+06/23/2026 22:22:56 - INFO - __main__ -       Top_5%_accuracy     = 0.2981
+06/23/2026 22:22:56 - INFO - __main__ -       Top_10%_accuracy    = 0.3522
+06/23/2026 22:22:56 - INFO - __main__ -       Top_1_accuracy      = 0.2476
+06/23/2026 22:22:56 - INFO - __main__ -       Top_3_accuracy      = 0.4231
+06/23/2026 22:22:56 - INFO - __main__ -       Top_5_accuracy      = 0.5024
+06/23/2026 22:22:56 - INFO - __main__ -       Top_10_accuracy     = 0.6707
+06/23/2026 22:22:56 - INFO - __main__ -   ******** Epoch 55/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:24:45 - INFO - __main__ -   Epoch 55 finished. train_loss=0.00562, line_loss=0.00495, func_loss=0.00316, consistency_loss=0.00145, grad_norm_pre_clip=0.12302
+06/23/2026 22:24:48 - INFO - __main__ -       Accuracy            = 0.9906
+06/23/2026 22:24:48 - INFO - __main__ -       Precision           = 0.9555
+06/23/2026 22:24:48 - INFO - __main__ -       Recall              = 0.8790
+06/23/2026 22:24:48 - INFO - __main__ -       F1                  = 0.9156
+06/23/2026 22:24:48 - INFO - __main__ -       IoU                 = 0.1750
+06/23/2026 22:24:48 - INFO - __main__ -       MAR                 = 17.9986
+06/23/2026 22:24:48 - INFO - __main__ -       MFR                 = 13.8390
+06/23/2026 22:24:48 - INFO - __main__ -       IFA                 = 12.8390
+06/23/2026 22:24:48 - INFO - __main__ -       Top_5%_accuracy     = 0.2752
+06/23/2026 22:24:48 - INFO - __main__ -       Top_10%_accuracy    = 0.3305
+06/23/2026 22:24:48 - INFO - __main__ -       Top_1_accuracy      = 0.2224
+06/23/2026 22:24:48 - INFO - __main__ -       Top_3_accuracy      = 0.4219
+06/23/2026 22:24:48 - INFO - __main__ -       Top_5_accuracy      = 0.5072
+06/23/2026 22:24:48 - INFO - __main__ -       Top_10_accuracy     = 0.6755
+06/23/2026 22:24:48 - INFO - __main__ -   ******** Epoch 56/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:26:37 - INFO - __main__ -   Epoch 56 finished. train_loss=0.00451, line_loss=0.00393, func_loss=0.00270, consistency_loss=0.00136, grad_norm_pre_clip=0.10020
+06/23/2026 22:26:40 - INFO - __main__ -       Accuracy            = 0.9908
+06/23/2026 22:26:40 - INFO - __main__ -       Precision           = 0.9452
+06/23/2026 22:26:40 - INFO - __main__ -       Recall              = 0.8944
+06/23/2026 22:26:40 - INFO - __main__ -       F1                  = 0.9191
+06/23/2026 22:26:40 - INFO - __main__ -       IoU                 = 0.1759
+06/23/2026 22:26:40 - INFO - __main__ -       MAR                 = 18.0449
+06/23/2026 22:26:40 - INFO - __main__ -       MFR                 = 13.8378
+06/23/2026 22:26:40 - INFO - __main__ -       IFA                 = 12.8378
+06/23/2026 22:26:40 - INFO - __main__ -       Top_5%_accuracy     = 0.2897
+06/23/2026 22:26:40 - INFO - __main__ -       Top_10%_accuracy    = 0.3474
+06/23/2026 22:26:40 - INFO - __main__ -       Top_1_accuracy      = 0.2332
+06/23/2026 22:26:40 - INFO - __main__ -       Top_3_accuracy      = 0.4267
+06/23/2026 22:26:40 - INFO - __main__ -       Top_5_accuracy      = 0.5060
+06/23/2026 22:26:40 - INFO - __main__ -       Top_10_accuracy     = 0.6707
+06/23/2026 22:26:40 - INFO - __main__ -   ******** Epoch 57/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:28:30 - INFO - __main__ -   Epoch 57 finished. train_loss=0.00427, line_loss=0.00378, func_loss=0.00231, consistency_loss=0.00121, grad_norm_pre_clip=0.08475
+06/23/2026 22:28:33 - INFO - __main__ -       Accuracy            = 0.9912
+06/23/2026 22:28:33 - INFO - __main__ -       Precision           = 0.9746
+06/23/2026 22:28:33 - INFO - __main__ -       Recall              = 0.8726
+06/23/2026 22:28:33 - INFO - __main__ -       F1                  = 0.9208
+06/23/2026 22:28:33 - INFO - __main__ -       IoU                 = 0.1844
+06/23/2026 22:28:33 - INFO - __main__ -       MAR                 = 17.9367
+06/23/2026 22:28:33 - INFO - __main__ -       MFR                 = 13.8622
+06/23/2026 22:28:33 - INFO - __main__ -       IFA                 = 12.8622
+06/23/2026 22:28:33 - INFO - __main__ -       Top_5%_accuracy     = 0.2993
+06/23/2026 22:28:33 - INFO - __main__ -       Top_10%_accuracy    = 0.3582
+06/23/2026 22:28:33 - INFO - __main__ -       Top_1_accuracy      = 0.2524
+06/23/2026 22:28:33 - INFO - __main__ -       Top_3_accuracy      = 0.4327
+06/23/2026 22:28:33 - INFO - __main__ -       Top_5_accuracy      = 0.5156
+06/23/2026 22:28:33 - INFO - __main__ -       Top_10_accuracy     = 0.6755
+06/23/2026 22:28:33 - INFO - __main__ -   ******** Epoch 58/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:30:23 - INFO - __main__ -   Epoch 58 finished. train_loss=0.00559, line_loss=0.00488, func_loss=0.00335, consistency_loss=0.00153, grad_norm_pre_clip=0.12319
+06/23/2026 22:30:25 - INFO - __main__ -       Accuracy            = 0.9912
+06/23/2026 22:30:25 - INFO - __main__ -       Precision           = 0.9543
+06/23/2026 22:30:25 - INFO - __main__ -       Recall              = 0.8926
+06/23/2026 22:30:25 - INFO - __main__ -       F1                  = 0.9224
+06/23/2026 22:30:25 - INFO - __main__ -       IoU                 = 0.1757
+06/23/2026 22:30:25 - INFO - __main__ -       MAR                 = 18.0098
+06/23/2026 22:30:25 - INFO - __main__ -       MFR                 = 13.8683
+06/23/2026 22:30:25 - INFO - __main__ -       IFA                 = 12.8683
+06/23/2026 22:30:25 - INFO - __main__ -       Top_5%_accuracy     = 0.2849
+06/23/2026 22:30:25 - INFO - __main__ -       Top_10%_accuracy    = 0.3425
+06/23/2026 22:30:25 - INFO - __main__ -       Top_1_accuracy      = 0.2392
+06/23/2026 22:30:25 - INFO - __main__ -       Top_3_accuracy      = 0.4255
+06/23/2026 22:30:25 - INFO - __main__ -       Top_5_accuracy      = 0.5048
+06/23/2026 22:30:25 - INFO - __main__ -       Top_10_accuracy     = 0.6767
+06/23/2026 22:30:25 - INFO - __main__ -   New best eval_f1=0.9224, best_func_threshold=0.7303, saved to ./graph_model/20260623_202838/checkpoint-best-func_f1.pt
+06/23/2026 22:30:25 - INFO - __main__ -   ******** Epoch 59/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:32:17 - INFO - __main__ -   Epoch 59 finished. train_loss=0.00480, line_loss=0.00415, func_loss=0.00302, consistency_loss=0.00122, grad_norm_pre_clip=0.09622
+06/23/2026 22:32:20 - INFO - __main__ -       Accuracy            = 0.9914
+06/23/2026 22:32:20 - INFO - __main__ -       Precision           = 0.9544
+06/23/2026 22:32:20 - INFO - __main__ -       Recall              = 0.8944
+06/23/2026 22:32:20 - INFO - __main__ -       F1                  = 0.9234
+06/23/2026 22:32:20 - INFO - __main__ -       IoU                 = 0.1741
+06/23/2026 22:32:20 - INFO - __main__ -       MAR                 = 18.0570
+06/23/2026 22:32:20 - INFO - __main__ -       MFR                 = 13.8293
+06/23/2026 22:32:20 - INFO - __main__ -       IFA                 = 12.8293
+06/23/2026 22:32:20 - INFO - __main__ -       Top_5%_accuracy     = 0.2776
+06/23/2026 22:32:20 - INFO - __main__ -       Top_10%_accuracy    = 0.3365
+06/23/2026 22:32:20 - INFO - __main__ -       Top_1_accuracy      = 0.2296
+06/23/2026 22:32:20 - INFO - __main__ -       Top_3_accuracy      = 0.4183
+06/23/2026 22:32:20 - INFO - __main__ -       Top_5_accuracy      = 0.5120
+06/23/2026 22:32:20 - INFO - __main__ -       Top_10_accuracy     = 0.6803
+06/23/2026 22:32:20 - INFO - __main__ -   New best eval_f1=0.9234, best_func_threshold=0.8779, saved to ./graph_model/20260623_202838/checkpoint-best-func_f1.pt
+06/23/2026 22:32:20 - INFO - __main__ -   ******** Epoch 60/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:34:10 - INFO - __main__ -   Epoch 60 finished. train_loss=0.00400, line_loss=0.00343, func_loss=0.00265, consistency_loss=0.00123, grad_norm_pre_clip=0.09178
+06/23/2026 22:34:13 - INFO - __main__ -       Accuracy            = 0.9909
+06/23/2026 22:34:13 - INFO - __main__ -       Precision           = 0.9668
+06/23/2026 22:34:13 - INFO - __main__ -       Recall              = 0.8735
+06/23/2026 22:34:13 - INFO - __main__ -       F1                  = 0.9178
+06/23/2026 22:34:13 - INFO - __main__ -       IoU                 = 0.1754
+06/23/2026 22:34:13 - INFO - __main__ -       MAR                 = 18.2105
+06/23/2026 22:34:13 - INFO - __main__ -       MFR                 = 14.0220
+06/23/2026 22:34:13 - INFO - __main__ -       IFA                 = 13.0220
+06/23/2026 22:34:13 - INFO - __main__ -       Top_5%_accuracy     = 0.2861
+06/23/2026 22:34:13 - INFO - __main__ -       Top_10%_accuracy    = 0.3425
+06/23/2026 22:34:13 - INFO - __main__ -       Top_1_accuracy      = 0.2380
+06/23/2026 22:34:13 - INFO - __main__ -       Top_3_accuracy      = 0.4243
+06/23/2026 22:34:13 - INFO - __main__ -       Top_5_accuracy      = 0.5108
+06/23/2026 22:34:13 - INFO - __main__ -       Top_10_accuracy     = 0.6683
+06/23/2026 22:34:13 - INFO - __main__ -   ******** Epoch 61/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:36:03 - INFO - __main__ -   Epoch 61 finished. train_loss=0.00250, line_loss=0.00218, func_loss=0.00150, consistency_loss=0.00094, grad_norm_pre_clip=0.05102
+06/23/2026 22:36:06 - INFO - __main__ -       Accuracy            = 0.9910
+06/23/2026 22:36:06 - INFO - __main__ -       Precision           = 0.9613
+06/23/2026 22:36:06 - INFO - __main__ -       Recall              = 0.8817
+06/23/2026 22:36:06 - INFO - __main__ -       F1                  = 0.9198
+06/23/2026 22:36:06 - INFO - __main__ -       IoU                 = 0.1773
+06/23/2026 22:36:06 - INFO - __main__ -       MAR                 = 18.0861
+06/23/2026 22:36:06 - INFO - __main__ -       MFR                 = 14.0024
+06/23/2026 22:36:06 - INFO - __main__ -       IFA                 = 13.0024
+06/23/2026 22:36:06 - INFO - __main__ -       Top_5%_accuracy     = 0.2644
+06/23/2026 22:36:06 - INFO - __main__ -       Top_10%_accuracy    = 0.3221
+06/23/2026 22:36:06 - INFO - __main__ -       Top_1_accuracy      = 0.2127
+06/23/2026 22:36:06 - INFO - __main__ -       Top_3_accuracy      = 0.4183
+06/23/2026 22:36:06 - INFO - __main__ -       Top_5_accuracy      = 0.5012
+06/23/2026 22:36:06 - INFO - __main__ -       Top_10_accuracy     = 0.6671
+06/23/2026 22:36:06 - INFO - __main__ -   ******** Epoch 62/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:37:57 - INFO - __main__ -   Epoch 62 finished. train_loss=0.00499, line_loss=0.00428, func_loss=0.00335, consistency_loss=0.00135, grad_norm_pre_clip=0.11188
+06/23/2026 22:38:00 - INFO - __main__ -       Accuracy            = 0.9909
+06/23/2026 22:38:00 - INFO - __main__ -       Precision           = 0.9540
+06/23/2026 22:38:00 - INFO - __main__ -       Recall              = 0.8872
+06/23/2026 22:38:00 - INFO - __main__ -       F1                  = 0.9194
+06/23/2026 22:38:00 - INFO - __main__ -       IoU                 = 0.1774
+06/23/2026 22:38:00 - INFO - __main__ -       MAR                 = 18.0068
+06/23/2026 22:38:00 - INFO - __main__ -       MFR                 = 13.8524
+06/23/2026 22:38:00 - INFO - __main__ -       IFA                 = 12.8524
+06/23/2026 22:38:00 - INFO - __main__ -       Top_5%_accuracy     = 0.2788
+06/23/2026 22:38:00 - INFO - __main__ -       Top_10%_accuracy    = 0.3413
+06/23/2026 22:38:00 - INFO - __main__ -       Top_1_accuracy      = 0.2260
+06/23/2026 22:38:00 - INFO - __main__ -       Top_3_accuracy      = 0.4291
+06/23/2026 22:38:00 - INFO - __main__ -       Top_5_accuracy      = 0.5072
+06/23/2026 22:38:00 - INFO - __main__ -       Top_10_accuracy     = 0.6719
+06/23/2026 22:38:00 - INFO - __main__ -   ******** Epoch 63/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:39:50 - INFO - __main__ -   Epoch 63 finished. train_loss=0.00268, line_loss=0.00236, func_loss=0.00144, consistency_loss=0.00097, grad_norm_pre_clip=0.05302
+06/23/2026 22:39:53 - INFO - __main__ -       Accuracy            = 0.9912
+06/23/2026 22:39:53 - INFO - __main__ -       Precision           = 0.9679
+06/23/2026 22:39:53 - INFO - __main__ -       Recall              = 0.8781
+06/23/2026 22:39:53 - INFO - __main__ -       F1                  = 0.9208
+06/23/2026 22:39:53 - INFO - __main__ -       IoU                 = 0.1724
+06/23/2026 22:39:53 - INFO - __main__ -       MAR                 = 18.0883
+06/23/2026 22:39:53 - INFO - __main__ -       MFR                 = 13.9805
+06/23/2026 22:39:53 - INFO - __main__ -       IFA                 = 12.9805
+06/23/2026 22:39:53 - INFO - __main__ -       Top_5%_accuracy     = 0.2644
+06/23/2026 22:39:53 - INFO - __main__ -       Top_10%_accuracy    = 0.3257
+06/23/2026 22:39:53 - INFO - __main__ -       Top_1_accuracy      = 0.2139
+06/23/2026 22:39:53 - INFO - __main__ -       Top_3_accuracy      = 0.4195
+06/23/2026 22:39:53 - INFO - __main__ -       Top_5_accuracy      = 0.5036
+06/23/2026 22:39:53 - INFO - __main__ -       Top_10_accuracy     = 0.6671
+06/23/2026 22:39:53 - INFO - __main__ -   ******** Epoch 64/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:41:42 - INFO - __main__ -   Epoch 64 finished. train_loss=0.00380, line_loss=0.00328, func_loss=0.00242, consistency_loss=0.00112, grad_norm_pre_clip=0.09222
+06/23/2026 22:41:45 - INFO - __main__ -       Accuracy            = 0.9914
+06/23/2026 22:41:45 - INFO - __main__ -       Precision           = 0.9571
+06/23/2026 22:41:45 - INFO - __main__ -       Recall              = 0.8926
+06/23/2026 22:41:45 - INFO - __main__ -       F1                  = 0.9237
+06/23/2026 22:41:45 - INFO - __main__ -       IoU                 = 0.1786
+06/23/2026 22:41:45 - INFO - __main__ -       MAR                 = 17.9143
+06/23/2026 22:41:45 - INFO - __main__ -       MFR                 = 13.7841
+06/23/2026 22:41:45 - INFO - __main__ -       IFA                 = 12.7841
+06/23/2026 22:41:45 - INFO - __main__ -       Top_5%_accuracy     = 0.2921
+06/23/2026 22:41:45 - INFO - __main__ -       Top_10%_accuracy    = 0.3522
+06/23/2026 22:41:45 - INFO - __main__ -       Top_1_accuracy      = 0.2428
+06/23/2026 22:41:45 - INFO - __main__ -       Top_3_accuracy      = 0.4303
+06/23/2026 22:41:45 - INFO - __main__ -       Top_5_accuracy      = 0.5096
+06/23/2026 22:41:45 - INFO - __main__ -       Top_10_accuracy     = 0.6755
+06/23/2026 22:41:45 - INFO - __main__ -   New best eval_f1=0.9237, best_func_threshold=0.9916, saved to ./graph_model/20260623_202838/checkpoint-best-func_f1.pt
+06/23/2026 22:41:45 - INFO - __main__ -   ******** Epoch 65/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:43:36 - INFO - __main__ -   Epoch 65 finished. train_loss=0.00358, line_loss=0.00307, func_loss=0.00240, consistency_loss=0.00104, grad_norm_pre_clip=0.08614
+06/23/2026 22:43:39 - INFO - __main__ -       Accuracy            = 0.9903
+06/23/2026 22:43:39 - INFO - __main__ -       Precision           = 0.9589
+06/23/2026 22:43:39 - INFO - __main__ -       Recall              = 0.8708
+06/23/2026 22:43:39 - INFO - __main__ -       F1                  = 0.9127
+06/23/2026 22:43:39 - INFO - __main__ -       IoU                 = 0.1743
+06/23/2026 22:43:39 - INFO - __main__ -       MAR                 = 17.7991
+06/23/2026 22:43:39 - INFO - __main__ -       MFR                 = 13.5488
+06/23/2026 22:43:39 - INFO - __main__ -       IFA                 = 12.5488
+06/23/2026 22:43:39 - INFO - __main__ -       Top_5%_accuracy     = 0.2897
+06/23/2026 22:43:39 - INFO - __main__ -       Top_10%_accuracy    = 0.3534
+06/23/2026 22:43:39 - INFO - __main__ -       Top_1_accuracy      = 0.2344
+06/23/2026 22:43:39 - INFO - __main__ -       Top_3_accuracy      = 0.4171
+06/23/2026 22:43:39 - INFO - __main__ -       Top_5_accuracy      = 0.5204
+06/23/2026 22:43:39 - INFO - __main__ -       Top_10_accuracy     = 0.6755
+06/23/2026 22:43:39 - INFO - __main__ -   ******** Epoch 66/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:45:29 - INFO - __main__ -   Epoch 66 finished. train_loss=0.00353, line_loss=0.00305, func_loss=0.00226, consistency_loss=0.00120, grad_norm_pre_clip=0.08491
+06/23/2026 22:45:32 - INFO - __main__ -       Accuracy            = 0.9907
+06/23/2026 22:45:32 - INFO - __main__ -       Precision           = 0.9753
+06/23/2026 22:45:32 - INFO - __main__ -       Recall              = 0.8626
+06/23/2026 22:45:32 - INFO - __main__ -       F1                  = 0.9155
+06/23/2026 22:45:32 - INFO - __main__ -       IoU                 = 0.1784
+06/23/2026 22:45:32 - INFO - __main__ -       MAR                 = 18.0662
+06/23/2026 22:45:32 - INFO - __main__ -       MFR                 = 13.9780
+06/23/2026 22:45:32 - INFO - __main__ -       IFA                 = 12.9780
+06/23/2026 22:45:32 - INFO - __main__ -       Top_5%_accuracy     = 0.2692
+06/23/2026 22:45:32 - INFO - __main__ -       Top_10%_accuracy    = 0.3293
+06/23/2026 22:45:32 - INFO - __main__ -       Top_1_accuracy      = 0.2163
+06/23/2026 22:45:32 - INFO - __main__ -       Top_3_accuracy      = 0.4147
+06/23/2026 22:45:32 - INFO - __main__ -       Top_5_accuracy      = 0.5000
+06/23/2026 22:45:32 - INFO - __main__ -       Top_10_accuracy     = 0.6707
+06/23/2026 22:45:32 - INFO - __main__ -   ******** Epoch 67/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:47:20 - INFO - __main__ -   Epoch 67 finished. train_loss=0.00272, line_loss=0.00232, func_loss=0.00184, consistency_loss=0.00098, grad_norm_pre_clip=0.06147
+06/23/2026 22:47:23 - INFO - __main__ -       Accuracy            = 0.9912
+06/23/2026 22:47:23 - INFO - __main__ -       Precision           = 0.9389
+06/23/2026 22:47:23 - INFO - __main__ -       Recall              = 0.9090
+06/23/2026 22:47:23 - INFO - __main__ -       F1                  = 0.9237
+06/23/2026 22:47:23 - INFO - __main__ -       IoU                 = 0.1782
+06/23/2026 22:47:23 - INFO - __main__ -       MAR                 = 18.0076
+06/23/2026 22:47:23 - INFO - __main__ -       MFR                 = 13.7854
+06/23/2026 22:47:23 - INFO - __main__ -       IFA                 = 12.7854
+06/23/2026 22:47:23 - INFO - __main__ -       Top_5%_accuracy     = 0.2861
+06/23/2026 22:47:23 - INFO - __main__ -       Top_10%_accuracy    = 0.3486
+06/23/2026 22:47:23 - INFO - __main__ -       Top_1_accuracy      = 0.2320
+06/23/2026 22:47:23 - INFO - __main__ -       Top_3_accuracy      = 0.4255
+06/23/2026 22:47:23 - INFO - __main__ -       Top_5_accuracy      = 0.5060
+06/23/2026 22:47:23 - INFO - __main__ -       Top_10_accuracy     = 0.6755
+06/23/2026 22:47:23 - INFO - __main__ -   ******** Epoch 68/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:49:12 - INFO - __main__ -   Epoch 68 finished. train_loss=0.00215, line_loss=0.00182, func_loss=0.00150, consistency_loss=0.00080, grad_norm_pre_clip=0.04826
+06/23/2026 22:49:15 - INFO - __main__ -       Accuracy            = 0.9903
+06/23/2026 22:49:15 - INFO - __main__ -       Precision           = 0.9526
+06/23/2026 22:49:15 - INFO - __main__ -       Recall              = 0.8781
+06/23/2026 22:49:15 - INFO - __main__ -       F1                  = 0.9138
+06/23/2026 22:49:15 - INFO - __main__ -       IoU                 = 0.1904
+06/23/2026 22:49:15 - INFO - __main__ -       MAR                 = 18.0805
+06/23/2026 22:49:15 - INFO - __main__ -       MFR                 = 13.9366
+06/23/2026 22:49:15 - INFO - __main__ -       IFA                 = 12.9366
+06/23/2026 22:49:15 - INFO - __main__ -       Top_5%_accuracy     = 0.2788
+06/23/2026 22:49:15 - INFO - __main__ -       Top_10%_accuracy    = 0.3365
+06/23/2026 22:49:15 - INFO - __main__ -       Top_1_accuracy      = 0.2236
+06/23/2026 22:49:15 - INFO - __main__ -       Top_3_accuracy      = 0.4279
+06/23/2026 22:49:15 - INFO - __main__ -       Top_5_accuracy      = 0.5012
+06/23/2026 22:49:15 - INFO - __main__ -       Top_10_accuracy     = 0.6719
+06/23/2026 22:49:15 - INFO - __main__ -   ******** Epoch 69/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:51:02 - INFO - __main__ -   Epoch 69 finished. train_loss=0.00407, line_loss=0.00352, func_loss=0.00254, consistency_loss=0.00132, grad_norm_pre_clip=0.10292
+06/23/2026 22:51:05 - INFO - __main__ -       Accuracy            = 0.9909
+06/23/2026 22:51:05 - INFO - __main__ -       Precision           = 0.9585
+06/23/2026 22:51:05 - INFO - __main__ -       Recall              = 0.8826
+06/23/2026 22:51:05 - INFO - __main__ -       F1                  = 0.9190
+06/23/2026 22:51:05 - INFO - __main__ -       IoU                 = 0.1780
+06/23/2026 22:51:05 - INFO - __main__ -       MAR                 = 17.9889
+06/23/2026 22:51:05 - INFO - __main__ -       MFR                 = 13.8768
+06/23/2026 22:51:05 - INFO - __main__ -       IFA                 = 12.8768
+06/23/2026 22:51:05 - INFO - __main__ -       Top_5%_accuracy     = 0.2800
+06/23/2026 22:51:05 - INFO - __main__ -       Top_10%_accuracy    = 0.3401
+06/23/2026 22:51:05 - INFO - __main__ -       Top_1_accuracy      = 0.2308
+06/23/2026 22:51:05 - INFO - __main__ -       Top_3_accuracy      = 0.4207
+06/23/2026 22:51:05 - INFO - __main__ -       Top_5_accuracy      = 0.5072
+06/23/2026 22:51:05 - INFO - __main__ -       Top_10_accuracy     = 0.6731
+06/23/2026 22:51:05 - INFO - __main__ -   ******** Epoch 70/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:52:52 - INFO - __main__ -   Epoch 70 finished. train_loss=0.00206, line_loss=0.00171, func_loss=0.00159, consistency_loss=0.00085, grad_norm_pre_clip=0.04489
+06/23/2026 22:52:55 - INFO - __main__ -       Accuracy            = 0.9910
+06/23/2026 22:52:55 - INFO - __main__ -       Precision           = 0.9585
+06/23/2026 22:52:55 - INFO - __main__ -       Recall              = 0.8835
+06/23/2026 22:52:55 - INFO - __main__ -       F1                  = 0.9195
+06/23/2026 22:52:55 - INFO - __main__ -       IoU                 = 0.1744
+06/23/2026 22:52:55 - INFO - __main__ -       MAR                 = 18.0641
+06/23/2026 22:52:55 - INFO - __main__ -       MFR                 = 13.8768
+06/23/2026 22:52:55 - INFO - __main__ -       IFA                 = 12.8768
+06/23/2026 22:52:55 - INFO - __main__ -       Top_5%_accuracy     = 0.2764
+06/23/2026 22:52:55 - INFO - __main__ -       Top_10%_accuracy    = 0.3341
+06/23/2026 22:52:55 - INFO - __main__ -       Top_1_accuracy      = 0.2236
+06/23/2026 22:52:55 - INFO - __main__ -       Top_3_accuracy      = 0.4195
+06/23/2026 22:52:55 - INFO - __main__ -       Top_5_accuracy      = 0.5036
+06/23/2026 22:52:55 - INFO - __main__ -       Top_10_accuracy     = 0.6743
+06/23/2026 22:52:55 - INFO - __main__ -   ******** Epoch 71/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:54:45 - INFO - __main__ -   Epoch 71 finished. train_loss=0.00323, line_loss=0.00277, func_loss=0.00211, consistency_loss=0.00106, grad_norm_pre_clip=0.08390
+06/23/2026 22:54:48 - INFO - __main__ -       Accuracy            = 0.9911
+06/23/2026 22:54:48 - INFO - __main__ -       Precision           = 0.9717
+06/23/2026 22:54:48 - INFO - __main__ -       Recall              = 0.8735
+06/23/2026 22:54:48 - INFO - __main__ -       F1                  = 0.9200
+06/23/2026 22:54:48 - INFO - __main__ -       IoU                 = 0.1812
+06/23/2026 22:54:48 - INFO - __main__ -       MAR                 = 18.0517
+06/23/2026 22:54:48 - INFO - __main__ -       MFR                 = 13.9207
+06/23/2026 22:54:48 - INFO - __main__ -       IFA                 = 12.9207
+06/23/2026 22:54:48 - INFO - __main__ -       Top_5%_accuracy     = 0.3005
+06/23/2026 22:54:48 - INFO - __main__ -       Top_10%_accuracy    = 0.3558
+06/23/2026 22:54:48 - INFO - __main__ -       Top_1_accuracy      = 0.2452
+06/23/2026 22:54:48 - INFO - __main__ -       Top_3_accuracy      = 0.4231
+06/23/2026 22:54:48 - INFO - __main__ -       Top_5_accuracy      = 0.5012
+06/23/2026 22:54:48 - INFO - __main__ -       Top_10_accuracy     = 0.6695
+06/23/2026 22:54:48 - INFO - __main__ -   ******** Epoch 72/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:56:39 - INFO - __main__ -   Epoch 72 finished. train_loss=0.00199, line_loss=0.00170, func_loss=0.00136, consistency_loss=0.00079, grad_norm_pre_clip=0.04720
+06/23/2026 22:56:42 - INFO - __main__ -       Accuracy            = 0.9912
+06/23/2026 22:56:42 - INFO - __main__ -       Precision           = 0.9651
+06/23/2026 22:56:42 - INFO - __main__ -       Recall              = 0.8817
+06/23/2026 22:56:42 - INFO - __main__ -       F1                  = 0.9215
+06/23/2026 22:56:42 - INFO - __main__ -       IoU                 = 0.1753
+06/23/2026 22:56:42 - INFO - __main__ -       MAR                 = 18.2489
+06/23/2026 22:56:42 - INFO - __main__ -       MFR                 = 14.0793
+06/23/2026 22:56:42 - INFO - __main__ -       IFA                 = 13.0793
+06/23/2026 22:56:42 - INFO - __main__ -       Top_5%_accuracy     = 0.2861
+06/23/2026 22:56:42 - INFO - __main__ -       Top_10%_accuracy    = 0.3438
+06/23/2026 22:56:42 - INFO - __main__ -       Top_1_accuracy      = 0.2368
+06/23/2026 22:56:42 - INFO - __main__ -       Top_3_accuracy      = 0.4267
+06/23/2026 22:56:42 - INFO - __main__ -       Top_5_accuracy      = 0.5048
+06/23/2026 22:56:42 - INFO - __main__ -       Top_10_accuracy     = 0.6707
+06/23/2026 22:56:42 - INFO - __main__ -   ******** Epoch 73/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 22:58:32 - INFO - __main__ -   Epoch 73 finished. train_loss=0.00272, line_loss=0.00236, func_loss=0.00169, consistency_loss=0.00091, grad_norm_pre_clip=0.06407
+06/23/2026 22:58:35 - INFO - __main__ -       Accuracy            = 0.9910
+06/23/2026 22:58:35 - INFO - __main__ -       Precision           = 0.9585
+06/23/2026 22:58:35 - INFO - __main__ -       Recall              = 0.8835
+06/23/2026 22:58:35 - INFO - __main__ -       F1                  = 0.9195
+06/23/2026 22:58:35 - INFO - __main__ -       IoU                 = 0.1784
+06/23/2026 22:58:35 - INFO - __main__ -       MAR                 = 18.2288
+06/23/2026 22:58:35 - INFO - __main__ -       MFR                 = 14.1476
+06/23/2026 22:58:35 - INFO - __main__ -       IFA                 = 13.1476
+06/23/2026 22:58:35 - INFO - __main__ -       Top_5%_accuracy     = 0.2825
+06/23/2026 22:58:35 - INFO - __main__ -       Top_10%_accuracy    = 0.3365
+06/23/2026 22:58:35 - INFO - __main__ -       Top_1_accuracy      = 0.2320
+06/23/2026 22:58:35 - INFO - __main__ -       Top_3_accuracy      = 0.4171
+06/23/2026 22:58:35 - INFO - __main__ -       Top_5_accuracy      = 0.4988
+06/23/2026 22:58:35 - INFO - __main__ -       Top_10_accuracy     = 0.6695
+06/23/2026 22:58:35 - INFO - __main__ -   ******** Epoch 74/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:00:26 - INFO - __main__ -   Epoch 74 finished. train_loss=0.00177, line_loss=0.00150, func_loss=0.00125, consistency_loss=0.00068, grad_norm_pre_clip=0.03901
+06/23/2026 23:00:28 - INFO - __main__ -       Accuracy            = 0.9912
+06/23/2026 23:00:28 - INFO - __main__ -       Precision           = 0.9624
+06/23/2026 23:00:28 - INFO - __main__ -       Recall              = 0.8844
+06/23/2026 23:00:28 - INFO - __main__ -       F1                  = 0.9218
+06/23/2026 23:00:28 - INFO - __main__ -       IoU                 = 0.1752
+06/23/2026 23:00:28 - INFO - __main__ -       MAR                 = 18.1675
+06/23/2026 23:00:28 - INFO - __main__ -       MFR                 = 14.0341
+06/23/2026 23:00:28 - INFO - __main__ -       IFA                 = 13.0341
+06/23/2026 23:00:28 - INFO - __main__ -       Top_5%_accuracy     = 0.2764
+06/23/2026 23:00:28 - INFO - __main__ -       Top_10%_accuracy    = 0.3329
+06/23/2026 23:00:28 - INFO - __main__ -       Top_1_accuracy      = 0.2248
+06/23/2026 23:00:28 - INFO - __main__ -       Top_3_accuracy      = 0.4231
+06/23/2026 23:00:28 - INFO - __main__ -       Top_5_accuracy      = 0.4988
+06/23/2026 23:00:28 - INFO - __main__ -       Top_10_accuracy     = 0.6695
+06/23/2026 23:00:28 - INFO - __main__ -   ******** Epoch 75/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:02:18 - INFO - __main__ -   Epoch 75 finished. train_loss=0.00264, line_loss=0.00222, func_loss=0.00194, consistency_loss=0.00108, grad_norm_pre_clip=0.07244
+06/23/2026 23:02:21 - INFO - __main__ -       Accuracy            = 0.9912
+06/23/2026 23:02:21 - INFO - __main__ -       Precision           = 0.9605
+06/23/2026 23:02:21 - INFO - __main__ -       Recall              = 0.8854
+06/23/2026 23:02:21 - INFO - __main__ -       F1                  = 0.9214
+06/23/2026 23:02:21 - INFO - __main__ -       IoU                 = 0.1793
+06/23/2026 23:02:21 - INFO - __main__ -       MAR                 = 18.1791
+06/23/2026 23:02:21 - INFO - __main__ -       MFR                 = 13.9854
+06/23/2026 23:02:21 - INFO - __main__ -       IFA                 = 12.9854
+06/23/2026 23:02:21 - INFO - __main__ -       Top_5%_accuracy     = 0.2837
+06/23/2026 23:02:21 - INFO - __main__ -       Top_10%_accuracy    = 0.3438
+06/23/2026 23:02:21 - INFO - __main__ -       Top_1_accuracy      = 0.2320
+06/23/2026 23:02:21 - INFO - __main__ -       Top_3_accuracy      = 0.4171
+06/23/2026 23:02:21 - INFO - __main__ -       Top_5_accuracy      = 0.4976
+06/23/2026 23:02:21 - INFO - __main__ -       Top_10_accuracy     = 0.6647
+06/23/2026 23:02:21 - INFO - __main__ -   ******** Epoch 76/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:04:14 - INFO - __main__ -   Epoch 76 finished. train_loss=0.00233, line_loss=0.00194, func_loss=0.00178, consistency_loss=0.00098, grad_norm_pre_clip=0.06469
+06/23/2026 23:04:17 - INFO - __main__ -       Accuracy            = 0.9909
+06/23/2026 23:04:17 - INFO - __main__ -       Precision           = 0.9640
+06/23/2026 23:04:17 - INFO - __main__ -       Recall              = 0.8772
+06/23/2026 23:04:17 - INFO - __main__ -       F1                  = 0.9185
+06/23/2026 23:04:17 - INFO - __main__ -       IoU                 = 0.1800
+06/23/2026 23:04:17 - INFO - __main__ -       MAR                 = 17.8562
+06/23/2026 23:04:17 - INFO - __main__ -       MFR                 = 13.8085
+06/23/2026 23:04:17 - INFO - __main__ -       IFA                 = 12.8085
+06/23/2026 23:04:17 - INFO - __main__ -       Top_5%_accuracy     = 0.3005
+06/23/2026 23:04:17 - INFO - __main__ -       Top_10%_accuracy    = 0.3558
+06/23/2026 23:04:17 - INFO - __main__ -       Top_1_accuracy      = 0.2452
+06/23/2026 23:04:17 - INFO - __main__ -       Top_3_accuracy      = 0.4291
+06/23/2026 23:04:17 - INFO - __main__ -       Top_5_accuracy      = 0.5072
+06/23/2026 23:04:17 - INFO - __main__ -       Top_10_accuracy     = 0.6719
+06/23/2026 23:04:17 - INFO - __main__ -   ******** Epoch 77/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:06:00 - INFO - __main__ -   Epoch 77 finished. train_loss=0.00195, line_loss=0.00164, func_loss=0.00147, consistency_loss=0.00077, grad_norm_pre_clip=0.05262
+06/23/2026 23:06:03 - INFO - __main__ -       Accuracy            = 0.9908
+06/23/2026 23:06:03 - INFO - __main__ -       Precision           = 0.9686
+06/23/2026 23:06:03 - INFO - __main__ -       Recall              = 0.8708
+06/23/2026 23:06:03 - INFO - __main__ -       F1                  = 0.9171
+06/23/2026 23:06:03 - INFO - __main__ -       IoU                 = 0.1713
+06/23/2026 23:06:03 - INFO - __main__ -       MAR                 = 18.2604
+06/23/2026 23:06:03 - INFO - __main__ -       MFR                 = 14.1207
+06/23/2026 23:06:03 - INFO - __main__ -       IFA                 = 13.1207
+06/23/2026 23:06:03 - INFO - __main__ -       Top_5%_accuracy     = 0.2572
+06/23/2026 23:06:03 - INFO - __main__ -       Top_10%_accuracy    = 0.3173
+06/23/2026 23:06:03 - INFO - __main__ -       Top_1_accuracy      = 0.2043
+06/23/2026 23:06:03 - INFO - __main__ -       Top_3_accuracy      = 0.4159
+06/23/2026 23:06:03 - INFO - __main__ -       Top_5_accuracy      = 0.4976
+06/23/2026 23:06:03 - INFO - __main__ -       Top_10_accuracy     = 0.6647
+06/23/2026 23:06:03 - INFO - __main__ -   ******** Epoch 78/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:07:53 - INFO - __main__ -   Epoch 78 finished. train_loss=0.00192, line_loss=0.00158, func_loss=0.00157, consistency_loss=0.00087, grad_norm_pre_clip=0.05459
+06/23/2026 23:07:56 - INFO - __main__ -       Accuracy            = 0.9904
+06/23/2026 23:07:56 - INFO - __main__ -       Precision           = 0.9456
+06/23/2026 23:07:56 - INFO - __main__ -       Recall              = 0.8863
+06/23/2026 23:07:56 - INFO - __main__ -       F1                  = 0.9150
+06/23/2026 23:07:56 - INFO - __main__ -       IoU                 = 0.1781
+06/23/2026 23:07:56 - INFO - __main__ -       MAR                 = 18.2318
+06/23/2026 23:07:56 - INFO - __main__ -       MFR                 = 14.0768
+06/23/2026 23:07:56 - INFO - __main__ -       IFA                 = 13.0768
+06/23/2026 23:07:56 - INFO - __main__ -       Top_5%_accuracy     = 0.2861
+06/23/2026 23:07:56 - INFO - __main__ -       Top_10%_accuracy    = 0.3462
+06/23/2026 23:07:56 - INFO - __main__ -       Top_1_accuracy      = 0.2320
+06/23/2026 23:07:56 - INFO - __main__ -       Top_3_accuracy      = 0.4279
+06/23/2026 23:07:56 - INFO - __main__ -       Top_5_accuracy      = 0.5012
+06/23/2026 23:07:56 - INFO - __main__ -       Top_10_accuracy     = 0.6659
+06/23/2026 23:07:56 - INFO - __main__ -   ******** Epoch 79/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:09:47 - INFO - __main__ -   Epoch 79 finished. train_loss=0.00178, line_loss=0.00149, func_loss=0.00133, consistency_loss=0.00072, grad_norm_pre_clip=0.04548
+06/23/2026 23:09:50 - INFO - __main__ -       Accuracy            = 0.9911
+06/23/2026 23:09:50 - INFO - __main__ -       Precision           = 0.9506
+06/23/2026 23:09:50 - INFO - __main__ -       Recall              = 0.8935
+06/23/2026 23:09:50 - INFO - __main__ -       F1                  = 0.9212
+06/23/2026 23:09:50 - INFO - __main__ -       IoU                 = 0.1776
+06/23/2026 23:09:50 - INFO - __main__ -       MAR                 = 18.2125
+06/23/2026 23:09:50 - INFO - __main__ -       MFR                 = 14.0732
+06/23/2026 23:09:50 - INFO - __main__ -       IFA                 = 13.0732
+06/23/2026 23:09:50 - INFO - __main__ -       Top_5%_accuracy     = 0.2873
+06/23/2026 23:09:50 - INFO - __main__ -       Top_10%_accuracy    = 0.3413
+06/23/2026 23:09:50 - INFO - __main__ -       Top_1_accuracy      = 0.2320
+06/23/2026 23:09:50 - INFO - __main__ -       Top_3_accuracy      = 0.4195
+06/23/2026 23:09:50 - INFO - __main__ -       Top_5_accuracy      = 0.5000
+06/23/2026 23:09:50 - INFO - __main__ -       Top_10_accuracy     = 0.6707
+06/23/2026 23:09:50 - INFO - __main__ -   ******** Epoch 80/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:11:41 - INFO - __main__ -   Epoch 80 finished. train_loss=0.00226, line_loss=0.00189, func_loss=0.00170, consistency_loss=0.00090, grad_norm_pre_clip=0.05720
+06/23/2026 23:11:44 - INFO - __main__ -       Accuracy            = 0.9913
+06/23/2026 23:11:44 - INFO - __main__ -       Precision           = 0.9633
+06/23/2026 23:11:44 - INFO - __main__ -       Recall              = 0.8844
+06/23/2026 23:11:44 - INFO - __main__ -       F1                  = 0.9222
+06/23/2026 23:11:44 - INFO - __main__ -       IoU                 = 0.1791
+06/23/2026 23:11:44 - INFO - __main__ -       MAR                 = 18.1674
+06/23/2026 23:11:44 - INFO - __main__ -       MFR                 = 14.1098
+06/23/2026 23:11:44 - INFO - __main__ -       IFA                 = 13.1098
+06/23/2026 23:11:44 - INFO - __main__ -       Top_5%_accuracy     = 0.2957
+06/23/2026 23:11:44 - INFO - __main__ -       Top_10%_accuracy    = 0.3558
+06/23/2026 23:11:44 - INFO - __main__ -       Top_1_accuracy      = 0.2512
+06/23/2026 23:11:44 - INFO - __main__ -       Top_3_accuracy      = 0.4219
+06/23/2026 23:11:44 - INFO - __main__ -       Top_5_accuracy      = 0.5072
+06/23/2026 23:11:44 - INFO - __main__ -       Top_10_accuracy     = 0.6755
+06/23/2026 23:11:44 - INFO - __main__ -   ******** Epoch 81/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:13:34 - INFO - __main__ -   Epoch 81 finished. train_loss=0.00122, line_loss=0.00101, func_loss=0.00096, consistency_loss=0.00061, grad_norm_pre_clip=0.02553
+06/23/2026 23:13:37 - INFO - __main__ -       Accuracy            = 0.9917
+06/23/2026 23:13:37 - INFO - __main__ -       Precision           = 0.9618
+06/23/2026 23:13:37 - INFO - __main__ -       Recall              = 0.8935
+06/23/2026 23:13:37 - INFO - __main__ -       F1                  = 0.9264
+06/23/2026 23:13:37 - INFO - __main__ -       IoU                 = 0.1740
+06/23/2026 23:13:37 - INFO - __main__ -       MAR                 = 18.1632
+06/23/2026 23:13:37 - INFO - __main__ -       MFR                 = 14.1146
+06/23/2026 23:13:37 - INFO - __main__ -       IFA                 = 13.1146
+06/23/2026 23:13:37 - INFO - __main__ -       Top_5%_accuracy     = 0.2776
+06/23/2026 23:13:37 - INFO - __main__ -       Top_10%_accuracy    = 0.3329
+06/23/2026 23:13:37 - INFO - __main__ -       Top_1_accuracy      = 0.2248
+06/23/2026 23:13:37 - INFO - __main__ -       Top_3_accuracy      = 0.4183
+06/23/2026 23:13:37 - INFO - __main__ -       Top_5_accuracy      = 0.5012
+06/23/2026 23:13:37 - INFO - __main__ -       Top_10_accuracy     = 0.6659
+06/23/2026 23:13:37 - INFO - __main__ -   New best eval_f1=0.9264, best_func_threshold=0.9961, saved to ./graph_model/20260623_202838/checkpoint-best-func_f1.pt
+06/23/2026 23:13:37 - INFO - __main__ -   ******** Epoch 82/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:15:27 - INFO - __main__ -   Epoch 82 finished. train_loss=0.00185, line_loss=0.00151, func_loss=0.00159, consistency_loss=0.00070, grad_norm_pre_clip=0.04224
+06/23/2026 23:15:30 - INFO - __main__ -       Accuracy            = 0.9911
+06/23/2026 23:15:30 - INFO - __main__ -       Precision           = 0.9455
+06/23/2026 23:15:30 - INFO - __main__ -       Recall              = 0.8990
+06/23/2026 23:15:30 - INFO - __main__ -       F1                  = 0.9216
+06/23/2026 23:15:30 - INFO - __main__ -       IoU                 = 0.1748
+06/23/2026 23:15:30 - INFO - __main__ -       MAR                 = 18.2526
+06/23/2026 23:15:30 - INFO - __main__ -       MFR                 = 14.0317
+06/23/2026 23:15:30 - INFO - __main__ -       IFA                 = 13.0317
+06/23/2026 23:15:30 - INFO - __main__ -       Top_5%_accuracy     = 0.2692
+06/23/2026 23:15:30 - INFO - __main__ -       Top_10%_accuracy    = 0.3269
+06/23/2026 23:15:30 - INFO - __main__ -       Top_1_accuracy      = 0.2163
+06/23/2026 23:15:30 - INFO - __main__ -       Top_3_accuracy      = 0.4255
+06/23/2026 23:15:30 - INFO - __main__ -       Top_5_accuracy      = 0.5024
+06/23/2026 23:15:30 - INFO - __main__ -       Top_10_accuracy     = 0.6647
+06/23/2026 23:15:30 - INFO - __main__ -   ******** Epoch 83/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:17:07 - INFO - __main__ -   Epoch 83 finished. train_loss=0.00166, line_loss=0.00136, func_loss=0.00136, consistency_loss=0.00079, grad_norm_pre_clip=0.04479
+06/23/2026 23:17:10 - INFO - __main__ -       Accuracy            = 0.9916
+06/23/2026 23:17:10 - INFO - __main__ -       Precision           = 0.9635
+06/23/2026 23:17:10 - INFO - __main__ -       Recall              = 0.8890
+06/23/2026 23:17:10 - INFO - __main__ -       F1                  = 0.9248
+06/23/2026 23:17:10 - INFO - __main__ -       IoU                 = 0.1761
+06/23/2026 23:17:10 - INFO - __main__ -       MAR                 = 18.2176
+06/23/2026 23:17:10 - INFO - __main__ -       MFR                 = 14.1915
+06/23/2026 23:17:10 - INFO - __main__ -       IFA                 = 13.1915
+06/23/2026 23:17:10 - INFO - __main__ -       Top_5%_accuracy     = 0.2788
+06/23/2026 23:17:10 - INFO - __main__ -       Top_10%_accuracy    = 0.3353
+06/23/2026 23:17:10 - INFO - __main__ -       Top_1_accuracy      = 0.2248
+06/23/2026 23:17:10 - INFO - __main__ -       Top_3_accuracy      = 0.4255
+06/23/2026 23:17:10 - INFO - __main__ -       Top_5_accuracy      = 0.5060
+06/23/2026 23:17:10 - INFO - __main__ -       Top_10_accuracy     = 0.6635
+06/23/2026 23:17:10 - INFO - __main__ -   ******** Epoch 84/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:18:56 - INFO - __main__ -   Epoch 84 finished. train_loss=0.00166, line_loss=0.00136, func_loss=0.00139, consistency_loss=0.00067, grad_norm_pre_clip=0.04230
+06/23/2026 23:18:59 - INFO - __main__ -       Accuracy            = 0.9915
+06/23/2026 23:18:59 - INFO - __main__ -       Precision           = 0.9563
+06/23/2026 23:18:59 - INFO - __main__ -       Recall              = 0.8954
+06/23/2026 23:18:59 - INFO - __main__ -       F1                  = 0.9248
+06/23/2026 23:18:59 - INFO - __main__ -       IoU                 = 0.1768
+06/23/2026 23:18:59 - INFO - __main__ -       MAR                 = 18.4421
+06/23/2026 23:18:59 - INFO - __main__ -       MFR                 = 14.2232
+06/23/2026 23:18:59 - INFO - __main__ -       IFA                 = 13.2232
+06/23/2026 23:18:59 - INFO - __main__ -       Top_5%_accuracy     = 0.2680
+06/23/2026 23:18:59 - INFO - __main__ -       Top_10%_accuracy    = 0.3293
+06/23/2026 23:18:59 - INFO - __main__ -       Top_1_accuracy      = 0.2212
+06/23/2026 23:18:59 - INFO - __main__ -       Top_3_accuracy      = 0.4159
+06/23/2026 23:18:59 - INFO - __main__ -       Top_5_accuracy      = 0.5012
+06/23/2026 23:18:59 - INFO - __main__ -       Top_10_accuracy     = 0.6611
+06/23/2026 23:18:59 - INFO - __main__ -   ******** Epoch 85/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:20:49 - INFO - __main__ -   Epoch 85 finished. train_loss=0.00096, line_loss=0.00079, func_loss=0.00078, consistency_loss=0.00050, grad_norm_pre_clip=0.01826
+06/23/2026 23:20:52 - INFO - __main__ -       Accuracy            = 0.9910
+06/23/2026 23:20:52 - INFO - __main__ -       Precision           = 0.9506
+06/23/2026 23:20:52 - INFO - __main__ -       Recall              = 0.8926
+06/23/2026 23:20:52 - INFO - __main__ -       F1                  = 0.9207
+06/23/2026 23:20:52 - INFO - __main__ -       IoU                 = 0.1708
+06/23/2026 23:20:52 - INFO - __main__ -       MAR                 = 18.4741
+06/23/2026 23:20:52 - INFO - __main__ -       MFR                 = 14.5146
+06/23/2026 23:20:52 - INFO - __main__ -       IFA                 = 13.5146
+06/23/2026 23:20:52 - INFO - __main__ -       Top_5%_accuracy     = 0.2680
+06/23/2026 23:20:52 - INFO - __main__ -       Top_10%_accuracy    = 0.3341
+06/23/2026 23:20:52 - INFO - __main__ -       Top_1_accuracy      = 0.2248
+06/23/2026 23:20:52 - INFO - __main__ -       Top_3_accuracy      = 0.4183
+06/23/2026 23:20:52 - INFO - __main__ -       Top_5_accuracy      = 0.5024
+06/23/2026 23:20:52 - INFO - __main__ -       Top_10_accuracy     = 0.6611
+06/23/2026 23:20:52 - INFO - __main__ -   ******** Epoch 86/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:22:42 - INFO - __main__ -   Epoch 86 finished. train_loss=0.00178, line_loss=0.00150, func_loss=0.00127, consistency_loss=0.00075, grad_norm_pre_clip=0.05092
+06/23/2026 23:22:45 - INFO - __main__ -       Accuracy            = 0.9914
+06/23/2026 23:22:45 - INFO - __main__ -       Precision           = 0.9588
+06/23/2026 23:22:45 - INFO - __main__ -       Recall              = 0.8899
+06/23/2026 23:22:45 - INFO - __main__ -       F1                  = 0.9231
+06/23/2026 23:22:45 - INFO - __main__ -       IoU                 = 0.1825
+06/23/2026 23:22:45 - INFO - __main__ -       MAR                 = 18.3158
+06/23/2026 23:22:45 - INFO - __main__ -       MFR                 = 14.0756
+06/23/2026 23:22:45 - INFO - __main__ -       IFA                 = 13.0756
+06/23/2026 23:22:45 - INFO - __main__ -       Top_5%_accuracy     = 0.2800
+06/23/2026 23:22:45 - INFO - __main__ -       Top_10%_accuracy    = 0.3389
+06/23/2026 23:22:45 - INFO - __main__ -       Top_1_accuracy      = 0.2284
+06/23/2026 23:22:45 - INFO - __main__ -       Top_3_accuracy      = 0.4267
+06/23/2026 23:22:45 - INFO - __main__ -       Top_5_accuracy      = 0.5036
+06/23/2026 23:22:45 - INFO - __main__ -       Top_10_accuracy     = 0.6635
+06/23/2026 23:22:45 - INFO - __main__ -   ******** Epoch 87/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:24:35 - INFO - __main__ -   Epoch 87 finished. train_loss=0.00146, line_loss=0.00118, func_loss=0.00132, consistency_loss=0.00065, grad_norm_pre_clip=0.04049
+06/23/2026 23:24:38 - INFO - __main__ -       Accuracy            = 0.9912
+06/23/2026 23:24:38 - INFO - __main__ -       Precision           = 0.9499
+06/23/2026 23:24:38 - INFO - __main__ -       Recall              = 0.8972
+06/23/2026 23:24:38 - INFO - __main__ -       F1                  = 0.9228
+06/23/2026 23:24:38 - INFO - __main__ -       IoU                 = 0.1774
+06/23/2026 23:24:38 - INFO - __main__ -       MAR                 = 18.2549
+06/23/2026 23:24:38 - INFO - __main__ -       MFR                 = 14.1439
+06/23/2026 23:24:38 - INFO - __main__ -       IFA                 = 13.1439
+06/23/2026 23:24:38 - INFO - __main__ -       Top_5%_accuracy     = 0.2716
+06/23/2026 23:24:38 - INFO - __main__ -       Top_10%_accuracy    = 0.3341
+06/23/2026 23:24:38 - INFO - __main__ -       Top_1_accuracy      = 0.2224
+06/23/2026 23:24:38 - INFO - __main__ -       Top_3_accuracy      = 0.4195
+06/23/2026 23:24:38 - INFO - __main__ -       Top_5_accuracy      = 0.5036
+06/23/2026 23:24:38 - INFO - __main__ -       Top_10_accuracy     = 0.6635
+06/23/2026 23:24:38 - INFO - __main__ -   ******** Epoch 88/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:26:28 - INFO - __main__ -   Epoch 88 finished. train_loss=0.00095, line_loss=0.00077, func_loss=0.00083, consistency_loss=0.00047, grad_norm_pre_clip=0.01824
+06/23/2026 23:26:31 - INFO - __main__ -       Accuracy            = 0.9918
+06/23/2026 23:26:31 - INFO - __main__ -       Precision           = 0.9556
+06/23/2026 23:26:31 - INFO - __main__ -       Recall              = 0.9008
+06/23/2026 23:26:31 - INFO - __main__ -       F1                  = 0.9274
+06/23/2026 23:26:31 - INFO - __main__ -       IoU                 = 0.1763
+06/23/2026 23:26:31 - INFO - __main__ -       MAR                 = 18.0385
+06/23/2026 23:26:31 - INFO - __main__ -       MFR                 = 13.8512
+06/23/2026 23:26:31 - INFO - __main__ -       IFA                 = 12.8512
+06/23/2026 23:26:31 - INFO - __main__ -       Top_5%_accuracy     = 0.2704
+06/23/2026 23:26:31 - INFO - __main__ -       Top_10%_accuracy    = 0.3305
+06/23/2026 23:26:31 - INFO - __main__ -       Top_1_accuracy      = 0.2139
+06/23/2026 23:26:31 - INFO - __main__ -       Top_3_accuracy      = 0.4255
+06/23/2026 23:26:31 - INFO - __main__ -       Top_5_accuracy      = 0.5072
+06/23/2026 23:26:31 - INFO - __main__ -       Top_10_accuracy     = 0.6719
+06/23/2026 23:26:31 - INFO - __main__ -   New best eval_f1=0.9274, best_func_threshold=0.9631, saved to ./graph_model/20260623_202838/checkpoint-best-func_f1.pt
+06/23/2026 23:26:31 - INFO - __main__ -   ******** Epoch 89/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:28:21 - INFO - __main__ -   Epoch 89 finished. train_loss=0.00125, line_loss=0.00102, func_loss=0.00107, consistency_loss=0.00062, grad_norm_pre_clip=0.03311
+06/23/2026 23:28:23 - INFO - __main__ -       Accuracy            = 0.9916
+06/23/2026 23:28:23 - INFO - __main__ -       Precision           = 0.9572
+06/23/2026 23:28:23 - INFO - __main__ -       Recall              = 0.8954
+06/23/2026 23:28:23 - INFO - __main__ -       F1                  = 0.9252
+06/23/2026 23:28:23 - INFO - __main__ -       IoU                 = 0.1760
+06/23/2026 23:28:23 - INFO - __main__ -       MAR                 = 17.9649
+06/23/2026 23:28:23 - INFO - __main__ -       MFR                 = 13.8793
+06/23/2026 23:28:23 - INFO - __main__ -       IFA                 = 12.8793
+06/23/2026 23:28:23 - INFO - __main__ -       Top_5%_accuracy     = 0.2800
+06/23/2026 23:28:23 - INFO - __main__ -       Top_10%_accuracy    = 0.3365
+06/23/2026 23:28:23 - INFO - __main__ -       Top_1_accuracy      = 0.2260
+06/23/2026 23:28:23 - INFO - __main__ -       Top_3_accuracy      = 0.4279
+06/23/2026 23:28:23 - INFO - __main__ -       Top_5_accuracy      = 0.5084
+06/23/2026 23:28:23 - INFO - __main__ -       Top_10_accuracy     = 0.6683
+06/23/2026 23:28:23 - INFO - __main__ -   ******** Epoch 90/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:30:14 - INFO - __main__ -   Epoch 90 finished. train_loss=0.00106, line_loss=0.00089, func_loss=0.00078, consistency_loss=0.00054, grad_norm_pre_clip=0.02402
+06/23/2026 23:30:16 - INFO - __main__ -       Accuracy            = 0.9914
+06/23/2026 23:30:16 - INFO - __main__ -       Precision           = 0.9544
+06/23/2026 23:30:16 - INFO - __main__ -       Recall              = 0.8944
+06/23/2026 23:30:16 - INFO - __main__ -       F1                  = 0.9234
+06/23/2026 23:30:16 - INFO - __main__ -       IoU                 = 0.1771
+06/23/2026 23:30:16 - INFO - __main__ -       MAR                 = 18.2358
+06/23/2026 23:30:16 - INFO - __main__ -       MFR                 = 14.1951
+06/23/2026 23:30:16 - INFO - __main__ -       IFA                 = 13.1951
+06/23/2026 23:30:16 - INFO - __main__ -       Top_5%_accuracy     = 0.2740
+06/23/2026 23:30:16 - INFO - __main__ -       Top_10%_accuracy    = 0.3317
+06/23/2026 23:30:16 - INFO - __main__ -       Top_1_accuracy      = 0.2260
+06/23/2026 23:30:16 - INFO - __main__ -       Top_3_accuracy      = 0.4207
+06/23/2026 23:30:16 - INFO - __main__ -       Top_5_accuracy      = 0.5036
+06/23/2026 23:30:16 - INFO - __main__ -       Top_10_accuracy     = 0.6659
+06/23/2026 23:30:16 - INFO - __main__ -   ******** Epoch 91/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:32:07 - INFO - __main__ -   Epoch 91 finished. train_loss=0.00123, line_loss=0.00102, func_loss=0.00094, consistency_loss=0.00057, grad_norm_pre_clip=0.03613
+06/23/2026 23:32:10 - INFO - __main__ -       Accuracy            = 0.9912
+06/23/2026 23:32:10 - INFO - __main__ -       Precision           = 0.9698
+06/23/2026 23:32:10 - INFO - __main__ -       Recall              = 0.8772
+06/23/2026 23:32:10 - INFO - __main__ -       F1                  = 0.9212
+06/23/2026 23:32:10 - INFO - __main__ -       IoU                 = 0.1813
+06/23/2026 23:32:10 - INFO - __main__ -       MAR                 = 18.1993
+06/23/2026 23:32:10 - INFO - __main__ -       MFR                 = 14.1707
+06/23/2026 23:32:10 - INFO - __main__ -       IFA                 = 13.1707
+06/23/2026 23:32:10 - INFO - __main__ -       Top_5%_accuracy     = 0.2776
+06/23/2026 23:32:10 - INFO - __main__ -       Top_10%_accuracy    = 0.3450
+06/23/2026 23:32:10 - INFO - __main__ -       Top_1_accuracy      = 0.2308
+06/23/2026 23:32:10 - INFO - __main__ -       Top_3_accuracy      = 0.4219
+06/23/2026 23:32:10 - INFO - __main__ -       Top_5_accuracy      = 0.5012
+06/23/2026 23:32:10 - INFO - __main__ -       Top_10_accuracy     = 0.6695
+06/23/2026 23:32:10 - INFO - __main__ -   ******** Epoch 92/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:34:00 - INFO - __main__ -   Epoch 92 finished. train_loss=0.00099, line_loss=0.00080, func_loss=0.00087, consistency_loss=0.00049, grad_norm_pre_clip=0.02259
+06/23/2026 23:34:03 - INFO - __main__ -       Accuracy            = 0.9914
+06/23/2026 23:34:03 - INFO - __main__ -       Precision           = 0.9625
+06/23/2026 23:34:03 - INFO - __main__ -       Recall              = 0.8872
+06/23/2026 23:34:03 - INFO - __main__ -       F1                  = 0.9233
+06/23/2026 23:34:03 - INFO - __main__ -       IoU                 = 0.1750
+06/23/2026 23:34:03 - INFO - __main__ -       MAR                 = 18.1752
+06/23/2026 23:34:03 - INFO - __main__ -       MFR                 = 14.1366
+06/23/2026 23:34:03 - INFO - __main__ -       IFA                 = 13.1366
+06/23/2026 23:34:03 - INFO - __main__ -       Top_5%_accuracy     = 0.2764
+06/23/2026 23:34:03 - INFO - __main__ -       Top_10%_accuracy    = 0.3353
+06/23/2026 23:34:03 - INFO - __main__ -       Top_1_accuracy      = 0.2308
+06/23/2026 23:34:03 - INFO - __main__ -       Top_3_accuracy      = 0.4171
+06/23/2026 23:34:03 - INFO - __main__ -       Top_5_accuracy      = 0.5000
+06/23/2026 23:34:03 - INFO - __main__ -       Top_10_accuracy     = 0.6683
+06/23/2026 23:34:03 - INFO - __main__ -   ******** Epoch 93/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:35:48 - INFO - __main__ -   Epoch 93 finished. train_loss=0.00100, line_loss=0.00079, func_loss=0.00098, consistency_loss=0.00051, grad_norm_pre_clip=0.02522
+06/23/2026 23:35:51 - INFO - __main__ -       Accuracy            = 0.9914
+06/23/2026 23:35:51 - INFO - __main__ -       Precision           = 0.9553
+06/23/2026 23:35:51 - INFO - __main__ -       Recall              = 0.8935
+06/23/2026 23:35:51 - INFO - __main__ -       F1                  = 0.9234
+06/23/2026 23:35:51 - INFO - __main__ -       IoU                 = 0.1669
+06/23/2026 23:35:51 - INFO - __main__ -       MAR                 = 18.1014
+06/23/2026 23:35:51 - INFO - __main__ -       MFR                 = 14.0598
+06/23/2026 23:35:51 - INFO - __main__ -       IFA                 = 13.0598
+06/23/2026 23:35:51 - INFO - __main__ -       Top_5%_accuracy     = 0.2752
+06/23/2026 23:35:51 - INFO - __main__ -       Top_10%_accuracy    = 0.3329
+06/23/2026 23:35:51 - INFO - __main__ -       Top_1_accuracy      = 0.2272
+06/23/2026 23:35:51 - INFO - __main__ -       Top_3_accuracy      = 0.4207
+06/23/2026 23:35:51 - INFO - __main__ -       Top_5_accuracy      = 0.5060
+06/23/2026 23:35:51 - INFO - __main__ -       Top_10_accuracy     = 0.6707
+06/23/2026 23:35:51 - INFO - __main__ -   ******** Epoch 94/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:37:18 - INFO - __main__ -   Epoch 94 finished. train_loss=0.00098, line_loss=0.00079, func_loss=0.00090, consistency_loss=0.00047, grad_norm_pre_clip=0.02256
+06/23/2026 23:37:21 - INFO - __main__ -       Accuracy            = 0.9911
+06/23/2026 23:37:21 - INFO - __main__ -       Precision           = 0.9481
+06/23/2026 23:37:21 - INFO - __main__ -       Recall              = 0.8972
+06/23/2026 23:37:21 - INFO - __main__ -       F1                  = 0.9219
+06/23/2026 23:37:21 - INFO - __main__ -       IoU                 = 0.1775
+06/23/2026 23:37:21 - INFO - __main__ -       MAR                 = 18.3027
+06/23/2026 23:37:21 - INFO - __main__ -       MFR                 = 14.1622
+06/23/2026 23:37:21 - INFO - __main__ -       IFA                 = 13.1622
+06/23/2026 23:37:21 - INFO - __main__ -       Top_5%_accuracy     = 0.2825
+06/23/2026 23:37:21 - INFO - __main__ -       Top_10%_accuracy    = 0.3413
+06/23/2026 23:37:21 - INFO - __main__ -       Top_1_accuracy      = 0.2332
+06/23/2026 23:37:21 - INFO - __main__ -       Top_3_accuracy      = 0.4231
+06/23/2026 23:37:21 - INFO - __main__ -       Top_5_accuracy      = 0.5048
+06/23/2026 23:37:21 - INFO - __main__ -       Top_10_accuracy     = 0.6635
+06/23/2026 23:37:21 - INFO - __main__ -   ******** Epoch 95/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:38:46 - INFO - __main__ -   Epoch 95 finished. train_loss=0.00145, line_loss=0.00118, func_loss=0.00125, consistency_loss=0.00063, grad_norm_pre_clip=0.04218
+06/23/2026 23:38:49 - INFO - __main__ -       Accuracy            = 0.9912
+06/23/2026 23:38:49 - INFO - __main__ -       Precision           = 0.9633
+06/23/2026 23:38:49 - INFO - __main__ -       Recall              = 0.8835
+06/23/2026 23:38:49 - INFO - __main__ -       F1                  = 0.9217
+06/23/2026 23:38:49 - INFO - __main__ -       IoU                 = 0.1753
+06/23/2026 23:38:49 - INFO - __main__ -       MAR                 = 18.3616
+06/23/2026 23:38:49 - INFO - __main__ -       MFR                 = 14.2171
+06/23/2026 23:38:49 - INFO - __main__ -       IFA                 = 13.2171
+06/23/2026 23:38:49 - INFO - __main__ -       Top_5%_accuracy     = 0.2704
+06/23/2026 23:38:49 - INFO - __main__ -       Top_10%_accuracy    = 0.3293
+06/23/2026 23:38:49 - INFO - __main__ -       Top_1_accuracy      = 0.2175
+06/23/2026 23:38:49 - INFO - __main__ -       Top_3_accuracy      = 0.4231
+06/23/2026 23:38:49 - INFO - __main__ -       Top_5_accuracy      = 0.5024
+06/23/2026 23:38:49 - INFO - __main__ -       Top_10_accuracy     = 0.6659
+06/23/2026 23:38:49 - INFO - __main__ -   ******** Epoch 96/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:40:41 - INFO - __main__ -   Epoch 96 finished. train_loss=0.00078, line_loss=0.00061, func_loss=0.00076, consistency_loss=0.00041, grad_norm_pre_clip=0.01556
+06/23/2026 23:40:44 - INFO - __main__ -       Accuracy            = 0.9906
+06/23/2026 23:40:44 - INFO - __main__ -       Precision           = 0.9390
+06/23/2026 23:40:44 - INFO - __main__ -       Recall              = 0.8963
+06/23/2026 23:40:44 - INFO - __main__ -       F1                  = 0.9171
+06/23/2026 23:40:44 - INFO - __main__ -       IoU                 = 0.1828
+06/23/2026 23:40:44 - INFO - __main__ -       MAR                 = 18.4393
+06/23/2026 23:40:44 - INFO - __main__ -       MFR                 = 14.3317
+06/23/2026 23:40:44 - INFO - __main__ -       IFA                 = 13.3317
+06/23/2026 23:40:44 - INFO - __main__ -       Top_5%_accuracy     = 0.2740
+06/23/2026 23:40:44 - INFO - __main__ -       Top_10%_accuracy    = 0.3365
+06/23/2026 23:40:44 - INFO - __main__ -       Top_1_accuracy      = 0.2224
+06/23/2026 23:40:44 - INFO - __main__ -       Top_3_accuracy      = 0.4207
+06/23/2026 23:40:44 - INFO - __main__ -       Top_5_accuracy      = 0.5012
+06/23/2026 23:40:44 - INFO - __main__ -       Top_10_accuracy     = 0.6599
+06/23/2026 23:40:44 - INFO - __main__ -   ******** Epoch 97/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:42:36 - INFO - __main__ -   Epoch 97 finished. train_loss=0.00102, line_loss=0.00083, func_loss=0.00088, consistency_loss=0.00046, grad_norm_pre_clip=0.02510
+06/23/2026 23:42:39 - INFO - __main__ -       Accuracy            = 0.9912
+06/23/2026 23:42:39 - INFO - __main__ -       Precision           = 0.9642
+06/23/2026 23:42:39 - INFO - __main__ -       Recall              = 0.8826
+06/23/2026 23:42:39 - INFO - __main__ -       F1                  = 0.9216
+06/23/2026 23:42:39 - INFO - __main__ -       IoU                 = 0.1713
+06/23/2026 23:42:39 - INFO - __main__ -       MAR                 = 18.3753
+06/23/2026 23:42:39 - INFO - __main__ -       MFR                 = 14.1902
+06/23/2026 23:42:39 - INFO - __main__ -       IFA                 = 13.1902
+06/23/2026 23:42:39 - INFO - __main__ -       Top_5%_accuracy     = 0.2656
+06/23/2026 23:42:39 - INFO - __main__ -       Top_10%_accuracy    = 0.3221
+06/23/2026 23:42:39 - INFO - __main__ -       Top_1_accuracy      = 0.2139
+06/23/2026 23:42:39 - INFO - __main__ -       Top_3_accuracy      = 0.4159
+06/23/2026 23:42:39 - INFO - __main__ -       Top_5_accuracy      = 0.5000
+06/23/2026 23:42:39 - INFO - __main__ -       Top_10_accuracy     = 0.6683
+06/23/2026 23:42:39 - INFO - __main__ -   ******** Epoch 98/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:44:29 - INFO - __main__ -   Epoch 98 finished. train_loss=0.00081, line_loss=0.00064, func_loss=0.00078, consistency_loss=0.00041, grad_norm_pre_clip=0.01684
+06/23/2026 23:44:32 - INFO - __main__ -       Accuracy            = 0.9899
+06/23/2026 23:44:32 - INFO - __main__ -       Precision           = 0.9513
+06/23/2026 23:44:32 - INFO - __main__ -       Recall              = 0.8717
+06/23/2026 23:44:32 - INFO - __main__ -       F1                  = 0.9098
+06/23/2026 23:44:32 - INFO - __main__ -       IoU                 = 0.1859
+06/23/2026 23:44:32 - INFO - __main__ -       MAR                 = 18.3837
+06/23/2026 23:44:32 - INFO - __main__ -       MFR                 = 14.3524
+06/23/2026 23:44:32 - INFO - __main__ -       IFA                 = 13.3524
+06/23/2026 23:44:32 - INFO - __main__ -       Top_5%_accuracy     = 0.2993
+06/23/2026 23:44:32 - INFO - __main__ -       Top_10%_accuracy    = 0.3546
+06/23/2026 23:44:32 - INFO - __main__ -       Top_1_accuracy      = 0.2488
+06/23/2026 23:44:32 - INFO - __main__ -       Top_3_accuracy      = 0.4231
+06/23/2026 23:44:32 - INFO - __main__ -       Top_5_accuracy      = 0.4988
+06/23/2026 23:44:32 - INFO - __main__ -       Top_10_accuracy     = 0.6635
+06/23/2026 23:44:32 - INFO - __main__ -   ******** Epoch 99/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:46:22 - INFO - __main__ -   Epoch 99 finished. train_loss=0.00079, line_loss=0.00063, func_loss=0.00072, consistency_loss=0.00043, grad_norm_pre_clip=0.01742
+06/23/2026 23:46:25 - INFO - __main__ -       Accuracy            = 0.9917
+06/23/2026 23:46:25 - INFO - __main__ -       Precision           = 0.9564
+06/23/2026 23:46:25 - INFO - __main__ -       Recall              = 0.8990
+06/23/2026 23:46:25 - INFO - __main__ -       F1                  = 0.9268
+06/23/2026 23:46:25 - INFO - __main__ -       IoU                 = 0.1713
+06/23/2026 23:46:25 - INFO - __main__ -       MAR                 = 18.3464
+06/23/2026 23:46:25 - INFO - __main__ -       MFR                 = 14.2707
+06/23/2026 23:46:25 - INFO - __main__ -       IFA                 = 13.2707
+06/23/2026 23:46:25 - INFO - __main__ -       Top_5%_accuracy     = 0.2788
+06/23/2026 23:46:25 - INFO - __main__ -       Top_10%_accuracy    = 0.3377
+06/23/2026 23:46:25 - INFO - __main__ -       Top_1_accuracy      = 0.2284
+06/23/2026 23:46:25 - INFO - __main__ -       Top_3_accuracy      = 0.4207
+06/23/2026 23:46:25 - INFO - __main__ -       Top_5_accuracy      = 0.5048
+06/23/2026 23:46:25 - INFO - __main__ -       Top_10_accuracy     = 0.6671
+06/23/2026 23:46:25 - INFO - __main__ -   ******** Epoch 100/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:48:15 - INFO - __main__ -   Epoch 100 finished. train_loss=0.00075, line_loss=0.00059, func_loss=0.00073, consistency_loss=0.00038, grad_norm_pre_clip=0.01311
+06/23/2026 23:48:18 - INFO - __main__ -       Accuracy            = 0.9915
+06/23/2026 23:48:18 - INFO - __main__ -       Precision           = 0.9562
+06/23/2026 23:48:18 - INFO - __main__ -       Recall              = 0.8944
+06/23/2026 23:48:18 - INFO - __main__ -       F1                  = 0.9243
+06/23/2026 23:48:18 - INFO - __main__ -       IoU                 = 0.1734
+06/23/2026 23:48:18 - INFO - __main__ -       MAR                 = 18.3403
+06/23/2026 23:48:18 - INFO - __main__ -       MFR                 = 14.2256
+06/23/2026 23:48:18 - INFO - __main__ -       IFA                 = 13.2256
+06/23/2026 23:48:18 - INFO - __main__ -       Top_5%_accuracy     = 0.2873
+06/23/2026 23:48:18 - INFO - __main__ -       Top_10%_accuracy    = 0.3450
+06/23/2026 23:48:18 - INFO - __main__ -       Top_1_accuracy      = 0.2392
+06/23/2026 23:48:18 - INFO - __main__ -       Top_3_accuracy      = 0.4243
+06/23/2026 23:48:18 - INFO - __main__ -       Top_5_accuracy      = 0.5036
+06/23/2026 23:48:18 - INFO - __main__ -       Top_10_accuracy     = 0.6683
+06/23/2026 23:48:18 - INFO - __main__ -   ******** Epoch 101/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:50:06 - INFO - __main__ -   Epoch 101 finished. train_loss=0.00083, line_loss=0.00065, func_loss=0.00082, consistency_loss=0.00039, grad_norm_pre_clip=0.01635
+06/23/2026 23:50:09 - INFO - __main__ -       Accuracy            = 0.9914
+06/23/2026 23:50:09 - INFO - __main__ -       Precision           = 0.9527
+06/23/2026 23:50:09 - INFO - __main__ -       Recall              = 0.8972
+06/23/2026 23:50:09 - INFO - __main__ -       F1                  = 0.9241
+06/23/2026 23:50:09 - INFO - __main__ -       IoU                 = 0.1713
+06/23/2026 23:50:09 - INFO - __main__ -       MAR                 = 18.4014
+06/23/2026 23:50:09 - INFO - __main__ -       MFR                 = 14.2768
+06/23/2026 23:50:09 - INFO - __main__ -       IFA                 = 13.2768
+06/23/2026 23:50:09 - INFO - __main__ -       Top_5%_accuracy     = 0.2837
+06/23/2026 23:50:09 - INFO - __main__ -       Top_10%_accuracy    = 0.3462
+06/23/2026 23:50:09 - INFO - __main__ -       Top_1_accuracy      = 0.2356
+06/23/2026 23:50:09 - INFO - __main__ -       Top_3_accuracy      = 0.4183
+06/23/2026 23:50:09 - INFO - __main__ -       Top_5_accuracy      = 0.5012
+06/23/2026 23:50:09 - INFO - __main__ -       Top_10_accuracy     = 0.6647
+06/23/2026 23:50:09 - INFO - __main__ -   ******** Epoch 102/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:51:56 - INFO - __main__ -   Epoch 102 finished. train_loss=0.00084, line_loss=0.00067, func_loss=0.00082, consistency_loss=0.00040, grad_norm_pre_clip=0.01722
+06/23/2026 23:51:59 - INFO - __main__ -       Accuracy            = 0.9916
+06/23/2026 23:51:59 - INFO - __main__ -       Precision           = 0.9626
+06/23/2026 23:51:59 - INFO - __main__ -       Recall              = 0.8908
+06/23/2026 23:51:59 - INFO - __main__ -       F1                  = 0.9253
+06/23/2026 23:51:59 - INFO - __main__ -       IoU                 = 0.1744
+06/23/2026 23:51:59 - INFO - __main__ -       MAR                 = 18.3455
+06/23/2026 23:51:59 - INFO - __main__ -       MFR                 = 14.2451
+06/23/2026 23:51:59 - INFO - __main__ -       IFA                 = 13.2451
+06/23/2026 23:51:59 - INFO - __main__ -       Top_5%_accuracy     = 0.2837
+06/23/2026 23:51:59 - INFO - __main__ -       Top_10%_accuracy    = 0.3425
+06/23/2026 23:51:59 - INFO - __main__ -       Top_1_accuracy      = 0.2320
+06/23/2026 23:51:59 - INFO - __main__ -       Top_3_accuracy      = 0.4207
+06/23/2026 23:51:59 - INFO - __main__ -       Top_5_accuracy      = 0.5036
+06/23/2026 23:51:59 - INFO - __main__ -       Top_10_accuracy     = 0.6671
+06/23/2026 23:51:59 - INFO - __main__ -   ******** Epoch 103/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:53:50 - INFO - __main__ -   Epoch 103 finished. train_loss=0.00101, line_loss=0.00081, func_loss=0.00099, consistency_loss=0.00038, grad_norm_pre_clip=0.02461
+06/23/2026 23:53:53 - INFO - __main__ -       Accuracy            = 0.9911
+06/23/2026 23:53:53 - INFO - __main__ -       Precision           = 0.9541
+06/23/2026 23:53:53 - INFO - __main__ -       Recall              = 0.8899
+06/23/2026 23:53:53 - INFO - __main__ -       F1                  = 0.9209
+06/23/2026 23:53:53 - INFO - __main__ -       IoU                 = 0.1829
+06/23/2026 23:53:53 - INFO - __main__ -       MAR                 = 18.3399
+06/23/2026 23:53:53 - INFO - __main__ -       MFR                 = 14.2622
+06/23/2026 23:53:53 - INFO - __main__ -       IFA                 = 13.2622
+06/23/2026 23:53:53 - INFO - __main__ -       Top_5%_accuracy     = 0.2740
+06/23/2026 23:53:53 - INFO - __main__ -       Top_10%_accuracy    = 0.3365
+06/23/2026 23:53:53 - INFO - __main__ -       Top_1_accuracy      = 0.2248
+06/23/2026 23:53:53 - INFO - __main__ -       Top_3_accuracy      = 0.4183
+06/23/2026 23:53:53 - INFO - __main__ -       Top_5_accuracy      = 0.5036
+06/23/2026 23:53:53 - INFO - __main__ -       Top_10_accuracy     = 0.6647
+06/23/2026 23:53:53 - INFO - __main__ -   ******** Epoch 104/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:55:43 - INFO - __main__ -   Epoch 104 finished. train_loss=0.00071, line_loss=0.00056, func_loss=0.00068, consistency_loss=0.00037, grad_norm_pre_clip=0.01163
+06/23/2026 23:55:46 - INFO - __main__ -       Accuracy            = 0.9912
+06/23/2026 23:55:46 - INFO - __main__ -       Precision           = 0.9499
+06/23/2026 23:55:46 - INFO - __main__ -       Recall              = 0.8972
+06/23/2026 23:55:46 - INFO - __main__ -       F1                  = 0.9228
+06/23/2026 23:55:46 - INFO - __main__ -       IoU                 = 0.1757
+06/23/2026 23:55:46 - INFO - __main__ -       MAR                 = 18.3723
+06/23/2026 23:55:46 - INFO - __main__ -       MFR                 = 14.3317
+06/23/2026 23:55:46 - INFO - __main__ -       IFA                 = 13.3317
+06/23/2026 23:55:46 - INFO - __main__ -       Top_5%_accuracy     = 0.2692
+06/23/2026 23:55:46 - INFO - __main__ -       Top_10%_accuracy    = 0.3305
+06/23/2026 23:55:46 - INFO - __main__ -       Top_1_accuracy      = 0.2212
+06/23/2026 23:55:46 - INFO - __main__ -       Top_3_accuracy      = 0.4123
+06/23/2026 23:55:46 - INFO - __main__ -       Top_5_accuracy      = 0.5012
+06/23/2026 23:55:46 - INFO - __main__ -       Top_10_accuracy     = 0.6623
+06/23/2026 23:55:46 - INFO - __main__ -   ******** Epoch 105/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:57:36 - INFO - __main__ -   Epoch 105 finished. train_loss=0.00062, line_loss=0.00049, func_loss=0.00061, consistency_loss=0.00030, grad_norm_pre_clip=0.00701
+06/23/2026 23:57:39 - INFO - __main__ -       Accuracy            = 0.9915
+06/23/2026 23:57:39 - INFO - __main__ -       Precision           = 0.9653
+06/23/2026 23:57:39 - INFO - __main__ -       Recall              = 0.8854
+06/23/2026 23:57:39 - INFO - __main__ -       F1                  = 0.9236
+06/23/2026 23:57:39 - INFO - __main__ -       IoU                 = 0.1747
+06/23/2026 23:57:39 - INFO - __main__ -       MAR                 = 18.4112
+06/23/2026 23:57:39 - INFO - __main__ -       MFR                 = 14.2866
+06/23/2026 23:57:39 - INFO - __main__ -       IFA                 = 13.2866
+06/23/2026 23:57:39 - INFO - __main__ -       Top_5%_accuracy     = 0.2764
+06/23/2026 23:57:39 - INFO - __main__ -       Top_10%_accuracy    = 0.3317
+06/23/2026 23:57:39 - INFO - __main__ -       Top_1_accuracy      = 0.2236
+06/23/2026 23:57:39 - INFO - __main__ -       Top_3_accuracy      = 0.4207
+06/23/2026 23:57:39 - INFO - __main__ -       Top_5_accuracy      = 0.4976
+06/23/2026 23:57:39 - INFO - __main__ -       Top_10_accuracy     = 0.6647
+06/23/2026 23:57:39 - INFO - __main__ -   ******** Epoch 106/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/23/2026 23:59:29 - INFO - __main__ -   Epoch 106 finished. train_loss=0.00058, line_loss=0.00044, func_loss=0.00062, consistency_loss=0.00030, grad_norm_pre_clip=0.00582
+06/23/2026 23:59:32 - INFO - __main__ -       Accuracy            = 0.9915
+06/23/2026 23:59:32 - INFO - __main__ -       Precision           = 0.9607
+06/23/2026 23:59:32 - INFO - __main__ -       Recall              = 0.8908
+06/23/2026 23:59:32 - INFO - __main__ -       F1                  = 0.9245
+06/23/2026 23:59:32 - INFO - __main__ -       IoU                 = 0.1701
+06/23/2026 23:59:32 - INFO - __main__ -       MAR                 = 18.4019
+06/23/2026 23:59:32 - INFO - __main__ -       MFR                 = 14.2890
+06/23/2026 23:59:32 - INFO - __main__ -       IFA                 = 13.2890
+06/23/2026 23:59:32 - INFO - __main__ -       Top_5%_accuracy     = 0.2704
+06/23/2026 23:59:32 - INFO - __main__ -       Top_10%_accuracy    = 0.3305
+06/23/2026 23:59:32 - INFO - __main__ -       Top_1_accuracy      = 0.2200
+06/23/2026 23:59:32 - INFO - __main__ -       Top_3_accuracy      = 0.4171
+06/23/2026 23:59:32 - INFO - __main__ -       Top_5_accuracy      = 0.5000
+06/23/2026 23:59:32 - INFO - __main__ -       Top_10_accuracy     = 0.6623
+06/23/2026 23:59:32 - INFO - __main__ -   ******** Epoch 107/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/24/2026 00:01:23 - INFO - __main__ -   Epoch 107 finished. train_loss=0.00070, line_loss=0.00056, func_loss=0.00068, consistency_loss=0.00032, grad_norm_pre_clip=0.01166
+06/24/2026 00:01:26 - INFO - __main__ -       Accuracy            = 0.9917
+06/24/2026 00:01:26 - INFO - __main__ -       Precision           = 0.9609
+06/24/2026 00:01:26 - INFO - __main__ -       Recall              = 0.8935
+06/24/2026 00:01:26 - INFO - __main__ -       F1                  = 0.9260
+06/24/2026 00:01:26 - INFO - __main__ -       IoU                 = 0.1786
+06/24/2026 00:01:26 - INFO - __main__ -       MAR                 = 18.4105
+06/24/2026 00:01:26 - INFO - __main__ -       MFR                 = 14.2659
+06/24/2026 00:01:26 - INFO - __main__ -       IFA                 = 13.2659
+06/24/2026 00:01:26 - INFO - __main__ -       Top_5%_accuracy     = 0.2788
+06/24/2026 00:01:26 - INFO - __main__ -       Top_10%_accuracy    = 0.3353
+06/24/2026 00:01:26 - INFO - __main__ -       Top_1_accuracy      = 0.2308
+06/24/2026 00:01:26 - INFO - __main__ -       Top_3_accuracy      = 0.4243
+06/24/2026 00:01:26 - INFO - __main__ -       Top_5_accuracy      = 0.5000
+06/24/2026 00:01:26 - INFO - __main__ -       Top_10_accuracy     = 0.6635
+06/24/2026 00:01:26 - INFO - __main__ -   ******** Epoch 108/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/24/2026 00:03:10 - INFO - __main__ -   Epoch 108 finished. train_loss=0.00069, line_loss=0.00054, func_loss=0.00069, consistency_loss=0.00031, grad_norm_pre_clip=0.01085
+06/24/2026 00:03:13 - INFO - __main__ -       Accuracy            = 0.9914
+06/24/2026 00:03:13 - INFO - __main__ -       Precision           = 0.9634
+06/24/2026 00:03:13 - INFO - __main__ -       Recall              = 0.8854
+06/24/2026 00:03:13 - INFO - __main__ -       F1                  = 0.9227
+06/24/2026 00:03:13 - INFO - __main__ -       IoU                 = 0.1746
+06/24/2026 00:03:13 - INFO - __main__ -       MAR                 = 18.4733
+06/24/2026 00:03:13 - INFO - __main__ -       MFR                 = 14.2537
+06/24/2026 00:03:13 - INFO - __main__ -       IFA                 = 13.2537
+06/24/2026 00:03:13 - INFO - __main__ -       Top_5%_accuracy     = 0.2752
+06/24/2026 00:03:13 - INFO - __main__ -       Top_10%_accuracy    = 0.3341
+06/24/2026 00:03:13 - INFO - __main__ -       Top_1_accuracy      = 0.2260
+06/24/2026 00:03:13 - INFO - __main__ -       Top_3_accuracy      = 0.4183
+06/24/2026 00:03:13 - INFO - __main__ -       Top_5_accuracy      = 0.5024
+06/24/2026 00:03:13 - INFO - __main__ -       Top_10_accuracy     = 0.6659
+06/24/2026 00:03:13 - INFO - __main__ -   ******** Epoch 109/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/24/2026 00:04:50 - INFO - __main__ -   Epoch 109 finished. train_loss=0.00062, line_loss=0.00049, func_loss=0.00059, consistency_loss=0.00029, grad_norm_pre_clip=0.00813
+06/24/2026 00:04:53 - INFO - __main__ -       Accuracy            = 0.9912
+06/24/2026 00:04:53 - INFO - __main__ -       Precision           = 0.9551
+06/24/2026 00:04:53 - INFO - __main__ -       Recall              = 0.8908
+06/24/2026 00:04:53 - INFO - __main__ -       F1                  = 0.9218
+06/24/2026 00:04:53 - INFO - __main__ -       IoU                 = 0.1719
+06/24/2026 00:04:53 - INFO - __main__ -       MAR                 = 18.4763
+06/24/2026 00:04:53 - INFO - __main__ -       MFR                 = 14.3463
+06/24/2026 00:04:53 - INFO - __main__ -       IFA                 = 13.3463
+06/24/2026 00:04:53 - INFO - __main__ -       Top_5%_accuracy     = 0.2680
+06/24/2026 00:04:53 - INFO - __main__ -       Top_10%_accuracy    = 0.3293
+06/24/2026 00:04:53 - INFO - __main__ -       Top_1_accuracy      = 0.2188
+06/24/2026 00:04:53 - INFO - __main__ -       Top_3_accuracy      = 0.4123
+06/24/2026 00:04:53 - INFO - __main__ -       Top_5_accuracy      = 0.4988
+06/24/2026 00:04:53 - INFO - __main__ -       Top_10_accuracy     = 0.6611
+06/24/2026 00:04:53 - INFO - __main__ -   ******** Epoch 110/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/24/2026 00:06:43 - INFO - __main__ -   Epoch 110 finished. train_loss=0.00058, line_loss=0.00045, func_loss=0.00060, consistency_loss=0.00030, grad_norm_pre_clip=0.00688
+06/24/2026 00:06:46 - INFO - __main__ -       Accuracy            = 0.9911
+06/24/2026 00:06:46 - INFO - __main__ -       Precision           = 0.9489
+06/24/2026 00:06:46 - INFO - __main__ -       Recall              = 0.8963
+06/24/2026 00:06:46 - INFO - __main__ -       F1                  = 0.9219
+06/24/2026 00:06:46 - INFO - __main__ -       IoU                 = 0.1757
+06/24/2026 00:06:46 - INFO - __main__ -       MAR                 = 18.3962
+06/24/2026 00:06:46 - INFO - __main__ -       MFR                 = 14.1902
+06/24/2026 00:06:46 - INFO - __main__ -       IFA                 = 13.1902
+06/24/2026 00:06:46 - INFO - __main__ -       Top_5%_accuracy     = 0.2788
+06/24/2026 00:06:46 - INFO - __main__ -       Top_10%_accuracy    = 0.3389
+06/24/2026 00:06:46 - INFO - __main__ -       Top_1_accuracy      = 0.2260
+06/24/2026 00:06:46 - INFO - __main__ -       Top_3_accuracy      = 0.4231
+06/24/2026 00:06:46 - INFO - __main__ -       Top_5_accuracy      = 0.5036
+06/24/2026 00:06:46 - INFO - __main__ -       Top_10_accuracy     = 0.6659
+06/24/2026 00:06:46 - INFO - __main__ -   ******** Epoch 111/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/24/2026 00:08:36 - INFO - __main__ -   Epoch 111 finished. train_loss=0.00060, line_loss=0.00046, func_loss=0.00062, consistency_loss=0.00028, grad_norm_pre_clip=0.00733
+06/24/2026 00:08:39 - INFO - __main__ -       Accuracy            = 0.9917
+06/24/2026 00:08:39 - INFO - __main__ -       Precision           = 0.9627
+06/24/2026 00:08:39 - INFO - __main__ -       Recall              = 0.8926
+06/24/2026 00:08:39 - INFO - __main__ -       F1                  = 0.9263
+06/24/2026 00:08:39 - INFO - __main__ -       IoU                 = 0.1772
+06/24/2026 00:08:39 - INFO - __main__ -       MAR                 = 18.4725
+06/24/2026 00:08:39 - INFO - __main__ -       MFR                 = 14.3744
+06/24/2026 00:08:39 - INFO - __main__ -       IFA                 = 13.3744
+06/24/2026 00:08:39 - INFO - __main__ -       Top_5%_accuracy     = 0.2716
+06/24/2026 00:08:39 - INFO - __main__ -       Top_10%_accuracy    = 0.3305
+06/24/2026 00:08:39 - INFO - __main__ -       Top_1_accuracy      = 0.2212
+06/24/2026 00:08:39 - INFO - __main__ -       Top_3_accuracy      = 0.4147
+06/24/2026 00:08:39 - INFO - __main__ -       Top_5_accuracy      = 0.4940
+06/24/2026 00:08:39 - INFO - __main__ -       Top_10_accuracy     = 0.6623
+06/24/2026 00:08:39 - INFO - __main__ -   ******** Epoch 112/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/24/2026 00:10:29 - INFO - __main__ -   Epoch 112 finished. train_loss=0.00056, line_loss=0.00044, func_loss=0.00058, consistency_loss=0.00025, grad_norm_pre_clip=0.00582
+06/24/2026 00:10:32 - INFO - __main__ -       Accuracy            = 0.9915
+06/24/2026 00:10:32 - INFO - __main__ -       Precision           = 0.9554
+06/24/2026 00:10:32 - INFO - __main__ -       Recall              = 0.8963
+06/24/2026 00:10:32 - INFO - __main__ -       F1                  = 0.9249
+06/24/2026 00:10:32 - INFO - __main__ -       IoU                 = 0.1737
+06/24/2026 00:10:32 - INFO - __main__ -       MAR                 = 18.4150
+06/24/2026 00:10:32 - INFO - __main__ -       MFR                 = 14.3085
+06/24/2026 00:10:32 - INFO - __main__ -       IFA                 = 13.3085
+06/24/2026 00:10:32 - INFO - __main__ -       Top_5%_accuracy     = 0.2776
+06/24/2026 00:10:32 - INFO - __main__ -       Top_10%_accuracy    = 0.3353
+06/24/2026 00:10:32 - INFO - __main__ -       Top_1_accuracy      = 0.2260
+06/24/2026 00:10:32 - INFO - __main__ -       Top_3_accuracy      = 0.4171
+06/24/2026 00:10:32 - INFO - __main__ -       Top_5_accuracy      = 0.4976
+06/24/2026 00:10:32 - INFO - __main__ -       Top_10_accuracy     = 0.6647
+06/24/2026 00:10:32 - INFO - __main__ -   ******** Epoch 113/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/24/2026 00:12:22 - INFO - __main__ -   Epoch 113 finished. train_loss=0.00057, line_loss=0.00045, func_loss=0.00055, consistency_loss=0.00027, grad_norm_pre_clip=0.00617
+06/24/2026 00:12:25 - INFO - __main__ -       Accuracy            = 0.9915
+06/24/2026 00:12:25 - INFO - __main__ -       Precision           = 0.9545
+06/24/2026 00:12:25 - INFO - __main__ -       Recall              = 0.8963
+06/24/2026 00:12:25 - INFO - __main__ -       F1                  = 0.9244
+06/24/2026 00:12:25 - INFO - __main__ -       IoU                 = 0.1748
+06/24/2026 00:12:25 - INFO - __main__ -       MAR                 = 18.4779
+06/24/2026 00:12:25 - INFO - __main__ -       MFR                 = 14.3768
+06/24/2026 00:12:25 - INFO - __main__ -       IFA                 = 13.3768
+06/24/2026 00:12:25 - INFO - __main__ -       Top_5%_accuracy     = 0.2692
+06/24/2026 00:12:25 - INFO - __main__ -       Top_10%_accuracy    = 0.3293
+06/24/2026 00:12:25 - INFO - __main__ -       Top_1_accuracy      = 0.2212
+06/24/2026 00:12:25 - INFO - __main__ -       Top_3_accuracy      = 0.4159
+06/24/2026 00:12:25 - INFO - __main__ -       Top_5_accuracy      = 0.4964
+06/24/2026 00:12:25 - INFO - __main__ -       Top_10_accuracy     = 0.6611
+06/24/2026 00:12:25 - INFO - __main__ -   ******** Epoch 114/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/24/2026 00:14:16 - INFO - __main__ -   Epoch 114 finished. train_loss=0.00055, line_loss=0.00043, func_loss=0.00059, consistency_loss=0.00024, grad_norm_pre_clip=0.00527
+06/24/2026 00:14:19 - INFO - __main__ -       Accuracy            = 0.9912
+06/24/2026 00:14:19 - INFO - __main__ -       Precision           = 0.9490
+06/24/2026 00:14:19 - INFO - __main__ -       Recall              = 0.8972
+06/24/2026 00:14:19 - INFO - __main__ -       F1                  = 0.9224
+06/24/2026 00:14:19 - INFO - __main__ -       IoU                 = 0.1756
+06/24/2026 00:14:19 - INFO - __main__ -       MAR                 = 18.4251
+06/24/2026 00:14:19 - INFO - __main__ -       MFR                 = 14.3195
+06/24/2026 00:14:19 - INFO - __main__ -       IFA                 = 13.3195
+06/24/2026 00:14:19 - INFO - __main__ -       Top_5%_accuracy     = 0.2728
+06/24/2026 00:14:19 - INFO - __main__ -       Top_10%_accuracy    = 0.3305
+06/24/2026 00:14:19 - INFO - __main__ -       Top_1_accuracy      = 0.2236
+06/24/2026 00:14:19 - INFO - __main__ -       Top_3_accuracy      = 0.4183
+06/24/2026 00:14:19 - INFO - __main__ -       Top_5_accuracy      = 0.4976
+06/24/2026 00:14:19 - INFO - __main__ -       Top_10_accuracy     = 0.6599
+06/24/2026 00:14:19 - INFO - __main__ -   ******** Epoch 115/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/24/2026 00:16:09 - INFO - __main__ -   Epoch 115 finished. train_loss=0.00053, line_loss=0.00042, func_loss=0.00054, consistency_loss=0.00024, grad_norm_pre_clip=0.00565
+06/24/2026 00:16:12 - INFO - __main__ -       Accuracy            = 0.9914
+06/24/2026 00:16:12 - INFO - __main__ -       Precision           = 0.9662
+06/24/2026 00:16:12 - INFO - __main__ -       Recall              = 0.8835
+06/24/2026 00:16:12 - INFO - __main__ -       F1                  = 0.9230
+06/24/2026 00:16:12 - INFO - __main__ -       IoU                 = 0.1722
+06/24/2026 00:16:12 - INFO - __main__ -       MAR                 = 18.4599
+06/24/2026 00:16:12 - INFO - __main__ -       MFR                 = 14.3537
+06/24/2026 00:16:12 - INFO - __main__ -       IFA                 = 13.3537
+06/24/2026 00:16:12 - INFO - __main__ -       Top_5%_accuracy     = 0.2704
+06/24/2026 00:16:12 - INFO - __main__ -       Top_10%_accuracy    = 0.3305
+06/24/2026 00:16:12 - INFO - __main__ -       Top_1_accuracy      = 0.2200
+06/24/2026 00:16:12 - INFO - __main__ -       Top_3_accuracy      = 0.4159
+06/24/2026 00:16:12 - INFO - __main__ -       Top_5_accuracy      = 0.4964
+06/24/2026 00:16:12 - INFO - __main__ -       Top_10_accuracy     = 0.6635
+06/24/2026 00:16:12 - INFO - __main__ -   ******** Epoch 116/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/24/2026 00:18:03 - INFO - __main__ -   Epoch 116 finished. train_loss=0.00055, line_loss=0.00042, func_loss=0.00058, consistency_loss=0.00025, grad_norm_pre_clip=0.00514
+06/24/2026 00:18:06 - INFO - __main__ -       Accuracy            = 0.9914
+06/24/2026 00:18:06 - INFO - __main__ -       Precision           = 0.9598
+06/24/2026 00:18:06 - INFO - __main__ -       Recall              = 0.8899
+06/24/2026 00:18:06 - INFO - __main__ -       F1                  = 0.9235
+06/24/2026 00:18:06 - INFO - __main__ -       IoU                 = 0.1742
+06/24/2026 00:18:06 - INFO - __main__ -       MAR                 = 18.4459
+06/24/2026 00:18:06 - INFO - __main__ -       MFR                 = 14.3463
+06/24/2026 00:18:06 - INFO - __main__ -       IFA                 = 13.3463
+06/24/2026 00:18:06 - INFO - __main__ -       Top_5%_accuracy     = 0.2740
+06/24/2026 00:18:06 - INFO - __main__ -       Top_10%_accuracy    = 0.3329
+06/24/2026 00:18:06 - INFO - __main__ -       Top_1_accuracy      = 0.2248
+06/24/2026 00:18:06 - INFO - __main__ -       Top_3_accuracy      = 0.4159
+06/24/2026 00:18:06 - INFO - __main__ -       Top_5_accuracy      = 0.4976
+06/24/2026 00:18:06 - INFO - __main__ -       Top_10_accuracy     = 0.6623
+06/24/2026 00:18:06 - INFO - __main__ -   ******** Epoch 117/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/24/2026 00:19:54 - INFO - __main__ -   Epoch 117 finished. train_loss=0.00052, line_loss=0.00041, func_loss=0.00053, consistency_loss=0.00024, grad_norm_pre_clip=0.00444
+06/24/2026 00:19:57 - INFO - __main__ -       Accuracy            = 0.9916
+06/24/2026 00:19:57 - INFO - __main__ -       Precision           = 0.9672
+06/24/2026 00:19:57 - INFO - __main__ -       Recall              = 0.8863
+06/24/2026 00:19:57 - INFO - __main__ -       F1                  = 0.9250
+06/24/2026 00:19:57 - INFO - __main__ -       IoU                 = 0.1725
+06/24/2026 00:19:57 - INFO - __main__ -       MAR                 = 18.4049
+06/24/2026 00:19:57 - INFO - __main__ -       MFR                 = 14.2915
+06/24/2026 00:19:57 - INFO - __main__ -       IFA                 = 13.2915
+06/24/2026 00:19:57 - INFO - __main__ -       Top_5%_accuracy     = 0.2728
+06/24/2026 00:19:57 - INFO - __main__ -       Top_10%_accuracy    = 0.3317
+06/24/2026 00:19:57 - INFO - __main__ -       Top_1_accuracy      = 0.2224
+06/24/2026 00:19:57 - INFO - __main__ -       Top_3_accuracy      = 0.4183
+06/24/2026 00:19:57 - INFO - __main__ -       Top_5_accuracy      = 0.5000
+06/24/2026 00:19:57 - INFO - __main__ -       Top_10_accuracy     = 0.6647
+06/24/2026 00:19:57 - INFO - __main__ -   ******** Epoch 118/120 ******** positive_top_k=6, consistency_weight=0.0300
+06/24/2026 00:21:49 - INFO - __main__ -   Epoch 118 finished. train_loss=0.00052, line_loss=0.00040, func_loss=0.00054, consistency_loss=0.00023, grad_norm_pre_clip=0.00410
+06/24/2026 00:21:52 - INFO - __main__ -       Accuracy            = 0.9915
+06/24/2026 00:21:52 - INFO - __main__ -       Precision           = 0.9671
+06/24/2026 00:21:52 - INFO - __main__ -       Recall              = 0.8835
+06/24/2026 00:21:52 - INFO - __main__ -       F1                  = 0.9234
+06/24/2026 00:21:52 - INFO - __main__ -       IoU                 = 0.1732
+06/24/2026 00:21:52 - INFO - __main__ -       MAR                 = 18.4184
+06/24/2026 00:21:52 - INFO - __main__ -       MFR                 = 14.3159
+06/24/2026 00:21:52 - INFO - __main__ -       IFA                 = 13.3159
+06/24/2026 00:21:52 - INFO - __main__ -       Top_5%_accuracy     = 0.2704
+06/24/2026 00:21:52 - INFO - __main__ -       Top_10%_accuracy    = 0.3281
+06/24/2026 00:21:52 - INFO - __main__ -       Top_1_accuracy      = 0.2224
+06/24/2026 00:21:52 - INFO - __main__ -       Top_3_accuracy      = 0.4171
+06/24/2026 00:21:52 - INFO - __main__ -       Top_5_accuracy      = 0.4976
+06/24/2026 00:21:52 - INFO - __main__ -       Top_10_accuracy     = 0.6623
+06/24/2026 00:21:52 - INFO - __main__ -   Early stopping triggered: no improvement in eval_f1 for 30 consecutive epochs.
+06/24/2026 00:21:52 - INFO - __main__ -   ======= Testing =======
+06/24/2026 00:21:52 - INFO - __main__ -   Loaded best checkpoint from ./graph_model/20260623_202838/checkpoint-best-func_f1.pt
+06/24/2026 00:21:55 - INFO - __main__ -   Use best_t_func=0.9631 for test evaluation. meta={'metric': 'f1', 'best_f1': 0.9274004683835753, 'num_samples': 18854, 'pos_ratio': 0.058290018033308584}
+06/24/2026 00:21:58 - INFO - __main__ -   Use best_t_line=0.0000 for test evaluation. meta={'metric': 'iou', 'best_iou': 0.22787099961307108, 'num_funcs_used': 832, 'search_grid': 101, 't_range': [0.0, 1.0]}
+06/24/2026 00:22:02 - INFO - __main__ -   [test] func_threshold=0.9631, line_threshold=0.0000
+06/24/2026 00:22:02 - INFO - __main__ -       Accuracy          = 0.9913
+06/24/2026 00:22:02 - INFO - __main__ -       Precision         = 0.9476
+06/24/2026 00:22:02 - INFO - __main__ -       Recall            = 0.8909
+06/24/2026 00:22:02 - INFO - __main__ -       F1                = 0.9184
+06/24/2026 00:22:02 - INFO - __main__ -      ***************************
+06/24/2026 00:22:02 - INFO - __main__ -       IoU               = 0.2212
+06/24/2026 00:22:02 - INFO - __main__ -       MAR               = 20.4185
+06/24/2026 00:22:02 - INFO - __main__ -       MFR               = 15.9401
+06/24/2026 00:22:02 - INFO - __main__ -       IFA               = 14.9401
+06/24/2026 00:22:02 - INFO - __main__ -       Top_5%_accuracy   = 0.2783
+06/24/2026 00:22:02 - INFO - __main__ -       Top_10%_accuracy  = 0.3238
+06/24/2026 00:22:02 - INFO - __main__ -       Top_1_accuracy    = 0.2419
+06/24/2026 00:22:02 - INFO - __main__ -       Top_3_accuracy    = 0.3836
+06/24/2026 00:22:02 - INFO - __main__ -       Top_5_accuracy    = 0.5046
+06/24/2026 00:22:02 - INFO - __main__ -       Top_10_accuracy   = 0.6333
+06/24/2026 00:22:02 - INFO - __main__ -   ======= Testing (IFA-Top1-under-F1 ckpt) =======
+06/24/2026 00:22:07 - INFO - __main__ -   Use rank_t_func=0.9973, rank_t_line=0.0000 for ranking checkpoint. func_meta={'metric': 'f1', 'best_f1': 0.8565697091268873, 'num_samples': 18854, 'pos_ratio': 0.058290018033308584}, line_meta={'metric': 'iou', 'best_iou': 0.22787099961307108, 'num_funcs_used': 832, 'search_grid': 101, 't_range': [0.0, 1.0]}
+06/24/2026 00:22:10 - INFO - __main__ -   [test_rank] func_threshold=0.9973, line_threshold=0.0000
+06/24/2026 00:22:10 - INFO - __main__ -       Accuracy          = 0.9857
+06/24/2026 00:22:10 - INFO - __main__ -       Precision         = 0.9485
+06/24/2026 00:22:10 - INFO - __main__ -       Recall            = 0.7828
+06/24/2026 00:22:10 - INFO - __main__ -       F1                = 0.8577
+06/24/2026 00:22:10 - INFO - __main__ -      ***************************
+06/24/2026 00:22:10 - INFO - __main__ -       IoU               = 0.2212
+06/24/2026 00:22:10 - INFO - __main__ -       MAR               = 14.7480
+06/24/2026 00:22:10 - INFO - __main__ -       MFR               = 10.3675
+06/24/2026 00:22:10 - INFO - __main__ -       IFA               = 9.3675
+06/24/2026 00:22:10 - INFO - __main__ -       Top_5%_accuracy   = 0.3953
+06/24/2026 00:22:10 - INFO - __main__ -       Top_10%_accuracy  = 0.4564
+06/24/2026 00:22:10 - INFO - __main__ -       Top_1_accuracy    = 0.3251
+06/24/2026 00:22:10 - INFO - __main__ -       Top_3_accuracy    = 0.5410
+06/24/2026 00:22:10 - INFO - __main__ -       Top_5_accuracy    = 0.6411
+06/24/2026 00:22:10 - INFO - __main__ -       Top_10_accuracy   = 0.7477

@@ -1,0 +1,1130 @@
+index,CVE ID,cwe,label,pred,prob,threshold,token_count,has_flaw_line,project,file_name,reason_tag,why_static_model_may_miss,Vulnerability Classification,Summary,commit_message,flaw_line,flaw_line_index
+185961,CVE-2016-5149,CWE-94,1,0,1.46627435e-05,0.9629663825035095,40,True,Chrome,chrome/browser/service_process/service_process_control_browsertest.cc,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",,"The extensions subsystem in Google Chrome before 53.0.2785.89 on Windows and OS X and before 53.0.2785.92 on Linux relies on an IFRAME source URL to identify an associated extension, which allows remote attackers to conduct extension-bindings injection attacks by leveraging script access to a resource that initially has the about:blank URL.","Migrate ServiceProcessControl tests off of QuitCurrent*Deprecated().
+
+Bug: 844016
+Change-Id: I9403b850456c8ee06cd2539f7cec9599302e81a0
+Reviewed-on: https://chromium-review.googlesource.com/1126576
+Commit-Queue: Wez <wez@chromium.org>
+Reviewed-by: Avi Drissman <avi@chromium.org>
+Cr-Commit-Position: refs/heads/master@{#573131}","                                     const std::string& email,/~/                                     const std::string& proxy_id) {/~/    QuitMessageLoop();","1,2,3"
+183893,CVE-2011-2795,CWE-264,1,0,9.999999e-07,0.9629663825035095,138,True,Chrome,third_party/WebKit/Source/WebCore/dom/Range.cpp,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",Bypass ,"Google Chrome before 13.0.782.107 does not prevent calls to functions in other frames, which allows remote attackers to bypass intended access restrictions via a crafted web site, related to a *cross-frame function leak.*","There are too many poorly named functions to create a fragment from markup
+https://bugs.webkit.org/show_bug.cgi?id=87339
+
+Reviewed by Eric Seidel.
+
+Source/WebCore:
+
+Moved all functions that create a fragment from markup to markup.h/cpp.
+There should be no behavioral change.
+
+* dom/Range.cpp:
+(WebCore::Range::createContextualFragment):
+* dom/Range.h: Removed createDocumentFragmentForElement.
+* dom/ShadowRoot.cpp:
+(WebCore::ShadowRoot::setInnerHTML):
+* editing/markup.cpp:
+(WebCore::createFragmentFromMarkup):
+(WebCore::createFragmentForInnerOuterHTML): Renamed from createFragmentFromSource.
+(WebCore::createFragmentForTransformToFragment): Moved from XSLTProcessor.
+(WebCore::removeElementPreservingChildren): Moved from Range.
+(WebCore::createContextualFragment): Ditto.
+* editing/markup.h:
+* html/HTMLElement.cpp:
+(WebCore::HTMLElement::setInnerHTML):
+(WebCore::HTMLElement::setOuterHTML):
+(WebCore::HTMLElement::insertAdjacentHTML):
+* inspector/DOMPatchSupport.cpp:
+(WebCore::DOMPatchSupport::patchNode): Added a FIXME since this code should be using
+one of the functions listed in markup.h
+* xml/XSLTProcessor.cpp:
+(WebCore::XSLTProcessor::transformToFragment):
+
+Source/WebKit/qt:
+
+Replace calls to Range::createDocumentFragmentForElement by calls to
+createContextualDocumentFragment.
+
+* Api/qwebelement.cpp:
+(QWebElement::appendInside):
+(QWebElement::prependInside):
+(QWebElement::prependOutside):
+(QWebElement::appendOutside):
+(QWebElement::encloseContentsWith):
+(QWebElement::encloseWith):
+
+
+git-svn-id: svn://svn.chromium.org/blink/trunk@118414 bbb929c8-8fbe-4397-9dbb-9b2b20218538","{/~/    ExceptionCode ignoredExceptionCode;/~/    RefPtr<Node> nextChild;/~/    for (RefPtr<Node> child = element->firstChild(); child; child = nextChild) {/~/        nextChild = child->nextSibling();/~/        element->removeChild(child.get(), ignoredExceptionCode);/~/        ASSERT(!ignoredExceptionCode);/~/        fragment->insertBefore(child, element, ignoredExceptionCode);/~/        ASSERT(!ignoredExceptionCode);/~/    }/~/    fragment->removeChild(element, ignoredExceptionCode);/~/    ASSERT(!ignoredExceptionCode);/~/}","1,2,3,4,5,6,7,8,9,10,11,12,13"
+184006,CVE-2011-2804,CWE-399,1,0,1.3113017e-06,0.9629663825035095,130,False,Chrome,chrome/browser/chromeos/input_method/ibus_controller.cc,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",DoS ,"Google Chrome before 13.0.782.107 does not properly handle nested functions in PDF documents, which allows remote attackers to cause a denial of service (application crash) or possibly have unspecified other impact via a crafted document.","Remove use of libcros from InputMethodLibrary.
+
+BUG=chromium-os:16238
+TEST==confirm that input methods work as before on the netbook. Also confirm that the chrome builds and works on the desktop as before.
+
+Review URL: http://codereview.chromium.org/7003086
+
+git-svn-id: svn://svn.chromium.org/chrome/trunk/src@89142 0039d316-1c4b-4281-b951-d872f2087c98",,
+181163,CVE-2017-12146,CWE-362,1,0,0.00013953437,0.9629663825035095,66,True,linux,drivers/base/platform.c,runtime_state,"Summary/commit text mentions state, timing, locking, initialization, or execution path.",+Priv ,The driver_override implementation in drivers/base/platform.c in the Linux kernel before 4.12.1 allows local users to gain privileges by leveraging a race condition between a read operation and a store operation that involve different overrides.,"driver core: platform: fix race condition with driver_override
+
+The driver_override implementation is susceptible to race condition when
+different threads are reading vs storing a different driver override.
+Add locking to avoid race condition.
+
+Fixes: 3d713e0e382e (""driver core: platform: add device binding path 'driver_override'"")
+Cc: stable@vger.kernel.org
+Signed-off-by: Adrian Salido <salidoa@google.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>","	return sprintf(buf, ""%s\n"", pdev->driver_override);",5
+182792,CVE-2019-13136,CWE-190,1,0,0.23094,0.9629663825035095,215,False,ImageMagick,coders/tiff.c,numeric_boundary,"Summary/commit text mentions integer, size, length, overflow, underflow, or bounds.",Overflow ,ImageMagick before 7.0.8-50 has an integer overflow vulnerability in the function TIFFSeekCustomStream in coders/tiff.c.,https://github.com/ImageMagick/ImageMagick/issues/1602,,
+188413,CVE-2016-1621,CWE-119,1,0,6.699558e-05,0.9629663825035095,29,True,Android,libwebm/mkvparser.cpp,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",DoS Exec Code Overflow Mem. Corr. ,"libvpx in mediaserver in Android 4.x before 4.4.4, 5.x before 5.1.1 LMY49H, and 6.0 before 2016-03-01 allows remote attackers to execute arbitrary code or cause a denial of service (memory corruption) via a crafted media file, related to libwebm/mkvparser.cpp and other files, aka internal bug 23452792.","libwebm: Pull from upstream
+
+Rolling mkvparser from upstream. Primarily for fixing a bug on parsing
+failures with certain Opus WebM files.
+
+Upstream commit hash of this pull: 574045edd4ecbeb802ee3f1d214b5510269852ae
+
+The diff is so huge because there were some style clean ups upstream.
+But it was ensured that there were no breaking changes when the style
+clean ups was done upstream.
+
+Change-Id: Ib6e907175484b4b0ae1b55ab39522ea3188ad039",{/~/    return bool(int(m_flags & 0x08) != 0);,"1,2"
+187060,CVE-2019-5760,CWE-416,1,0,0.0052095656,0.9629663825035095,98,False,Chrome,content/renderer/media/webrtc/rtc_peer_connection_handler.cc,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",,Insufficient checks of pointer validity in WebRTC in Google Chrome prior to 72.0.3626.81 allowed a remote attacker to potentially exploit heap corruption via a crafted HTML page.,"Check weak pointers in RTCPeerConnectionHandler::WebRtcSetDescriptionObserverImpl
+
+Bug: 912074
+Change-Id: I8ba86751f5d5bf12db51520f985ef0d3dae63ed8
+Reviewed-on: https://chromium-review.googlesource.com/c/1411916
+Commit-Queue: Guido Urdaneta <guidou@chromium.org>
+Reviewed-by: Henrik Boström <hbos@chromium.org>
+Cr-Commit-Position: refs/heads/master@{#622945}",,
+182412,CVE-2018-11218,CWE-119,1,0,0.12033435,0.9629663825035095,184,False,redis,deps/lua/src/lua_cmsgpack.c,runtime_state,"Summary/commit text mentions state, timing, locking, initialization, or execution path.",Overflow Mem. Corr. ,"Memory Corruption was discovered in the cmsgpack library in the Lua subsystem in Redis before 3.2.12, 4.x before 4.0.10, and 5.x before 5.0 RC2 because of stack-based buffer overflows.","Security: more cmsgpack fixes by @soloestoy.
+
+@soloestoy sent me this additional fixes, after searching for similar
+problems to the one reported in mp_pack(). I'm committing the changes
+because it was not possible during to make a public PR to protect Redis
+users and give Redis providers some time to patch their systems.",,
+187096,CVE-2019-5768,CWE-254,1,0,1.889467e-05,0.9629663825035095,29,True,Chrome,content/browser/devtools/protocol/dom_handler.cc,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",,DevTools API not correctly gating on extension capability in DevTools in Google Chrome prior to 72.0.3626.81 allowed an attacker who convinced a user to install a malicious extension to read local files via a crafted Chrome Extension.,"[DevTools] Guard DOM.setFileInputFiles under MayAffectLocalFiles
+
+Bug: 805557
+Change-Id: Ib6f37ec6e1d091ee54621cc0c5c44f1a6beab10f
+Reviewed-on: https://chromium-review.googlesource.com/c/1334847
+Reviewed-by: Pavel Feldman <pfeldman@chromium.org>
+Commit-Queue: Dmitry Gozman <dgozman@chromium.org>
+Cr-Commit-Position: refs/heads/master@{#607902}",      host_(nullptr) {/~/},"2,3"
+184312,CVE-2012-2888,CWE-399,1,0,8.7022745e-06,0.9629663825035095,73,True,Chrome,chrome/renderer/pepper/ppb_nacl_private_impl.cc,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",DoS ,Use-after-free vulnerability in Google Chrome before 22.0.1229.79 allows remote attackers to cause a denial of service or possibly have unspecified other impact via vectors involving SVG text references.,"Revert 143656 - Add an IPC channel between the NaCl loader process and the renderer.
+BUG=116317
+TEST=ppapi, nacl tests, manual testing for experimental IPC proxy.
+Review URL: https://chromiumcodereview.appspot.com/10641016
+
+TBR=bbudge@chromium.org
+Review URL: https://chromiumcodereview.appspot.com/10625007
+
+git-svn-id: svn://svn.chromium.org/chrome/trunk/src@143665 0039d316-1c4b-4281-b951-d872f2087c98","    base::PlatformFile handle,/~/    const IPC::SyncChannel& channel,/~/    bool should_close_source) {/~/  return content::BrokerGetFileHandleForProcess(handle, channel.peer_pid(),/~/                                                should_close_source);/~/}","1,2,3,4,5,6"
+179053,CVE-2011-1768,CWE-362,1,0,9.999999e-07,0.9629663825035095,34,True,linux,net/ipv6/xfrm6_tunnel.c,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",DoS ,"The tunnels implementation in the Linux kernel before 2.6.34, when tunnel functionality is configured as a module, allows remote attackers to cause a denial of service (OOPS) by sending a packet during module loading.","tunnels: fix netns vs proto registration ordering
+
+Same stuff as in ip_gre patch: receive hook can be called before netns
+setup is done, oopsing in net_generic().
+
+Signed-off-by: Alexey Dobriyan <adobriyan@gmail.com>
+Signed-off-by: David S. Miller <davem@davemloft.net>",{/~/	kmem_cache_destroy(xfrm6_tunnel_spi_kmem);/~/},"1,2,3"
+188553,CVE-2016-1621,CWE-119,1,0,0.4387704,0.9629663825035095,50,False,Android,libvpx/test/dct32x32_test.cc,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",DoS Exec Code Overflow Mem. Corr. ,"libvpx in mediaserver in Android 4.x before 4.4.4, 5.x before 5.1.1 LMY49H, and 6.0 before 2016-03-01 allows remote attackers to execute arbitrary code or cause a denial of service (memory corruption) via a crafted media file, related to libwebm/mkvparser.cpp and other files, aka internal bug 23452792.","Merge Conflict Fix CL to lmp-mr1-release for ag/849478
+
+DO NOT MERGE - libvpx: Pull from upstream
+
+Current HEAD: 7105df53d7dc13d5e575bc8df714ec8d1da36b06
+
+BUG=23452792
+
+Change-Id: Ic78176fc369e0bacc71d423e0e2e6075d004aaec
+",,
+181537,CVE-2017-6194,CWE-119,1,0,0.00031775224,0.9629663825035095,101,False,radare2,libr/bin/p/bin_bflt.c,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",DoS Overflow ,The relocs function in libr/bin/p/bin_bflt.c in radare2 1.2.1 allows remote attackers to cause a denial of service (heap-based buffer overflow and application crash) or possibly have unspecified other impact via a crafted binary file.,Fix #6829 oob write because of using wrong struct,,
+181386,CVE-2017-8069,CWE-119,1,0,9.999999e-07,0.9629663825035095,87,True,linux,drivers/net/usb/rtl8150.c,policy_context,"Summary/commit text mentions permissions, authentication, authorization, bypass, or access policy.",DoS Overflow Mem. Corr. ,"drivers/net/usb/rtl8150.c in the Linux kernel 4.9.x before 4.9.11 interacts incorrectly with the CONFIG_VMAP_STACK option, which allows local users to cause a denial of service (system crash or memory corruption) or possibly have unspecified other impact by leveraging use of more than one virtual page for a DMA scatterlist.","rtl8150: Use heap buffers for all register access
+
+Allocating USB buffers on the stack is not portable, and no longer
+works on x86_64 (with VMAP_STACK enabled as per default).
+
+Fixes: 1da177e4c3f4 (""Linux-2.6.12-rc2"")
+Signed-off-by: Ben Hutchings <ben@decadent.org.uk>
+Signed-off-by: David S. Miller <davem@davemloft.net>","	return usb_control_msg(dev->udev, usb_rcvctrlpipe(dev->udev, 0),/~/			       RTL8150_REQ_GET_REGS, RTL8150_REQT_READ,/~/			       indx, 0, data, size, 500);","2,3,4"
+186275,CVE-2017-5091,CWE-416,1,0,9.999999e-07,0.9629663825035095,29,True,Chrome,content/browser/indexed_db/indexed_db_cursor.cc,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",,"A use after free in IndexedDB in Google Chrome prior to 60.0.3112.78 for Linux, Android, Windows, and Mac allowed a remote attacker to perform an out of bounds memory read via a crafted HTML page.","[IndexedDB] Fix Cursor UAF
+
+If the connection is closed before we return a cursor, it dies in
+IndexedDBCallbacks::IOThreadHelper::SendSuccessCursor. It's deleted on
+the correct thread, but we also need to makes sure to remove it from its
+transaction.
+
+To make things simpler, we have the cursor remove itself from its
+transaction on destruction.
+
+R: pwnall@chromium.org
+Bug: 728887
+Change-Id: I8c76e6195c2490137a05213e47c635d12f4d3dd2
+Reviewed-on: https://chromium-review.googlesource.com/526284
+Commit-Queue: Daniel Murphy <dmurph@chromium.org>
+Reviewed-by: Victor Costan <pwnall@chromium.org>
+Cr-Commit-Position: refs/heads/master@{#477504}",  if (transaction_)/~/    transaction_->UnregisterOpenCursor(this);/~/},"1,2,3"
+185187,CVE-2013-0839,CWE-399,1,0,9.999999e-07,0.9629663825035095,121,True,Chrome,chrome/browser/chromeos/gdata/gdata_files.cc,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",DoS ,Use-after-free vulnerability in Google Chrome before 24.0.1312.56 allows remote attackers to cause a denial of service or possibly have unspecified other impact via vectors related to the handling of fonts in CANVAS elements.,"Remove parent* arg from GDataEntry ctor.
+
+* Remove static FromDocumentEntry from GDataEntry, GDataFile, GDataDirectory. Replace with InitFromDocumentEntry.
+* Move common code from GDataFile::InitFromDocumentEntry and GDataDirectory::InitFromDocumentEntry to GDataEntry::InitFromDocumentEntry.
+* Add GDataDirectoryService::FromDocumentEntry and use this everywhere.
+* Make ctors of GDataFile, GDataDirectory private, so these must be created by GDataDirectoryService's CreateGDataFile and
+CreateGDataDirectory. Make GDataEntry ctor protected.
+
+BUG=141494
+TEST=unit tests.
+Review URL: https://chromiumcodereview.appspot.com/10854083
+
+git-svn-id: svn://svn.chromium.org/chrome/trunk/src@151008 0039d316-1c4b-4281-b951-d872f2087c98","    GDataDirectory* parent,/~/    DocumentEntry* doc,/~/    GDataDirectoryService* directory_service) {/~/  DCHECK(doc);/~/  if (doc->is_folder())/~/    return GDataDirectory::FromDocumentEntry(parent, doc, directory_service);/~/  else if (doc->is_hosted_document() || doc->is_file())/~/    return GDataFile::FromDocumentEntry(parent, doc, directory_service);/~/  return NULL;/~/}","1,2,3,4,5,6,7,8,9,10"
+183165,CVE-2015-8952,CWE-19,1,0,1.3709061e-06,0.9629663825035095,34,True,linux,fs/ext4/xattr.c,resource_lifetime,"Summary/commit text mentions allocation, free, close, reference counting, or lifetime.",DoS ,"The mbcache feature in the ext2 and ext4 filesystem implementations in the Linux kernel before 4.6 mishandles xattr block caching, which allows local users to cause a denial of service (soft lockup) via filesystem operations in environments that use many attributes, as demonstrated by Ceph and Samba.","ext4: convert to mbcache2
+
+The conversion is generally straightforward. The only tricky part is
+that xattr block corresponding to found mbcache entry can get freed
+before we get buffer lock for that block. So we have to check whether
+the entry is still valid after getting buffer lock.
+
+Signed-off-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>","	return mb_cache_create(name, HASH_BUCKET_BITS);",2
+184735,CVE-2011-3094,CWE-20,1,0,0.012250486,0.9629663825035095,44,True,Chrome,ui/aura/gestures/gesture_point.cc,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",DoS ,"Google Chrome before 19.0.1084.46 does not properly handle Tibetan text, which allows remote attackers to cause a denial of service (out-of-bounds read) via unspecified vectors.","Add setters for the aura gesture recognizer constants.
+BUG=113227
+TEST=none
+
+
+Review URL: http://codereview.chromium.org/9372040
+
+git-svn-id: svn://svn.chromium.org/chrome/trunk/src@122586 0039d316-1c4b-4281-b951-d872f2087c98",  return duration < kMaximumSecondsBetweenDoubleClick;,2
+182806,CVE-2019-13106,CWE-787,1,0,9.999999e-07,0.9629663825035095,46,True,u-boot,board/keymile/kmp204x/pci.c,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",Exec Code Overflow ,"Das U-Boot versions 2016.09 through 2019.07-rc4 can memset() too much data while reading a crafted ext4 filesystem, which results in a stack buffer overflow and likely code execution.","Merge branch '2020-01-22-master-imports'
+
+- Re-add U8500 platform support
+- Add bcm968360bg support
+- Assorted Keymile fixes
+- Other assorted bugfixes","	qrio_gpio_direction_output(GPIO_A, PROM_SEL_L, !cpu_own);",2
+179122,CVE-2013-6368,CWE-20,1,0,9.999999e-07,0.9629663825035095,135,True,linux,arch/x86/kvm/x86.c,policy_context,"Summary/commit text mentions permissions, authentication, authorization, bypass, or access policy.",DoS +Priv ,The KVM subsystem in the Linux kernel through 3.12.5 allows local users to gain privileges or cause a denial of service (system crash) via a VAPIC synchronization operation involving a page-end address.,"KVM: x86: Convert vapic synchronization to _cached functions (CVE-2013-6368)
+
+In kvm_lapic_sync_from_vapic and kvm_lapic_sync_to_vapic there is the
+potential to corrupt kernel memory if userspace provides an address that
+is at the end of a page.  This patches concerts those functions to use
+kvm_write_guest_cached and kvm_read_guest_cached.  It also checks the
+vapic_address specified by userspace during ioctl processing and returns
+an error to userspace if the address is not a valid GPA.
+
+This is generally not guest triggerable, because the required write is
+done by firmware that runs before the guest.  Also, it only affects AMD
+processors and oldish Intel that do not have the FlexPriority feature
+(unless you disable FlexPriority, of course; then newer processors are
+also affected).
+
+Fixes: b93463aa59d6 ('KVM: Accelerated apic support')
+
+Reported-by: Andrew Honig <ahonig@google.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Andrew Honig <ahonig@google.com>
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>","{/~/	struct kvm_lapic *apic = vcpu->arch.apic;/~/	int idx;/~/	if (!apic || !apic->vapic_addr)/~/		return;/~/	idx = srcu_read_lock(&vcpu->kvm->srcu);/~/	kvm_release_page_dirty(apic->vapic_page);/~/	mark_page_dirty(vcpu->kvm, apic->vapic_addr >> PAGE_SHIFT);/~/	srcu_read_unlock(&vcpu->kvm->srcu, idx);/~/}","1,2,3,4,5,6,7,8,9,10"
+186881,CVE-2018-6077,CWE-200,1,0,0.9381818,0.9629663825035095,48,True,Chrome,third_party/WebKit/Source/modules/canvas/canvas2d/BaseRenderingContext2D.cpp,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",+Info ,Displacement map filters being applied to cross-origin images in Blink SVG rendering in Google Chrome prior to 65.0.3325.146 allowed a remote attacker to leak cross-origin data via a crafted HTML page.,"[PE] Distinguish between tainting due to canvas content and filter.
+
+A filter on a canvas can itself lead to origin tainting, for reasons
+other than that the canvas contents are tainted. This CL changes
+to distinguish these two causes, so that we recompute filters
+on content-tainting change.
+
+Bug: 778506
+Change-Id: I3cec8ef3b2772f2af78cdd4b290520113092cca6
+Reviewed-on: https://chromium-review.googlesource.com/811767
+Reviewed-by: Fredrik Söderquist <fs@opera.com>
+Commit-Queue: Chris Harrelson <chrishtr@chromium.org>
+Cr-Commit-Position: refs/heads/master@{#522274}",    : clip_antialiasing_(kNotAntiAliased) {,1
+181352,CVE-2017-9059,CWE-404,1,0,0.6076611,0.9629663825035095,102,True,linux,net/sunrpc/xprtrdma/svc_rdma_transport.c,runtime_state,"Summary/commit text mentions state, timing, locking, initialization, or execution path.",DoS ,"The NFSv4 implementation in the Linux kernel through 4.11.1 allows local users to cause a denial of service (resource consumption) by leveraging improper channel callback shutdown when unmounting an NFSv4 filesystem, aka a *module reference and kernel daemon* leak.","Merge tag 'nfsd-4.12' of git://linux-nfs.org/~bfields/linux
+
+Pull nfsd updates from Bruce Fields:
+ ""Another RDMA update from Chuck Lever, and a bunch of miscellaneous
+  bugfixes""
+
+* tag 'nfsd-4.12' of git://linux-nfs.org/~bfields/linux: (26 commits)
+  nfsd: Fix up the ""supattr_exclcreat"" attributes
+  nfsd: encoders mustn't use unitialized values in error cases
+  nfsd: fix undefined behavior in nfsd4_layout_verify
+  lockd: fix lockd shutdown race
+  NFSv4: Fix callback server shutdown
+  SUNRPC: Refactor svc_set_num_threads()
+  NFSv4.x/callback: Create the callback service through svc_create_pooled
+  lockd: remove redundant check on block
+  svcrdma: Clean out old XDR encoders
+  svcrdma: Remove the req_map cache
+  svcrdma: Remove unused RDMA Write completion handler
+  svcrdma: Reduce size of sge array in struct svc_rdma_op_ctxt
+  svcrdma: Clean up RPC-over-RDMA backchannel reply processing
+  svcrdma: Report Write/Reply chunk overruns
+  svcrdma: Clean up RDMA_ERROR path
+  svcrdma: Use rdma_rw API in RPC reply path
+  svcrdma: Introduce local rdma_rw API helpers
+  svcrdma: Clean up svc_rdma_get_inv_rkey()
+  svcrdma: Add helper to save pages under I/O
+  svcrdma: Eliminate RPCRDMA_SQ_DEPTH_MULT
+  ...","{/~/	while (!list_empty(&xprt->sc_maps)) {/~/		struct svc_rdma_req_map *map;/~/		map = list_first_entry(&xprt->sc_maps,/~/				       struct svc_rdma_req_map, free);/~/		list_del(&map->free);/~/		kfree(map);/~/	}/~/}","1,2,3,4,5,6,7,8,9"
+179245,CVE-2013-2237,CWE-119,1,0,0.0001102686,0.9629663825035095,267,False,linux,net/key/af_key.c,runtime_state,"Summary/commit text mentions state, timing, locking, initialization, or execution path.",Overflow +Info ,"The key_notify_policy_flush function in net/key/af_key.c in the Linux kernel before 3.9 does not initialize a certain structure member, which allows local users to obtain sensitive information from kernel heap memory by reading a broadcast message from the notify_policy interface of an IPSec key_socket.","af_key: initialize satype in key_notify_policy_flush()
+
+This field was left uninitialized. Some user daemons perform check against this
+field.
+
+Signed-off-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>",,
+183745,CVE-2011-2881,CWE-119,1,0,0.013495864,0.9629663825035095,36,True,Chrome,third_party/WebKit/Source/WebCore/platform/graphics/chromium/cc/CCThreadProxy.cpp,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",DoS Overflow Mem. Corr. ,"Google Chrome before 14.0.835.202 does not properly handle Google V8 hidden objects, which allows remote attackers to cause a denial of service (memory corruption) or possibly have unspecified other impact via crafted JavaScript code.","[chromium] Fix shutdown race when posting main thread task to CCThreadProxy and enable tests
+https://bugs.webkit.org/show_bug.cgi?id=70161
+
+Reviewed by David Levin.
+
+Source/WebCore:
+
+Adds a weak pointer mechanism to cancel main thread tasks posted to CCThreadProxy instances from the compositor
+thread. Previously there was a race condition where main thread tasks could run even after the CCThreadProxy was
+destroyed.
+
+This race does not exist in the other direction because when tearing down a CCThreadProxy we first post a quit
+task to the compositor thread and then suspend execution of the main thread until all compositor tasks for the
+CCThreadProxy have been drained.
+
+Covered by the now-enabled CCLayerTreeHostTest* unit tests.
+
+* WebCore.gypi:
+* platform/graphics/chromium/cc/CCScopedMainThreadProxy.h: Added.
+(WebCore::CCScopedMainThreadProxy::create):
+(WebCore::CCScopedMainThreadProxy::postTask):
+(WebCore::CCScopedMainThreadProxy::shutdown):
+(WebCore::CCScopedMainThreadProxy::CCScopedMainThreadProxy):
+(WebCore::CCScopedMainThreadProxy::runTaskIfNotShutdown):
+* platform/graphics/chromium/cc/CCThreadProxy.cpp:
+(WebCore::CCThreadProxy::CCThreadProxy):
+(WebCore::CCThreadProxy::~CCThreadProxy):
+(WebCore::CCThreadProxy::createBeginFrameAndCommitTaskOnCCThread):
+* platform/graphics/chromium/cc/CCThreadProxy.h:
+
+Source/WebKit/chromium:
+
+Enables the CCLayerTreeHostTest* tests by default. Most tests are run twice in a single thread and multiple
+thread configuration. Some tests run only in the multiple thread configuration if they depend on the compositor
+thread scheduling draws by itself.
+
+* tests/CCLayerTreeHostTest.cpp:
+(::CCLayerTreeHostTest::timeout):
+(::CCLayerTreeHostTest::clearTimeout):
+(::CCLayerTreeHostTest::CCLayerTreeHostTest):
+(::CCLayerTreeHostTest::onEndTest):
+(::CCLayerTreeHostTest::TimeoutTask::TimeoutTask):
+(::CCLayerTreeHostTest::TimeoutTask::clearTest):
+(::CCLayerTreeHostTest::TimeoutTask::~TimeoutTask):
+(::CCLayerTreeHostTest::TimeoutTask::Run):
+(::CCLayerTreeHostTest::runTest):
+(::CCLayerTreeHostTest::doBeginTest):
+(::CCLayerTreeHostTestThreadOnly::runTest):
+(::CCLayerTreeHostTestSetNeedsRedraw::commitCompleteOnCCThread):
+
+git-svn-id: svn://svn.chromium.org/blink/trunk@97784 bbb929c8-8fbe-4397-9dbb-9b2b20218538",        CCMainThread::postTask(m_proxy->createBeginFrameAndCommitTaskOnCCThread());,2
+180907,CVE-2017-15116,CWE-476,1,0,0.00042414662,0.9629663825035095,72,True,linux,crypto/rng.c,runtime_state,"Summary/commit text mentions state, timing, locking, initialization, or execution path.",DoS ,The rngapi_reset function in crypto/rng.c in the Linux kernel before 4.2 allows attackers to cause a denial of service (NULL pointer dereference).,"crypto: rng - Remove old low-level rng interface
+
+Now that all rng implementations have switched over to the new
+interface, we can remove the old low-level interface.
+
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>",	return alg->cra_rng.rng_make_random ?/~/	       alg->cra_rng.seedsize : ralg->seedsize;,"4,5"
+185222,CVE-2012-5148,CWE-20,1,0,0.8537701,0.9629663825035095,28,False,Chrome,chrome/browser/ui/unload_controller.cc,runtime_state,"Summary/commit text mentions state, timing, locking, initialization, or execution path.",,"The hyphenation functionality in Google Chrome before 24.0.1312.52 does not properly validate file names, which has unspecified impact and attack vectors.","Remove TabContents from TabStripModelObserver::TabDetachedAt.
+
+BUG=107201
+TEST=no visible change
+
+
+Review URL: https://chromiumcodereview.appspot.com/11293205
+
+git-svn-id: svn://svn.chromium.org/chrome/trunk/src@167122 0039d316-1c4b-4281-b951-d872f2087c98",,
+188484,CVE-2016-1621,CWE-119,1,0,0.008696915,0.9629663825035095,20,True,Android,libwebm/mkvparser.cpp,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",DoS Exec Code Overflow Mem. Corr. ,"libvpx in mediaserver in Android 4.x before 4.4.4, 5.x before 5.1.1 LMY49H, and 6.0 before 2016-03-01 allows remote attackers to execute arbitrary code or cause a denial of service (memory corruption) via a crafted media file, related to libwebm/mkvparser.cpp and other files, aka internal bug 23452792.","libwebm: Pull from upstream
+
+Rolling mkvparser from upstream. Primarily for fixing a bug on parsing
+failures with certain Opus WebM files.
+
+Upstream commit hash of this pull: 574045edd4ecbeb802ee3f1d214b5510269852ae
+
+The diff is so huge because there were some style clean ups upstream.
+But it was ensured that there were no breaking changes when the style
+clean ups was done upstream.
+
+Change-Id: Ib6e907175484b4b0ae1b55ab39522ea3188ad039",{/~/    delete[] m_track_positions;/~/},"1,2,3"
+186297,CVE-2017-5104,CWE-20,1,0,0.71185344,0.9629663825035095,32,True,Chrome,content/browser/web_contents/web_contents_impl.cc,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",,Inappropriate implementation in interstitials in Google Chrome prior to 60.0.3112.78 for Mac allowed a remote attacker to spoof the contents of the omnibox via a crafted HTML page.,"Don't show current RenderWidgetHostView while interstitial is showing.
+
+Also moves interstitial page tracking from RenderFrameHostManager to
+WebContents, since interstitial pages are not frame-specific. This was
+necessary for subframes to detect if an interstitial page is showing.
+
+BUG=729105
+TEST=See comment 13 of bug for repro steps
+CQ_INCLUDE_TRYBOTS=master.tryserver.chromium.linux:linux_site_isolation
+
+Review-Url: https://codereview.chromium.org/2938313002
+Cr-Commit-Position: refs/heads/master@{#480117}",  return GetRenderManager()->interstitial_page();,1
+185326,CVE-2014-1747,CWE-79,1,0,0.00162071,0.9629663825035095,40,True,Chrome,ash/system/cast/tray_cast.cc,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",XSS ,"Cross-site scripting (XSS) vulnerability in the DocumentLoader::maybeCreateArchive function in core/loader/DocumentLoader.cpp in Blink, as used in Google Chrome before 35.0.1916.114, allows remote attackers to inject arbitrary web script or HTML via crafted MHTML content, aka *Universal XSS (UXSS).*","Allow the cast tray to function as expected when the installed extension is missing API methods.
+
+BUG=489445
+
+Review URL: https://codereview.chromium.org/1145833003
+
+Cr-Commit-Position: refs/heads/master@{#330663}",  StopCast();,3
+182079,CVE-2014-9907,CWE-20,1,0,0.6590103,0.9629663825035095,95,True,ImageMagick,coders/dds.c,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",DoS ,coders/dds.c in ImageMagick allows remote attackers to cause a denial of service via a crafted DDS file.,Added extra EOF check and some minor refactoring.,"  value->x = MinF(1.0f,MaxF(0.0f,value->x));/~/  value->y = MinF(1.0f,MaxF(0.0f,value->y));/~/  value->z = MinF(1.0f,MaxF(0.0f,value->z));","2,3,4"
+187576,CVE-2016-3760,CWE-20,1,0,9.999999e-07,0.9629663825035095,206,False,Android,btif/src/btif_storage.c,runtime_state,"Summary/commit text mentions state, timing, locking, initialization, or execution path.",+Priv ,"Bluetooth in Android 5.0.x before 5.0.2, 5.1.x before 5.1.1, and 6.x before 2016-07-01 allows local users to gain privileges by establishing a pairing that remains present during a session of the primary user, aka internal bug 27410683.","Add guest mode functionality (2/3)
+
+Add a flag to enable() to start Bluetooth in restricted
+mode. In restricted mode, all devices that are paired during
+restricted mode are deleted upon leaving restricted mode.
+Right now restricted mode is only entered while a guest
+user is active.
+
+Bug: 27410683
+Change-Id: I8f23d28ef0aa3a8df13d469c73005c8e1b894d19
+",,
+178540,CVE-2017-18234,CWE-416,1,0,9.999999e-07,0.9629663825035095,123,False,exempi,,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",DoS,"An issue was discovered in Exempi before 2.4.3. It allows remote attackers to cause a denial of service (invalid memcpy with resultant use-after-free) or possibly have unspecified other impact via a .pdf file containing JPEG data, related to XMPFiles/source/FormatSupport/ReconcileTIFF.cpp, XMPFiles/source/FormatSupport/TIFF_MemoryReader.cpp, and XMPFiles/source/FormatSupport/TIFF_Support.hpp.",,,
+181333,CVE-2017-9059,CWE-404,1,0,9.999999e-07,0.9629663825035095,63,True,linux,net/sunrpc/xprtrdma/svc_rdma_marshal.c,runtime_state,"Summary/commit text mentions state, timing, locking, initialization, or execution path.",DoS ,"The NFSv4 implementation in the Linux kernel through 4.11.1 allows local users to cause a denial of service (resource consumption) by leveraging improper channel callback shutdown when unmounting an NFSv4 filesystem, aka a *module reference and kernel daemon* leak.","Merge tag 'nfsd-4.12' of git://linux-nfs.org/~bfields/linux
+
+Pull nfsd updates from Bruce Fields:
+ ""Another RDMA update from Chuck Lever, and a bunch of miscellaneous
+  bugfixes""
+
+* tag 'nfsd-4.12' of git://linux-nfs.org/~bfields/linux: (26 commits)
+  nfsd: Fix up the ""supattr_exclcreat"" attributes
+  nfsd: encoders mustn't use unitialized values in error cases
+  nfsd: fix undefined behavior in nfsd4_layout_verify
+  lockd: fix lockd shutdown race
+  NFSv4: Fix callback server shutdown
+  SUNRPC: Refactor svc_set_num_threads()
+  NFSv4.x/callback: Create the callback service through svc_create_pooled
+  lockd: remove redundant check on block
+  svcrdma: Clean out old XDR encoders
+  svcrdma: Remove the req_map cache
+  svcrdma: Remove unused RDMA Write completion handler
+  svcrdma: Reduce size of sge array in struct svc_rdma_op_ctxt
+  svcrdma: Clean up RPC-over-RDMA backchannel reply processing
+  svcrdma: Report Write/Reply chunk overruns
+  svcrdma: Clean up RDMA_ERROR path
+  svcrdma: Use rdma_rw API in RPC reply path
+  svcrdma: Introduce local rdma_rw API helpers
+  svcrdma: Clean up svc_rdma_get_inv_rkey()
+  svcrdma: Add helper to save pages under I/O
+  svcrdma: Eliminate RPCRDMA_SQ_DEPTH_MULT
+  ...",				 int chunks)/~/{/~/	ary->wc_discrim = xdr_one;/~/	ary->wc_nchunks = cpu_to_be32(chunks);/~/},"1,2,3,4,5"
+182586,CVE-2017-18200,CWE-20,1,0,0.009789769,0.9629663825035095,61,True,linux,fs/f2fs/segment.c,runtime_state,"Summary/commit text mentions state, timing, locking, initialization, or execution path.",DoS ,"The f2fs implementation in the Linux kernel before 4.14 mishandles reference counts associated with f2fs_wait_discard_bios calls, which allows local users to cause a denial of service (BUG), as demonstrated by fstrim.","f2fs: fix potential panic during fstrim
+
+As Ju Hyung Park reported:
+
+""When 'fstrim' is called for manual trim, a BUG() can be triggered
+randomly with this patch.
+
+I'm seeing this issue on both x86 Desktop and arm64 Android phone.
+
+On x86 Desktop, this was caused during Ubuntu boot-up. I have a
+cronjob installed which calls 'fstrim -v /' during boot. On arm64
+Android, this was caused during GC looping with 1ms gc_min_sleep_time
+& gc_max_sleep_time.""
+
+Root cause of this issue is that f2fs_wait_discard_bios can only be
+used by f2fs_put_super, because during put_super there must be no
+other referrers, so it can ignore discard entry's reference count
+when removing the entry, otherwise in other caller we will hit bug_on
+in __remove_discard_cmd as there may be other issuer added reference
+count in discard entry.
+
+Thread A				Thread B
+					- issue_discard_thread
+- f2fs_ioc_fitrim
+ - f2fs_trim_fs
+  - f2fs_wait_discard_bios
+   - __issue_discard_cmd
+    - __submit_discard_cmd
+					 - __wait_discard_cmd
+					  - dc->ref++
+					  - __wait_one_discard_bio
+   - __wait_discard_cmd
+    - __remove_discard_cmd
+     - f2fs_bug_on(sbi, dc->ref)
+
+Fixes: 969d1b180d987c2be02de890d0fff0f66a0e80de
+Reported-by: Ju Hyung Park <qkrwngud825@gmail.com>
+Signed-off-by: Chao Yu <yuchao0@huawei.com>
+Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>","	__wait_discard_cmd(sbi, false);",4
+185836,CVE-2015-1290,CWE-119,1,0,9.999999e-07,0.9629663825035095,237,True,Chrome,components/search_provider_logos/logo_service.cc,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",DoS Exec Code Overflow Mem. Corr. ,"The Google V8 engine, as used in Google Chrome before 44.0.2403.89 and QtWebEngineCore in Qt before 5.5.1, allows remote attackers to cause a denial of service (memory corruption) or execute arbitrary code via a crafted web site.","Local NTP: add smoke tests for doodles
+
+Split LogoService into LogoService interface and LogoServiceImpl to make
+it easier to provide fake data to the test.
+
+Bug: 768419
+Cq-Include-Trybots: master.tryserver.chromium.linux:closure_compilation
+Change-Id: I84639189d2db1b24a2e139936c99369352bab587
+Reviewed-on: https://chromium-review.googlesource.com/690198
+Reviewed-by: Sylvain Defresne <sdefresne@chromium.org>
+Reviewed-by: Marc Treib <treib@chromium.org>
+Commit-Queue: Chris Pickel <sfiera@chromium.org>
+Cr-Commit-Position: refs/heads/master@{#505374}","  if (callbacks.on_cached_encoded_logo_available) {/~/    std::move(callbacks.on_cached_encoded_logo_available)/~/        .Run(LogoCallbackReason::DISABLED, base::nullopt);/~/  }/~/  if (callbacks.on_cached_decoded_logo_available) {/~/    std::move(callbacks.on_cached_decoded_logo_available)/~/        .Run(LogoCallbackReason::DISABLED, base::nullopt);/~/  }/~/  if (callbacks.on_fresh_encoded_logo_available) {/~/    std::move(callbacks.on_fresh_encoded_logo_available)/~/        .Run(LogoCallbackReason::DISABLED, base::nullopt);/~/  }/~/  if (callbacks.on_fresh_decoded_logo_available) {/~/    std::move(callbacks.on_fresh_decoded_logo_available)/~/        .Run(LogoCallbackReason::DISABLED, base::nullopt);/~/  }/~/}","1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17"
+178152,CVE-2016-6290,CWE-416,1,0,9.999999e-07,0.9629663825035095,286,False,php,,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",DoS,"ext/session/session.c in PHP before 5.5.38, 5.6.x before 5.6.24, and 7.x before 7.0.9 does not properly maintain a certain hash data structure, which allows remote attackers to cause a denial of service (use-after-free) or possibly have unspecified other impact via vectors related to session deserialization.",,,
+181263,CVE-2017-9763,CWE-119,1,0,9.999999e-07,0.9629663825035095,176,True,radare2,shlr/grub/grubfs.c,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",DoS Overflow ,"The grub_ext2_read_block function in fs/ext2.c in GNU GRUB before 2013-11-12, as used in shlr/grub/fs/ext2.c in radare2 1.5.0, allows remote attackers to cause a denial of service (excessive stack use and application crash) via a crafted binary file, related to use of a variable-size stack array.",Fix #7723 - crash in ext2 GRUB code because of variable size array in stack,"	if (disk != NULL) {/~/		const int blocksize = 512; // unhardcode 512/~/		int ret;/~/		RIOBind *iob = disk->data;/~/		if (bio) iob = bio;/~/		//printf (""io %p\n"", file->root->iob.io);/~/		ret = iob->read_at (iob->io, delta+(blocksize*sector),/~/			(ut8*)buf, size*blocksize);/~/		if (ret == -1)/~/			return 1;/~/		//printf (""DISK PTR = %p\n"", disk->data);/~/		//printf (""\nBUF: %x %x %x %x\n"", buf[0], buf[1], buf[2], buf[3]);/~/	} else eprintf (""oops. no disk\n"");/~/	return 0; // 0 is ok","1,2,3,4,5,6,7,8,9,10,11,12,13,14"
+177971,CVE-2017-9310,CWE-835,1,0,9.999999e-07,0.9629663825035095,49,True,qemu,,runtime_state,"Summary/commit text mentions state, timing, locking, initialization, or execution path.",DoS,"QEMU (aka Quick Emulator), when built with the e1000e NIC emulation support, allows local guest OS privileged users to cause a denial of service (infinite loop) via vectors related to setting the initial receive / transmit descriptor head (TDH/RDH) outside the allocated descriptor buffer.",,    return core->mac[r->dh] == core->mac[r->dt];,2
+184403,CVE-2012-2891,CWE-200,1,0,0.47657064,0.9629663825035095,34,True,Chrome,chrome/browser/ui/webui/print_preview/print_preview_ui.cc,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",+Info ,The IPC implementation in Google Chrome before 22.0.1229.79 allows attackers to obtain potentially sensitive information about memory addresses via unspecified vectors.,"Print preview: Use an ID instead of memory pointer string in WebUI.
+
+BUG=144051
+
+Review URL: https://chromiumcodereview.appspot.com/10870003
+
+git-svn-id: svn://svn.chromium.org/chrome/trunk/src@153342 0039d316-1c4b-4281-b951-d872f2087c98",  print_preview_data_service()->RemoveEntry(preview_ui_addr_str_);,1
+180628,CVE-2015-8970,CWE-476,1,0,9.999999e-07,0.9629663825035095,25,True,linux,crypto/algif_skcipher.c,runtime_state,"Summary/commit text mentions state, timing, locking, initialization, or execution path.",DoS ,"crypto/algif_skcipher.c in the Linux kernel before 4.4.2 does not verify that a setkey operation has been performed on an AF_ALG socket before an accept system call is processed, which allows local users to cause a denial of service (NULL pointer dereference and system crash) via a crafted application that does not supply a key, related to the lrw_crypt function in crypto/lrw.c.","crypto: algif_skcipher - Require setkey before accept(2)
+
+Some cipher implementations will crash if you try to use them
+without calling setkey first.  This patch adds a check so that
+the accept(2) call will fail with -ENOKEY if setkey hasn't been
+done on the socket yet.
+
+Cc: stable@vger.kernel.org
+Reported-by: Dmitry Vyukov <dvyukov@google.com>
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Tested-by: Dmitry Vyukov <dvyukov@google.com>",	crypto_free_skcipher(private);,2
+187532,CVE-2016-3834,CWE-200,1,0,9.999999e-07,0.9629663825035095,166,False,Android,media/libstagefright/CameraSource.cpp,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",Bypass +Info ,"The camera APIs in Android 4.x before 4.4.4, 5.0.x before 5.0.2, 5.1.x before 5.1.1, and 6.x before 2016-08-01 allow attackers to bypass intended access restrictions and obtain sensitive information about ANW buffer addresses via a crafted application, aka internal bug 28466701.","DO NOT MERGE: Camera: Adjust pointers to ANW buffers to avoid infoleak
+
+Subtract address of a random static object from pointers being routed
+through app process.
+
+Bug: 28466701
+Change-Id: Idcbfe81e9507433769672f3dc6d67db5eeed4e04
+",,
+187023,CVE-2019-5796,CWE-362,1,0,9.999999e-07,0.9629663825035095,33,True,Chrome,extensions/browser/guest_view/extensions_guest_view_message_filter.cc,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",,Data race in extensions guest view in Google Chrome prior to 73.0.3683.75 allowed a remote attacker to potentially exploit heap corruption via a crafted HTML page.,"[GuestView] - Introduce MimeHandlerViewAttachHelper
+
+This CL is for the most part a mechanical change which extracts almost
+all the frame-based MimeHandlerView code out of
+ExtensionsGuestViewMessageFilter. This change both removes the current
+clutter form EGVMF as well as fixesa race introduced when the
+frame-based logic was added to EGVMF. The reason for the race was that
+EGVMF is destroyed on IO thread but all the access to it (for
+frame-based MHV) are from UI.
+
+TBR=avi@chromium.org,lazyboy@chromium.org
+
+Bug: 659750, 896679, 911161, 918861
+Change-Id: I6474b870e4d56daa68be03637bb633665d9f9dda
+Reviewed-on: https://chromium-review.googlesource.com/c/1401451
+Commit-Queue: Ehsan Karamad <ekaramad@chromium.org>
+Reviewed-by: James MacLean <wjmaclean@chromium.org>
+Reviewed-by: Ehsan Karamad <ekaramad@chromium.org>
+Cr-Commit-Position: refs/heads/master@{#621155}",  static base::NoDestructor<ProcessIdToFilterMap> instance;/~/  return instance.get();/~/},"1,2,3"
+182575,CVE-2017-18218,CWE-416,1,0,9.999999e-07,0.9629663825035095,174,True,linux,drivers/net/ethernet/hisilicon/hns/hns_enet.c,runtime_state,"Summary/commit text mentions state, timing, locking, initialization, or execution path.",DoS ,"In drivers/net/ethernet/hisilicon/hns/hns_enet.c in the Linux kernel before 4.13, local users can cause a denial of service (use-after-free and BUG) or possibly have unspecified other impact by leveraging differences in skb handling between hns_nic_net_xmit_hw and hns_nic_net_xmit.","net: hns: Fix a skb used after free bug
+
+skb maybe freed in hns_nic_net_xmit_hw() and return NETDEV_TX_OK,
+which cause hns_nic_net_xmit to use a freed skb.
+
+BUG: KASAN: use-after-free in hns_nic_net_xmit_hw+0x62c/0x940...
+	[17659.112635]      alloc_debug_processing+0x18c/0x1a0
+	[17659.117208]      __slab_alloc+0x52c/0x560
+	[17659.120909]      kmem_cache_alloc_node+0xac/0x2c0
+	[17659.125309]      __alloc_skb+0x6c/0x260
+	[17659.128837]      tcp_send_ack+0x8c/0x280
+	[17659.132449]      __tcp_ack_snd_check+0x9c/0xf0
+	[17659.136587]      tcp_rcv_established+0x5a4/0xa70
+	[17659.140899]      tcp_v4_do_rcv+0x27c/0x620
+	[17659.144687]      tcp_prequeue_process+0x108/0x170
+	[17659.149085]      tcp_recvmsg+0x940/0x1020
+	[17659.152787]      inet_recvmsg+0x124/0x180
+	[17659.156488]      sock_recvmsg+0x64/0x80
+	[17659.160012]      SyS_recvfrom+0xd8/0x180
+	[17659.163626]      __sys_trace_return+0x0/0x4
+	[17659.167506] INFO: Freed in kfree_skbmem+0xa0/0xb0 age=23 cpu=1 pid=13
+	[17659.174000]      free_debug_processing+0x1d4/0x2c0
+	[17659.178486]      __slab_free+0x240/0x390
+	[17659.182100]      kmem_cache_free+0x24c/0x270
+	[17659.186062]      kfree_skbmem+0xa0/0xb0
+	[17659.189587]      __kfree_skb+0x28/0x40
+	[17659.193025]      napi_gro_receive+0x168/0x1c0
+	[17659.197074]      hns_nic_rx_up_pro+0x58/0x90
+	[17659.201038]      hns_nic_rx_poll_one+0x518/0xbc0
+	[17659.205352]      hns_nic_common_poll+0x94/0x140
+	[17659.209576]      net_rx_action+0x458/0x5e0
+	[17659.213363]      __do_softirq+0x1b8/0x480
+	[17659.217062]      run_ksoftirqd+0x64/0x80
+	[17659.220679]      smpboot_thread_fn+0x224/0x310
+	[17659.224821]      kthread+0x150/0x170
+	[17659.228084]      ret_from_fork+0x10/0x40
+
+	BUG: KASAN: use-after-free in hns_nic_net_xmit+0x8c/0xc0...
+	[17751.080490]      __slab_alloc+0x52c/0x560
+	[17751.084188]      kmem_cache_alloc+0x244/0x280
+	[17751.088238]      __build_skb+0x40/0x150
+	[17751.091764]      build_skb+0x28/0x100
+	[17751.095115]      __alloc_rx_skb+0x94/0x150
+	[17751.098900]      __napi_alloc_skb+0x34/0x90
+	[17751.102776]      hns_nic_rx_poll_one+0x180/0xbc0
+	[17751.107097]      hns_nic_common_poll+0x94/0x140
+	[17751.111333]      net_rx_action+0x458/0x5e0
+	[17751.115123]      __do_softirq+0x1b8/0x480
+	[17751.118823]      run_ksoftirqd+0x64/0x80
+	[17751.122437]      smpboot_thread_fn+0x224/0x310
+	[17751.126575]      kthread+0x150/0x170
+	[17751.129838]      ret_from_fork+0x10/0x40
+	[17751.133454] INFO: Freed in kfree_skbmem+0xa0/0xb0 age=19 cpu=7 pid=43
+	[17751.139951]      free_debug_processing+0x1d4/0x2c0
+	[17751.144436]      __slab_free+0x240/0x390
+	[17751.148051]      kmem_cache_free+0x24c/0x270
+	[17751.152014]      kfree_skbmem+0xa0/0xb0
+	[17751.155543]      __kfree_skb+0x28/0x40
+	[17751.159022]      napi_gro_receive+0x168/0x1c0
+	[17751.163074]      hns_nic_rx_up_pro+0x58/0x90
+	[17751.167041]      hns_nic_rx_poll_one+0x518/0xbc0
+	[17751.171358]      hns_nic_common_poll+0x94/0x140
+	[17751.175585]      net_rx_action+0x458/0x5e0
+	[17751.179373]      __do_softirq+0x1b8/0x480
+	[17751.183076]      run_ksoftirqd+0x64/0x80
+	[17751.186691]      smpboot_thread_fn+0x224/0x310
+	[17751.190826]      kthread+0x150/0x170
+	[17751.194093]      ret_from_fork+0x10/0x40
+
+Fixes: 13ac695e7ea1 (""net:hns: Add support of Hip06 SoC to the Hislicon Network Subsystem"")
+Signed-off-by: Yunsheng Lin <linyunsheng@huawei.com>
+Signed-off-by: lipeng <lipeng321@huawei.com>
+Reported-by: Jun He <hjat2005@huawei.com>
+Signed-off-by: David S. Miller <davem@davemloft.net>","	int ret;/~/	ret = hns_nic_net_xmit_hw(ndev, skb,/~/				  &tx_ring_data(priv, skb->queue_mapping));/~/	if (ret == NETDEV_TX_OK) {/~/		netif_trans_update(ndev);/~/		ndev->stats.tx_bytes += skb->len;/~/		ndev->stats.tx_packets++;/~/	}/~/	return (netdev_tx_t)ret;","4,7,8,9,10,11,12,13,14"
+187055,CVE-2019-5758,CWE-416,1,0,0.0036785614,0.9629663825035095,44,False,Chrome,third_party/blink/renderer/core/imagebitmap/image_bitmap_factories.cc,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",,Incorrect object lifecycle management in Blink in Google Chrome prior to 72.0.3626.81 allowed a remote attacker to potentially exploit heap corruption via a crafted HTML page.,"Fix UAP in ImageBitmapLoader/FileReaderLoader
+
+FileReaderLoader stores its client as a raw pointer, so in cases like
+ImageBitmapLoader where the FileReaderLoaderClient really is garbage
+collected we have to make sure to destroy the FileReaderLoader when
+the ExecutionContext that owns it is destroyed.
+
+Bug: 913970
+Change-Id: I40b02115367cf7bf5bbbbb8e9b57874d2510f861
+Reviewed-on: https://chromium-review.googlesource.com/c/1374511
+Reviewed-by: Jeremy Roman <jbroman@chromium.org>
+Commit-Queue: Marijn Kruisselbrink <mek@chromium.org>
+Cr-Commit-Position: refs/heads/master@{#616342}",,
+188254,CVE-2016-2416,CWE-264,1,0,9.999999e-07,0.9629663825035095,32,True,Android,libs/gui/BufferQueueConsumer.cpp,policy_context,"Summary/commit text mentions permissions, authentication, authorization, bypass, or access policy.",Bypass +Info ,"libs/gui/BufferQueueConsumer.cpp in mediaserver in Android 4.x before 4.4.4, 5.0.x before 5.0.2, 5.1.x before 5.1.1, and 6.x before 2016-04-01 does not check for the android.permission.DUMP permission, which allows attackers to obtain sensitive information, and consequently bypass an unspecified protection mechanism, via a dump request, as demonstrated by obtaining Signature or SignatureOrSystem access, aka internal bug 27046057.","BQ: Add permission check to BufferQueueConsumer::dump
+
+Bug 27046057
+
+Change-Id: Id7bd8cf95045b497943ea39dde49e877aa6f5c4e
+","    mCore->dump(result, prefix);",1
+178995,CVE-2011-2918,CWE-399,1,0,0.31750354,0.9629663825035095,108,False,linux,arch/x86/kernel/kgdb.c,runtime_state,"Summary/commit text mentions state, timing, locking, initialization, or execution path.",DoS Overflow ,"The Performance Events subsystem in the Linux kernel before 3.1 does not properly handle event overflows associated with PERF_COUNT_SW_CPU_CLOCK events, which allows local users to cause a denial of service (system hang) via a crafted application.","perf: Remove the nmi parameter from the swevent and overflow interface
+
+The nmi parameter indicated if we could do wakeups from the current
+context, if not, we would set some state and self-IPI and let the
+resulting interrupt do the wakeup.
+
+For the various event classes:
+
+  - hardware: nmi=0; PMI is in fact an NMI or we run irq_work_run from
+    the PMI-tail (ARM etc.)
+  - tracepoint: nmi=0; since tracepoint could be from NMI context.
+  - software: nmi=[0,1]; some, like the schedule thing cannot
+    perform wakeups, and hence need 0.
+
+As one can see, there is very little nmi=1 usage, and the down-side of
+not using it is that on some platforms some software events can have a
+jiffy delay in wakeup (when arch_irq_work_raise isn't implemented).
+
+The up-side however is that we can remove the nmi parameter and save a
+bunch of conditionals in fast paths.
+
+Signed-off-by: Peter Zijlstra <a.p.zijlstra@chello.nl>
+Cc: Michael Cree <mcree@orcon.net.nz>
+Cc: Will Deacon <will.deacon@arm.com>
+Cc: Deng-Cheng Zhu <dengcheng.zhu@gmail.com>
+Cc: Anton Blanchard <anton@samba.org>
+Cc: Eric B Munson <emunson@mgebm.net>
+Cc: Heiko Carstens <heiko.carstens@de.ibm.com>
+Cc: Paul Mundt <lethal@linux-sh.org>
+Cc: David S. Miller <davem@davemloft.net>
+Cc: Frederic Weisbecker <fweisbec@gmail.com>
+Cc: Jason Wessel <jason.wessel@windriver.com>
+Cc: Don Zickus <dzickus@redhat.com>
+Link: http://lkml.kernel.org/n/tip-agjev8eu666tvknpb3iaj0fg@git.kernel.org
+Signed-off-by: Ingo Molnar <mingo@elte.hu>",,
+183796,CVE-2011-2875,CWE-20,1,0,0.0074945074,0.9629663825035095,175,True,Chrome,third_party/WebKit/Source/WebCore/Modules/mediastream/RTCPeerConnection.cpp,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",DoS ,"Google V8, as used in Google Chrome before 14.0.835.163, does not properly perform object sealing, which allows remote attackers to cause a denial of service or possibly have unspecified other impact via vectors that leverage *type confusion.*","Unreviewed, rolling out r127612, r127660, and r127664.
+http://trac.webkit.org/changeset/127612
+http://trac.webkit.org/changeset/127660
+http://trac.webkit.org/changeset/127664
+https://bugs.webkit.org/show_bug.cgi?id=95920
+
+Source/Platform:
+
+* Platform.gypi:
+* chromium/public/WebRTCPeerConnectionHandler.h:
+(WebKit):
+(WebRTCPeerConnectionHandler):
+* chromium/public/WebRTCVoidRequest.h: Removed.
+
+Source/WebCore:
+
+* CMakeLists.txt:
+* GNUmakefile.list.am:
+* Modules/mediastream/RTCErrorCallback.h:
+(WebCore):
+(RTCErrorCallback):
+* Modules/mediastream/RTCErrorCallback.idl:
+* Modules/mediastream/RTCPeerConnection.cpp:
+(WebCore::RTCPeerConnection::createOffer):
+* Modules/mediastream/RTCPeerConnection.h:
+(WebCore):
+(RTCPeerConnection):
+* Modules/mediastream/RTCPeerConnection.idl:
+* Modules/mediastream/RTCSessionDescriptionCallback.h:
+(WebCore):
+(RTCSessionDescriptionCallback):
+* Modules/mediastream/RTCSessionDescriptionCallback.idl:
+* Modules/mediastream/RTCSessionDescriptionRequestImpl.cpp:
+(WebCore::RTCSessionDescriptionRequestImpl::create):
+(WebCore::RTCSessionDescriptionRequestImpl::RTCSessionDescriptionRequestImpl):
+(WebCore::RTCSessionDescriptionRequestImpl::requestSucceeded):
+(WebCore::RTCSessionDescriptionRequestImpl::requestFailed):
+(WebCore::RTCSessionDescriptionRequestImpl::clear):
+* Modules/mediastream/RTCSessionDescriptionRequestImpl.h:
+(RTCSessionDescriptionRequestImpl):
+* Modules/mediastream/RTCVoidRequestImpl.cpp: Removed.
+* Modules/mediastream/RTCVoidRequestImpl.h: Removed.
+* WebCore.gypi:
+* platform/chromium/support/WebRTCVoidRequest.cpp: Removed.
+* platform/mediastream/RTCPeerConnectionHandler.cpp:
+(RTCPeerConnectionHandlerDummy):
+(WebCore::RTCPeerConnectionHandlerDummy::RTCPeerConnectionHandlerDummy):
+* platform/mediastream/RTCPeerConnectionHandler.h:
+(WebCore):
+(WebCore::RTCPeerConnectionHandler::~RTCPeerConnectionHandler):
+(RTCPeerConnectionHandler):
+(WebCore::RTCPeerConnectionHandler::RTCPeerConnectionHandler):
+* platform/mediastream/RTCVoidRequest.h: Removed.
+* platform/mediastream/chromium/RTCPeerConnectionHandlerChromium.cpp:
+* platform/mediastream/chromium/RTCPeerConnectionHandlerChromium.h:
+(RTCPeerConnectionHandlerChromium):
+
+Tools:
+
+* DumpRenderTree/chromium/MockWebRTCPeerConnectionHandler.cpp:
+(MockWebRTCPeerConnectionHandler::SuccessCallbackTask::SuccessCallbackTask):
+(MockWebRTCPeerConnectionHandler::SuccessCallbackTask::runIfValid):
+(MockWebRTCPeerConnectionHandler::FailureCallbackTask::FailureCallbackTask):
+(MockWebRTCPeerConnectionHandler::FailureCallbackTask::runIfValid):
+(MockWebRTCPeerConnectionHandler::createOffer):
+* DumpRenderTree/chromium/MockWebRTCPeerConnectionHandler.h:
+(MockWebRTCPeerConnectionHandler):
+(SuccessCallbackTask):
+(FailureCallbackTask):
+
+LayoutTests:
+
+* fast/mediastream/RTCPeerConnection-createOffer.html:
+* fast/mediastream/RTCPeerConnection-localDescription-expected.txt: Removed.
+* fast/mediastream/RTCPeerConnection-localDescription.html: Removed.
+* fast/mediastream/RTCPeerConnection-remoteDescription-expected.txt: Removed.
+* fast/mediastream/RTCPeerConnection-remoteDescription.html: Removed.
+
+git-svn-id: svn://svn.chromium.org/blink/trunk@127679 bbb929c8-8fbe-4397-9dbb-9b2b20218538","{/~/    if (m_readyState == ReadyStateClosing || m_readyState == ReadyStateClosed) {/~/        ec = INVALID_STATE_ERR;/~/        return;/~/    }/~/    RefPtr<RTCSessionDescription> sessionDescription = prpSessionDescription;/~/    if (!sessionDescription) {/~/        ec = TYPE_MISMATCH_ERR;/~/        return;/~/    }/~/    RefPtr<RTCVoidRequestImpl> request = RTCVoidRequestImpl::create(scriptExecutionContext(), successCallback, errorCallback);/~/    m_peerHandler->setRemoteDescription(request.release(), sessionDescription->descriptor());/~/}","1,2,3,4,5,6,7,8,9,10,11,12,13"
+185997,CVE-2016-5183,CWE-416,1,0,0.0008724332,0.9629663825035095,69,False,Chrome,chrome/browser/chromeos/kiosk_next_home/app_controller_service.cc,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",,"A heap use after free in PDFium in Google Chrome prior to 54.0.2840.59 for Windows, Mac, and Linux; 54.0.2840.85 for Android allows a remote attacker to potentially exploit heap corruption via crafted PDF files.","Refactor the AppController implementation into a KeyedService.
+
+This is necessary to guarantee that the AppController will not outlive
+the AppServiceProxy, which could happen before during Profile destruction.
+
+Bug: 945427
+Change-Id: I9e2089799e38d5a70a4a9aa66df5319113e7809e
+Reviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/1542336
+Reviewed-by: Michael Giuffrida <michaelpg@chromium.org>
+Commit-Queue: Lucas Tenório <ltenorio@chromium.org>
+Cr-Commit-Position: refs/heads/master@{#645122}",,
+183157,CVE-2015-8952,CWE-19,1,0,9.999999e-07,0.9629663825035095,58,True,linux,fs/ext2/xattr.c,resource_lifetime,"Summary/commit text mentions allocation, free, close, reference counting, or lifetime.",DoS ,"The mbcache feature in the ext2 and ext4 filesystem implementations in the Linux kernel before 4.6 mishandles xattr block caching, which allows local users to cause a denial of service (soft lockup) via filesystem operations in environments that use many attributes, as demonstrated by Ceph and Samba.","ext2: convert to mbcache2
+
+The conversion is generally straightforward. We convert filesystem from
+a global cache to per-fs one. Similarly to ext4 the tricky part is that
+xattr block corresponding to found mbcache entry can get freed before we
+get buffer lock for that block. So we have to check whether the entry is
+still valid after getting the buffer lock.
+
+Signed-off-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>","	ext2_xattr_cache = mb_cache_create(""ext2_xattr"", 6);/~/	if (!ext2_xattr_cache)/~/		return -ENOMEM;/~/	return 0;","2,3,4,5"
+187989,CVE-2016-0808,CWE-19,1,0,0.40634736,0.9629663825035095,59,True,Android,libs/minikin/CmapCoverage.cpp,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",DoS Overflow ,"Integer overflow in the getCoverageFormat12 function in CmapCoverage.cpp in the Minikin library in Android 5.x before 5.1.1 LMY49G and 6.x before 2016-02-01 allows attackers to cause a denial of service (continuous rebooting) via an application that triggers loading of a crafted TTF font, aka internal bug 25645298.","Avoid integer overflows in parsing fonts
+
+A malformed TTF can cause size calculations to overflow. This patch
+checks the maximum reasonable value so that the total size fits in 32
+bits. It also adds some explicit casting to avoid possible technical
+undefined behavior when parsing sized unsigned values.
+
+Bug: 25645298
+Change-Id: Id4716132041a6f4f1fbb73ec4e445391cf7d9616
+(cherry picked from commit 183c9ec2800baa2ce099ee260c6cbc6121cf1274)
+",    return data[offset] << 24 | data[offset + 1] << 16 | data[offset + 2] << 8 | data[offset + 3];,1
+186511,CVE-2016-5221,CWE-190,1,0,0.48310322,0.9629663825035095,37,False,Chrome,components/send_tab_to_self/send_tab_to_self_infobar_delegate.cc,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",Bypass ,"Type confusion in libGLESv2 in ANGLE in Google Chrome prior to 55.0.2883.75 for Mac, Windows and Linux, and 55.0.2883.84 for Android possibly allowed a remote attacker to bypass buffer validation via a crafted HTML page.","[SendTabToSelf] Added logic to display an infobar for the feature.
+
+This CL is one of many to come. It covers:
+* Creation of the infobar from the SendTabToSelfInfoBarController
+* Plumbed the call to create the infobar to the native code.
+* Open the link when user taps on the link
+
+In follow-up CLs, the following will be done:
+* Instantiate the InfobarController in the ChromeActivity
+* Listen for Model changes in the Controller
+
+
+Bug: 949233,963193
+Change-Id: I5df1359debb5f0f35c32c2df3b691bf9129cdeb8
+Reviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/1604406
+Reviewed-by: Tommy Nyquist <nyquist@chromium.org>
+Reviewed-by: Avi Drissman <avi@chromium.org>
+Reviewed-by: Mikel Astiz <mastiz@chromium.org>
+Reviewed-by: sebsg <sebsg@chromium.org>
+Reviewed-by: Jeffrey Cohen <jeffreycohen@chromium.org>
+Reviewed-by: Matthew Jones <mdjones@chromium.org>
+Commit-Queue: Tanya Gupta <tgupta@chromium.org>
+Cr-Commit-Position: refs/heads/master@{#660854}",,
+178624,CVE-2017-7539,CWE-20,1,0,9.999999e-07,0.9629663825035095,48,True,qemu,,runtime_state,"Summary/commit text mentions state, timing, locking, initialization, or execution path.",DoS,"An assertion-failure flaw was found in Qemu before 2.10.1, in the Network Block Device (NBD) server's initial connection negotiation, where the I/O coroutine was undefined. This could crash the qemu-nbd server if a client sent unexpected data during connection negotiation. A remote user or process could use this flaw to crash the qemu-nbd server resulting in denial of service.",,"                                       GIOCondition condition,/~/                                       void *opaque)/~/{/~/    qemu_coroutine_enter(opaque);/~/    return TRUE;/~/}","1,2,3,4,5,6"
+188191,CVE-2016-2496,CWE-264,1,0,9.999999e-07,0.9629663825035095,50,True,Android,services/inputflinger/InputWindow.cpp,policy_context,"Summary/commit text mentions permissions, authentication, authorization, bypass, or access policy.",,"The Framework UI permission-dialog implementation in Android 6.x before 2016-06-01 allows attackers to conduct tapjacking attacks and access arbitrary private-storage files by creating a partially overlapping window, aka internal bug 26677796.","Add new MotionEvent flag for partially obscured windows.
+
+Due to more complex window layouts resulting in lots of overlapping
+windows, the policy around FLAG_WINDOW_IS_OBSCURED has changed to
+only be set when the point at which the window was touched is
+obscured. Unfortunately, this doesn't prevent tapjacking attacks that
+overlay the dialog's text, making a potentially dangerous operation
+seem innocuous. To avoid this on particularly sensitive dialogs,
+introduce a new flag that really does tell you when your window is
+being even partially overlapped.
+
+We aren't exposing this as API since we plan on making the original
+flag more robust. This is really a workaround for system dialogs
+since we generally know their layout and screen position, and that
+they're unlikely to be overlapped by other applications.
+
+Bug: 26677796
+Change-Id: I9e336afe90f262ba22015876769a9c510048fd47
+",    return x >= frameLeft && x <= frameRight/~/            && y >= frameTop && y <= frameBottom;,"1,2"
+187021,CVE-2019-5796,CWE-362,1,0,9.999999e-07,0.9629663825035095,285,True,Chrome,extensions/browser/guest_view/extensions_guest_view_message_filter.cc,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",,Data race in extensions guest view in Google Chrome prior to 73.0.3683.75 allowed a remote attacker to potentially exploit heap corruption via a crafted HTML page.,"[GuestView] - Introduce MimeHandlerViewAttachHelper
+
+This CL is for the most part a mechanical change which extracts almost
+all the frame-based MimeHandlerView code out of
+ExtensionsGuestViewMessageFilter. This change both removes the current
+clutter form EGVMF as well as fixesa race introduced when the
+frame-based logic was added to EGVMF. The reason for the race was that
+EGVMF is destroyed on IO thread but all the access to it (for
+frame-based MHV) are from UI.
+
+TBR=avi@chromium.org,lazyboy@chromium.org
+
+Bug: 659750, 896679, 911161, 918861
+Change-Id: I6474b870e4d56daa68be03637bb633665d9f9dda
+Reviewed-on: https://chromium-review.googlesource.com/c/1401451
+Commit-Queue: Ehsan Karamad <ekaramad@chromium.org>
+Reviewed-by: James MacLean <wjmaclean@chromium.org>
+Reviewed-by: Ehsan Karamad <ekaramad@chromium.org>
+Cr-Commit-Position: refs/heads/master@{#621155}","    RenderFrameHost* plugin_rfh,/~/    int32_t guest_instance_id,/~/    int32_t element_instance_id,/~/    bool is_full_page_plugin,/~/    ExtensionsGuestViewMessageFilter* filter)/~/    : content::WebContentsObserver(/~/          content::WebContents::FromRenderFrameHost(plugin_rfh)),/~/      frame_tree_node_id_(plugin_rfh->GetFrameTreeNodeId()),/~/      guest_instance_id_(guest_instance_id),/~/      element_instance_id_(element_instance_id),/~/      is_full_page_plugin_(is_full_page_plugin),/~/      filter_(filter),/~/      parent_site_instance_(plugin_rfh->GetParent()->GetSiteInstance()),/~/      weak_factory_(this) {/~/  DCHECK(GetGuestView());/~/  NavigateToAboutBlank();/~/  base::PostDelayedTaskWithTraits(/~/      FROM_HERE, {BrowserThread::UI},/~/      base::BindOnce(&ExtensionsGuestViewMessageFilter::FrameNavigationHelper::/~/                         CancelPendingTask,/~/                     weak_factory_.GetWeakPtr()),/~/      base::TimeDelta::FromMilliseconds(kAttachFailureDelayMS));/~/}","1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23"
+188151,CVE-2016-6720,CWE-200,1,0,0.91690874,0.9629663825035095,277,False,Android,media/libstagefright/omx/OMXNodeInstance.cpp,policy_context,"Summary/commit text mentions permissions, authentication, authorization, bypass, or access policy.",+Info ,"An information disclosure vulnerability in libstagefright in Mediaserver in Android 4.x before 4.4.4, 5.0.x before 5.0.2, 5.1.x before 5.1.1, 6.x before 2016-11-01, and 7.0 before 2016-11-01 could enable a local malicious application to access data outside of its permission levels. This issue is rated as Moderate because it could be used to access sensitive data without permission. Android ID: A-29422020.","DO NOT MERGE: IOMX: work against metadata buffer spoofing
+
+- Prohibit direct set/getParam/Settings for extensions meant for
+  OMXNodeInstance alone. This disallows enabling metadata mode
+  without the knowledge of OMXNodeInstance.
+- Use a backup buffer for metadata mode buffers and do not directly
+  share with clients.
+- Disallow setting up metadata mode/tunneling/input surface
+  after first sendCommand.
+- Disallow store-meta for input cross process.
+- Disallow emptyBuffer for surface input (via IOMX).
+- Fix checking for input surface.
+
+Bug: 29422020
+Change-Id: I801c77b80e703903f62e42d76fd2e76a34e4bc8e
+(cherry picked from commit 7c3c2fa3e233c656fc8c2fc2a6634b3ecf8a23e8)
+",,
+186599,CVE-2018-18352,CWE-732,1,0,0.73200536,0.9629663825035095,33,True,Chrome,content/renderer/media/stream/webmediaplayer_ms.cc,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",Bypass ,Service works could inappropriately gain access to cross origin audio in Media in Google Chrome prior to 71.0.3578.80 allowed a remote attacker to bypass same origin policy for audio content via a crafted HTML page.,"Simplify ""WouldTaintOrigin"" concept in media/blink
+
+Currently WebMediaPlayer has three predicates:
+ - DidGetOpaqueResponseFromServiceWorker
+ - HasSingleSecurityOrigin
+ - DidPassCORSAccessCheck
+. These are used to determine whether the response body is available
+for scripts. They are known to be confusing, and actually
+MediaElementAudioSourceHandler::WouldTaintOrigin misuses them.
+
+This CL merges the three predicates to one, WouldTaintOrigin, to remove
+the confusion. Now the ""response type"" concept is available and we
+don't need a custom CORS check, so this CL removes
+BaseAudioContext::WouldTaintOrigin. This CL also renames
+URLData::has_opaque_data_ and its (direct and indirect) data accessors
+to match the spec.
+
+Bug: 849942, 875153
+Change-Id: I6acf50169d7445c4ff614e80ac606f79ee577d2a
+Reviewed-on: https://chromium-review.googlesource.com/c/1238098
+Reviewed-by: Fredrik Hubinette <hubbe@chromium.org>
+Reviewed-by: Kinuko Yasuda <kinuko@chromium.org>
+Reviewed-by: Raymond Toy <rtoy@chromium.org>
+Commit-Queue: Yutaka Hirano <yhirano@chromium.org>
+Cr-Commit-Position: refs/heads/master@{#598258}",  DCHECK(thread_checker_.CalledOnValidThread());/~/  return true;/~/},"1,2,3"
+185229,CVE-2012-5149,CWE-189,1,0,0.65727323,0.9629663825035095,210,False,Chrome,content/common/media/audio_param_traits.cc,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",DoS Overflow ,Integer overflow in the audio IPC layer in Google Chrome before 24.0.1312.52 allows remote attackers to cause a denial of service or possibly have unspecified other impact via unknown vectors.,"Improve validation when creating audio streams.
+
+BUG=166795
+Review URL: https://codereview.chromium.org/11647012
+
+git-svn-id: svn://svn.chromium.org/chrome/trunk/src@173981 0039d316-1c4b-4281-b951-d872f2087c98",,
+179121,CVE-2013-6368,CWE-20,1,0,3.927945e-05,0.9629663825035095,127,True,linux,arch/x86/kvm/x86.c,policy_context,"Summary/commit text mentions permissions, authentication, authorization, bypass, or access policy.",DoS +Priv ,The KVM subsystem in the Linux kernel through 3.12.5 allows local users to gain privileges or cause a denial of service (system crash) via a VAPIC synchronization operation involving a page-end address.,"KVM: x86: Convert vapic synchronization to _cached functions (CVE-2013-6368)
+
+In kvm_lapic_sync_from_vapic and kvm_lapic_sync_to_vapic there is the
+potential to corrupt kernel memory if userspace provides an address that
+is at the end of a page.  This patches concerts those functions to use
+kvm_write_guest_cached and kvm_read_guest_cached.  It also checks the
+vapic_address specified by userspace during ioctl processing and returns
+an error to userspace if the address is not a valid GPA.
+
+This is generally not guest triggerable, because the required write is
+done by firmware that runs before the guest.  Also, it only affects AMD
+processors and oldish Intel that do not have the FlexPriority feature
+(unless you disable FlexPriority, of course; then newer processors are
+also affected).
+
+Fixes: b93463aa59d6 ('KVM: Accelerated apic support')
+
+Reported-by: Andrew Honig <ahonig@google.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Andrew Honig <ahonig@google.com>
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>","{/~/	struct kvm_lapic *apic = vcpu->arch.apic;/~/	struct page *page;/~/	if (!apic || !apic->vapic_addr)/~/		return 0;/~/	page = gfn_to_page(vcpu->kvm, apic->vapic_addr >> PAGE_SHIFT);/~/	if (is_error_page(page))/~/		return -EFAULT;/~/	vcpu->arch.apic->vapic_page = page;/~/	return 0;/~/}","1,2,3,4,5,6,7,8,9,10,11"
+183386,CVE-2019-12904,CWE-310,1,0,9.999999e-07,0.9629663825035095,29,True,libgcrypt,cipher/rijndael.c,runtime_state,"Summary/commit text mentions state, timing, locking, initialization, or execution path.",,"In Libgcrypt 1.8.4, the C implementation of AES is vulnerable to a flush-and-reload side-channel attack because physical addresses are available to other processes. (The C implementation is used on platforms where an assembly-language implementation is unavailable.)","AES: move look-up tables to .data section and unshare between processes
+
+* cipher/rijndael-internal.h (ATTR_ALIGNED_64): New.
+* cipher/rijndael-tables.h (encT): Move to 'enc_tables' structure.
+(enc_tables): New structure for encryption table with counters before
+and after.
+(encT): New macro.
+(dec_tables): Add counters before and after encryption table; Move
+from .rodata to .data section.
+(do_encrypt): Change 'encT' to 'enc_tables.T'.
+(do_decrypt): Change '&dec_tables' to 'dec_tables.T'.
+* cipher/cipher-gcm.c (prefetch_table): Make inline; Handle input
+with length not multiple of 256.
+(prefetch_enc, prefetch_dec): Modify pre- and post-table counters
+to unshare look-up table pages between processes.
+--
+
+GnuPG-bug-id: 4541
+Signed-off-by: Jussi Kivilinna <jussi.kivilinna@iki.fi>","  prefetch_table((const void *)encT, sizeof(encT));",2
+186207,CVE-2016-1618,CWE-310,1,0,0.83853656,0.9629663825035095,25,False,Chrome,third_party/WebKit/Source/platform/TestingPlatformSupport.cpp,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",,"Blink, as used in Google Chrome before 48.0.2564.82, does not ensure that a proper cryptographicallyRandomValues random number generator is used, which makes it easier for remote attackers to defeat cryptographic protection mechanisms via unspecified vectors.","Add assertions that the empty Platform::cryptographicallyRandomValues() overrides are not being used.
+
+These implementations are not safe and look scary if not accompanied by an assertion. Also one of the comments was incorrect.
+
+BUG=552749
+
+Review URL: https://codereview.chromium.org/1419293005
+
+Cr-Commit-Position: refs/heads/master@{#359229}",,
+185114,CVE-2013-0917,CWE-119,1,0,0.0012149812,0.9629663825035095,10,True,Chrome,third_party/WebKit/Source/modules/filesystem/DOMFileSystemSync.cpp,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",DoS Overflow ,The URL loader in Google Chrome before 26.0.1410.43 allows remote attackers to cause a denial of service (out-of-bounds read) via unspecified vectors.,"Oilpan: Ship Oilpan for SyncCallbackHelper, CreateFileResult and CallbackWrapper in filesystem/
+
+These are leftovers when we shipped Oilpan for filesystem/ once.
+
+BUG=340522
+
+Review URL: https://codereview.chromium.org/501263003
+
+git-svn-id: svn://svn.chromium.org/blink/trunk@180909 bbb929c8-8fbe-4397-9dbb-9b2b20218538",        {/~/        },"1,2"
+188517,CVE-2016-1621,CWE-119,1,0,9.999999e-07,0.9629663825035095,69,True,Android,libvpx/examples/vp8_multi_resolution_encoder.c,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",DoS Exec Code Overflow Mem. Corr. ,"libvpx in mediaserver in Android 4.x before 4.4.4, 5.x before 5.1.1 LMY49H, and 6.0 before 2016-03-01 allows remote attackers to execute arbitrary code or cause a denial of service (memory corruption) via a crafted media file, related to libwebm/mkvparser.cpp and other files, aka internal bug 23452792.","Merge Conflict Fix CL to lmp-mr1-release for ag/849478
+
+DO NOT MERGE - libvpx: Pull from upstream
+
+Current HEAD: 7105df53d7dc13d5e575bc8df714ec8d1da36b06
+
+BUG=23452792
+
+Change-Id: Ic78176fc369e0bacc71d423e0e2e6075d004aaec
+","    va_list ap;/~/    va_start(ap, fmt);/~/    vprintf(fmt, ap);/~/    if(fmt[strlen(fmt)-1] != '\n')/~/        printf(""\n"");/~/    exit(EXIT_FAILURE);/~/}","1,2,3,4,5,6,7"
+185268,CVE-2012-5157,CWE-119,1,0,9.999999e-07,0.9629663825035095,215,True,Chrome,third_party/WebKit/Source/core/page/PageSerializer.cpp,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",DoS Overflow ,"Google Chrome before 24.0.1312.52 does not properly handle image data in PDF documents, which allows remote attackers to cause a denial of service (out-of-bounds read) via a crafted document.","Revert 162155 ""This review merges the two existing page serializ...""
+
+Change r162155 broke the world even though it was landed using the CQ.
+
+> This review merges the two existing page serializers, WebPageSerializerImpl and
+> PageSerializer, into one, PageSerializer. In addition to this it moves all
+> the old tests from WebPageNewSerializerTest and WebPageSerializerTest to the
+> PageSerializerTest structure and splits out one test for MHTML into a new
+> MHTMLTest file.
+> 
+> Saving as 'Webpage, Complete', 'Webpage, HTML Only' and as MHTML when the
+> 'Save Page as MHTML' flag is enabled now uses the same code, and should thus
+> have the same feature set. Meaning that both modes now should be a bit better.
+> 
+> Detailed list of changes:
+> 
+> - PageSerializerTest: Prepare for more DTD test
+> - PageSerializerTest: Remove now unneccesary input image test
+> - PageSerializerTest: Remove unused WebPageSerializer/Impl code
+> - PageSerializerTest: Move data URI morph test
+> - PageSerializerTest: Move data URI test
+> - PageSerializerTest: Move namespace test
+> - PageSerializerTest: Move SVG Image test
+> - MHTMLTest: Move MHTML specific test to own test file
+> - PageSerializerTest: Delete duplicate XML header test
+> - PageSerializerTest: Move blank frame test
+> - PageSerializerTest: Move CSS test
+> - PageSerializerTest: Add frameset/frame test
+> - PageSerializerTest: Move old iframe test
+> - PageSerializerTest: Move old elements test
+> - Use PageSerizer for saving web pages
+> - PageSerializerTest: Test for rewriting links
+> - PageSerializer: Add rewrite link accumulator
+> - PageSerializer: Serialize images in iframes/frames src
+> - PageSerializer: XHTML fix for meta tags
+> - PageSerializer: Add presentation CSS
+> - PageSerializer: Rename out parameter
+> 
+> BUG=
+> R=abarth@chromium.org
+> 
+> Review URL: https://codereview.chromium.org/68613003
+
+TBR=tiger@opera.com
+
+Review URL: https://codereview.chromium.org/73673003
+
+git-svn-id: svn://svn.chromium.org/blink/trunk@162156 bbb929c8-8fbe-4397-9dbb-9b2b20218538","{/~/    if (m_replaceLinks && element->isURLAttribute(attribute) && !element->isJavaScriptURLAttribute(attribute)) {/~/        String completeURL = m_document->completeURL(attribute.value());/~/        if (m_replaceLinks->contains(completeURL)) {/~/            // FIXME: Refactor MarkupAccumulator so it is easier to append an attribute like this./~/            result.append(' ');/~/            result.append(attribute.name().toString());/~/            result.appendLiteral(""=\"""");/~/            if (!m_directoryName.isEmpty()) {/~/                result.appendLiteral(""./"");/~/                result.append(m_directoryName);/~/                result.append('/');/~/            }/~/            result.append(m_replaceLinks->get(completeURL));/~/            result.appendLiteral(""\"""");/~/            return;/~/        }/~/    }/~/    MarkupAccumulator::appendAttribute(result, element, attribute, namespaces);/~/}","1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20"
+188601,CVE-2016-1621,CWE-119,1,0,0.45995814,0.9629663825035095,47,True,Android,libvpx/test/sad_test.cc,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",DoS Exec Code Overflow Mem. Corr. ,"libvpx in mediaserver in Android 4.x before 4.4.4, 5.x before 5.1.1 LMY49H, and 6.0 before 2016-03-01 allows remote attackers to execute arbitrary code or cause a denial of service (memory corruption) via a crafted media file, related to libwebm/mkvparser.cpp and other files, aka internal bug 23452792.","Merge Conflict Fix CL to lmp-mr1-release for ag/849478
+
+DO NOT MERGE - libvpx: Pull from upstream
+
+Current HEAD: 7105df53d7dc13d5e575bc8df714ec8d1da36b06
+
+BUG=23452792
+
+Change-Id: Ic78176fc369e0bacc71d423e0e2e6075d004aaec
+",    vpx_free(source_data_);/~/    source_data_ = NULL;/~/    vpx_free(reference_data_);/~/    reference_data_ = NULL;,"1,2,3,4"
+178625,CVE-2017-7539,CWE-20,1,0,9.999999e-07,0.9629663825035095,140,True,qemu,,runtime_state,"Summary/commit text mentions state, timing, locking, initialization, or execution path.",DoS,"An assertion-failure flaw was found in Qemu before 2.10.1, in the Network Block Device (NBD) server's initial connection negotiation, where the I/O coroutine was undefined. This could crash the qemu-nbd server if a client sent unexpected data during connection negotiation. A remote user or process could use this flaw to crash the qemu-nbd server resulting in denial of service.",,"{/~/    ssize_t ret;/~/    uint8_t *buffer = g_malloc(MIN(65536, size));/~/    while (size > 0) {/~/        size_t count = MIN(65536, size);/~/        ret = nbd_negotiate_read(ioc, buffer, count);/~/        if (ret < 0) {/~/            g_free(buffer);/~/            return ret;/~/        }/~/        size -= count;/~/    }/~/    g_free(buffer);/~/    return 0;/~/}","1,2,3,4,5,6,7,8,9,10,11,12,13,14,15"
+179524,CVE-2014-3601,CWE-189,1,0,7.450577e-05,0.9629663825035095,62,True,linux,virt/kvm/iommu.c,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",DoS Mem. Corr. ,"The kvm_iommu_map_pages function in virt/kvm/iommu.c in the Linux kernel through 3.16.1 miscalculates the number of pages during the handling of a mapping failure, which allows guest OS users to (1) cause a denial of service (host OS memory corruption) or possibly have unspecified other impact by triggering a large gfn value or (2) cause a denial of service (host OS memory consumption) by triggering a small gfn value that leads to permanently pinned pages.","kvm: iommu: fix the third parameter of kvm_iommu_put_pages (CVE-2014-3601)
+
+The third parameter of kvm_iommu_put_pages is wrong,
+It should be 'gfn - slot->base_gfn'.
+
+By making gfn very large, malicious guest or userspace can cause kvm to
+go to this error path, and subsequently to pass a huge value as size.
+Alternatively if gfn is small, then pages would be pinned but never
+unpinned, causing host memory leak and local DOS.
+
+Passing a reasonable but large value could be the most dangerous case,
+because it would unpin a page that should have stayed pinned, and thus
+allow the device to DMA into arbitrary memory.  However, this cannot
+happen because of the condition that can trigger the error:
+
+- out of memory (where you can't allocate even a single page)
+  should not be possible for the attacker to trigger
+
+- when exceeding the iommu's address space, guest pages after gfn
+  will also exceed the iommu's address space, and inside
+  kvm_iommu_put_pages() the iommu_iova_to_phys() will fail.  The
+  page thus would not be unpinned at all.
+
+Reported-by: Jack Morgenstein <jackm@mellanox.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>",{/~/	unsigned long i;/~/	for (i = 0; i < npages; ++i)/~/		kvm_release_pfn_clean(pfn + i);/~/},"1,2,3,4,5"
+183088,CVE-2014-3647,CWE-264,1,0,9.999999e-07,0.9629663825035095,40,True,linux,arch/x86/kvm/emulate.c,runtime_state,"Summary/commit text mentions state, timing, locking, initialization, or execution path.",DoS ,"arch/x86/kvm/emulate.c in the KVM subsystem in the Linux kernel through 3.17.2 does not properly perform RIP changes, which allows guest OS users to cause a denial of service (guest OS crash) via a crafted application.","KVM: x86: Emulator fixes for eip canonical checks on near branches
+
+Before changing rip (during jmp, call, ret, etc.) the target should be asserted
+to be canonical one, as real CPUs do.  During sysret, both target rsp and rip
+should be canonical. If any of these values is noncanonical, a #GP exception
+should occur.  The exception to this rule are syscall and sysenter instructions
+in which the assigned rip is checked during the assignment to the relevant
+MSRs.
+
+This patch fixes the emulator to behave as real CPUs do for near branches.
+Far branches are handled by the next patch.
+
+This fixes CVE-2014-3647.
+
+Cc: stable@vger.kernel.org
+Signed-off-by: Nadav Amit <namit@cs.technion.ac.il>
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>","	assign_eip_near(ctxt, ctxt->_eip + rel);",2
+181387,CVE-2017-8069,CWE-119,1,0,9.999999e-07,0.9629663825035095,87,True,linux,drivers/net/usb/rtl8150.c,policy_context,"Summary/commit text mentions permissions, authentication, authorization, bypass, or access policy.",DoS Overflow Mem. Corr. ,"drivers/net/usb/rtl8150.c in the Linux kernel 4.9.x before 4.9.11 interacts incorrectly with the CONFIG_VMAP_STACK option, which allows local users to cause a denial of service (system crash or memory corruption) or possibly have unspecified other impact by leveraging use of more than one virtual page for a DMA scatterlist.","rtl8150: Use heap buffers for all register access
+
+Allocating USB buffers on the stack is not portable, and no longer
+works on x86_64 (with VMAP_STACK enabled as per default).
+
+Fixes: 1da177e4c3f4 (""Linux-2.6.12-rc2"")
+Signed-off-by: Ben Hutchings <ben@decadent.org.uk>
+Signed-off-by: David S. Miller <davem@davemloft.net>","	return usb_control_msg(dev->udev, usb_sndctrlpipe(dev->udev, 0),/~/			       RTL8150_REQ_SET_REGS, RTL8150_REQT_WRITE,/~/			       indx, 0, data, size, 500);","2,3,4"
+181332,CVE-2017-9059,CWE-404,1,0,9.999999e-07,0.9629663825035095,186,True,linux,net/sunrpc/xprtrdma/svc_rdma_marshal.c,runtime_state,"Summary/commit text mentions state, timing, locking, initialization, or execution path.",DoS ,"The NFSv4 implementation in the Linux kernel through 4.11.1 allows local users to cause a denial of service (resource consumption) by leveraging improper channel callback shutdown when unmounting an NFSv4 filesystem, aka a *module reference and kernel daemon* leak.","Merge tag 'nfsd-4.12' of git://linux-nfs.org/~bfields/linux
+
+Pull nfsd updates from Bruce Fields:
+ ""Another RDMA update from Chuck Lever, and a bunch of miscellaneous
+  bugfixes""
+
+* tag 'nfsd-4.12' of git://linux-nfs.org/~bfields/linux: (26 commits)
+  nfsd: Fix up the ""supattr_exclcreat"" attributes
+  nfsd: encoders mustn't use unitialized values in error cases
+  nfsd: fix undefined behavior in nfsd4_layout_verify
+  lockd: fix lockd shutdown race
+  NFSv4: Fix callback server shutdown
+  SUNRPC: Refactor svc_set_num_threads()
+  NFSv4.x/callback: Create the callback service through svc_create_pooled
+  lockd: remove redundant check on block
+  svcrdma: Clean out old XDR encoders
+  svcrdma: Remove the req_map cache
+  svcrdma: Remove unused RDMA Write completion handler
+  svcrdma: Reduce size of sge array in struct svc_rdma_op_ctxt
+  svcrdma: Clean up RPC-over-RDMA backchannel reply processing
+  svcrdma: Report Write/Reply chunk overruns
+  svcrdma: Clean up RDMA_ERROR path
+  svcrdma: Use rdma_rw API in RPC reply path
+  svcrdma: Introduce local rdma_rw API helpers
+  svcrdma: Clean up svc_rdma_get_inv_rkey()
+  svcrdma: Add helper to save pages under I/O
+  svcrdma: Eliminate RPCRDMA_SQ_DEPTH_MULT
+  ...","			      struct rpcrdma_msg *rmsgp,/~/			      enum rpcrdma_errcode err, __be32 *va)/~/{/~/	__be32 *startp = va;/~/	*va++ = rmsgp->rm_xid;/~/	*va++ = rmsgp->rm_vers;/~/	*va++ = xprt->sc_fc_credits;/~/	*va++ = rdma_error;/~/	*va++ = cpu_to_be32(err);/~/	if (err == ERR_VERS) {/~/		*va++ = rpcrdma_version;/~/		*va++ = rpcrdma_version;/~/	}/~/	return (int)((unsigned long)va - (unsigned long)startp);/~/}","1,2,3,4,5,6,7,8,9,10,11,12,13,14,15"
+186120,CVE-2016-1636,CWE-264,1,0,9.999999e-07,0.9629663825035095,70,True,Chrome,webrunner/browser/frame_impl.cc,runtime_state,"Summary/commit text mentions state, timing, locking, initialization, or execution path.",Bypass ,"The PendingScript::notifyFinished function in WebKit/Source/core/dom/PendingScript.cpp in Google Chrome before 49.0.2623.75 relies on memory-cache information about integrity-check occurrences instead of integrity-check successes, which allows remote attackers to bypass the Subresource Integrity (aka SRI) protection mechanism by triggering two loads of the same resource.","[fuchsia] Implement browser tests for WebRunner Context service.
+
+Tests may interact with the WebRunner FIDL services and the underlying
+browser objects for end to end testing of service and browser
+functionality.
+
+* Add a browser test launcher main() for WebRunner.
+* Add some simple navigation tests.
+* Wire up GoBack()/GoForward() FIDL calls.
+* Add embedded test server resources and initialization logic.
+* Add missing deletion & notification calls to BrowserContext dtor.
+* Use FIDL events for navigation state changes.
+
+* Bug fixes:
+  ** Move BrowserContext and Screen deletion to PostMainMessageLoopRun(),
+     so that they may use the MessageLoop during teardown.
+  ** Fix Frame dtor to allow for null WindowTreeHosts (headless case)
+  ** Fix std::move logic in Frame ctor which lead to no WebContents
+     observer being registered.
+
+Bug: 871594
+
+Change-Id: I36bcbd2436d534d366c6be4eeb54b9f9feadd1ac
+Reviewed-on: https://chromium-review.googlesource.com/1164539
+Commit-Queue: Kevin Marshall <kmarshall@chromium.org>
+Reviewed-by: Wez <wez@chromium.org>
+Reviewed-by: Fabrice de Gans-Riberi <fdegans@chromium.org>
+Reviewed-by: Scott Violet <sky@chromium.org>
+Cr-Commit-Position: refs/heads/master@{#584155}","                     chromium::web::FrameObserverPtr observer)/~/    : web_contents_(std::move(web_contents)), observer_(std::move(observer)) {/~/  Observe(web_contents.get());","1,2,3"
+184315,CVE-2012-2888,CWE-399,1,0,0.013169763,0.9629663825035095,71,True,Chrome,ppapi/native_client/src/trusted/plugin/plugin.cc,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",DoS ,Use-after-free vulnerability in Google Chrome before 22.0.1229.79 allows remote attackers to cause a denial of service or possibly have unspecified other impact via vectors involving SVG text references.,"Revert 143656 - Add an IPC channel between the NaCl loader process and the renderer.
+BUG=116317
+TEST=ppapi, nacl tests, manual testing for experimental IPC proxy.
+Review URL: https://chromiumcodereview.appspot.com/10641016
+
+TBR=bbudge@chromium.org
+Review URL: https://chromiumcodereview.appspot.com/10625007
+
+git-svn-id: svn://svn.chromium.org/chrome/trunk/src@143665 0039d316-1c4b-4281-b951-d872f2087c98",  pp::Module *module = pp::Module::Get();/~/  CHECK(module);/~/  return static_cast<const PPB_NaCl_Private*>(/~/      module->GetBrowserInterface(PPB_NACL_PRIVATE_INTERFACE));/~/},"1,2,3,4,5"
+184012,CVE-2011-2346,CWE-399,1,0,9.999999e-07,0.9629663825035095,47,True,Chrome,base/string_split.cc,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",DoS ,Use-after-free vulnerability in Google Chrome before 12.0.742.112 allows remote attackers to cause a denial of service or possibly have unspecified other impact via vectors involving SVG fonts.,"wstring: remove wstring version of SplitString
+
+Retry of r84336.
+
+BUG=23581
+
+Review URL: http://codereview.chromium.org/6930047
+
+git-svn-id: svn://svn.chromium.org/chrome/trunk/src@84355 0039d316-1c4b-4281-b951-d872f2087c98","                 wchar_t c,/~/                 std::vector<std::wstring>* r) {/~/  SplitStringT(str, c, true, r);/~/}","1,2,3,4"
+181528,CVE-2017-6308,CWE-190,1,0,0.30501288,0.9629663825035095,46,True,tnef,src/alloc.c,numeric_boundary,"Summary/commit text mentions integer, size, length, overflow, underflow, or bounds.",Overflow ,"An issue was discovered in tnef before 1.4.13. Several Integer Overflows, which can lead to Heap Overflows, have been identified in the functions that wrap memory allocation.",Fix integer overflows and harden memory allocator.,"    alloc_limit_assert (""checked_xcalloc"", (num *size));",2
+185993,CVE-2016-5183,CWE-416,1,0,0.57879364,0.9629663825035095,35,False,Chrome,chrome/browser/chromeos/kiosk_next_home/app_controller_service.cc,external_input,"Summary/commit text mentions crafted, malformed, remote, packet, file, or parser input.",,"A heap use after free in PDFium in Google Chrome prior to 54.0.2840.59 for Windows, Mac, and Linux; 54.0.2840.85 for Android allows a remote attacker to potentially exploit heap corruption via crafted PDF files.","Refactor the AppController implementation into a KeyedService.
+
+This is necessary to guarantee that the AppController will not outlive
+the AppServiceProxy, which could happen before during Profile destruction.
+
+Bug: 945427
+Change-Id: I9e2089799e38d5a70a4a9aa66df5319113e7809e
+Reviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/1542336
+Reviewed-by: Michael Giuffrida <michaelpg@chromium.org>
+Commit-Queue: Lucas Tenório <ltenorio@chromium.org>
+Cr-Commit-Position: refs/heads/master@{#645122}",,
+184586,CVE-2012-2823,CWE-399,1,0,9.999999e-07,0.9629663825035095,47,True,Chrome,chrome/test/gpu/gpu_feature_browsertest.cc,resource_lifetime,"Summary/commit text mentions allocation, free, close, reference counting, or lifetime.",DoS ,Use-after-free vulnerability in Google Chrome before 20.0.1132.43 allows remote attackers to cause a denial of service or possibly have unspecified other impact via vectors related to SVG resources.,"Revert 124346 - Add basic threaded compositor test to gpu_feature_browsertest.cc
+
+BUG=113159
+
+
+Review URL: http://codereview.chromium.org/9509001
+
+TBR=jbates@chromium.org
+Review URL: https://chromiumcodereview.appspot.com/9561011
+
+git-svn-id: svn://svn.chromium.org/chrome/trunk/src@124356 0039d316-1c4b-4281-b951-d872f2087c98",    GpuFeatureTest::SetUpCommandLine(command_line);/~/    command_line->AppendSwitch(switches::kEnableThreadedCompositing);/~/  },"1,2,3"

@@ -1,0 +1,381 @@
+06/11/2026 13:26:47 - INFO - __main__ -   device: cuda:0
+06/11/2026 13:26:47 - INFO - __main__ -   Graph-SG-VUL Line-level Training
+06/11/2026 13:26:47 - INFO - __main__ -   Args: Namespace(train_data_file='./Dataset/Big-vul/train.csv', eval_data_file='./Dataset/Big-vul/val.csv', test_data_file='./Dataset/Big-vul/test.csv', output_dir='./graph_model/', pretrained_model='microsoft/unixcoder-base-nine', hidden_dim=384, num_layers=3, dropout=0.2, train_batch_size=192, eval_batch_size=192, learning_rate=0.0005, weight_decay=0.0, max_grad_norm=1.0, warmup_steps=786, adam_epsilon=1e-08, gradient_accumulation_steps=1, evaluate_during_training=True, block_size=512, seg_num=1, do_train=True, do_test=True, seed=12345, epochs=20, early_stop_number=0, num_workers=4, prefetch_factor=2, use_A1=0, use_A2=0, use_A3=0, gpu_id=0, func_loss_weight=0.2, negative_line_loss_weight=0.5, negative_supervision='topk', line_supervision_loss='joint', consistency_weight=0.03, rank_consistency_weight=2.0, consistency_temperature=0.7, fixed_positive_top_k=6, consistency_start_epoch=1, rank_f1_gate=0.82, early_rank_stop=0, early_rank_check_epoch=5, early_rank_min_top1=0.08, early_rank_max_ifa=9.5, early_rank_min_f1=0.78, eval_checkpoint=None, focal_beta=2.0, device=device(type='cuda', index=0), n_gpu=1)
+06/11/2026 13:26:47 - INFO - __main__ -   Graph ablation setting: A10_A20_A30
+06/11/2026 13:27:50 - INFO - __main__ -   Total training steps: 15720, warmup_steps: 786
+06/11/2026 13:27:50 - INFO - __main__ -   ******** Epoch 1/20 ******** positive_top_k=6, consistency_weight=0.0300
+06/11/2026 13:29:24 - INFO - __main__ -   Epoch 1 finished. train_loss=0.26056, line_loss=0.20455, func_loss=0.26373, consistency_loss=0.10872, grad_norm_pre_clip=3.69653
+06/11/2026 13:29:27 - INFO - __main__ -       Accuracy            = 0.9799
+06/11/2026 13:29:27 - INFO - __main__ -       Precision           = 0.9705
+06/11/2026 13:29:27 - INFO - __main__ -       Recall              = 0.6483
+06/11/2026 13:29:27 - INFO - __main__ -       F1                  = 0.7773
+06/11/2026 13:29:27 - INFO - __main__ -       IoU                 = 0.1275
+06/11/2026 13:29:27 - INFO - __main__ -       MAR                 = 13.3648
+06/11/2026 13:29:27 - INFO - __main__ -       MFR                 = 10.3460
+06/11/2026 13:29:27 - INFO - __main__ -       IFA                 = 9.3460
+06/11/2026 13:29:27 - INFO - __main__ -       Top_5%_accuracy     = 0.1484
+06/11/2026 13:29:27 - INFO - __main__ -       Top_10%_accuracy    = 0.1818
+06/11/2026 13:29:27 - INFO - __main__ -       Top_1_accuracy      = 0.1163
+06/11/2026 13:29:27 - INFO - __main__ -       Top_3_accuracy      = 0.3436
+06/11/2026 13:29:27 - INFO - __main__ -       Top_5_accuracy      = 0.4826
+06/11/2026 13:29:27 - INFO - __main__ -       Top_10_accuracy     = 0.6537
+06/11/2026 13:29:27 - INFO - __main__ -   New best eval_f1=0.7773, best_func_threshold=0.9911, saved to ./graph_model/20260611_132647/checkpoint-best-func_f1.pt
+06/11/2026 13:29:27 - INFO - __main__ -   ******** Epoch 2/20 ******** positive_top_k=6, consistency_weight=0.0300
+06/11/2026 13:30:12 - INFO - __main__ -   Epoch 2 finished. train_loss=0.13183, line_loss=0.12123, func_loss=0.04875, consistency_loss=0.02838, grad_norm_pre_clip=0.73465
+06/11/2026 13:30:15 - INFO - __main__ -       Accuracy            = 0.9817
+06/11/2026 13:30:15 - INFO - __main__ -       Precision           = 0.9147
+06/11/2026 13:30:15 - INFO - __main__ -       Recall              = 0.7291
+06/11/2026 13:30:15 - INFO - __main__ -       F1                  = 0.8114
+06/11/2026 13:30:15 - INFO - __main__ -       IoU                 = 0.1314
+06/11/2026 13:30:15 - INFO - __main__ -       MAR                 = 11.4080
+06/11/2026 13:30:15 - INFO - __main__ -       MFR                 = 8.4396
+06/11/2026 13:30:15 - INFO - __main__ -       IFA                 = 7.4396
+06/11/2026 13:30:15 - INFO - __main__ -       Top_5%_accuracy     = 0.2340
+06/11/2026 13:30:15 - INFO - __main__ -       Top_10%_accuracy    = 0.2834
+06/11/2026 13:30:15 - INFO - __main__ -       Top_1_accuracy      = 0.2032
+06/11/2026 13:30:15 - INFO - __main__ -       Top_3_accuracy      = 0.4131
+06/11/2026 13:30:15 - INFO - __main__ -       Top_5_accuracy      = 0.5521
+06/11/2026 13:30:15 - INFO - __main__ -       Top_10_accuracy     = 0.7273
+06/11/2026 13:30:15 - INFO - __main__ -   New best eval_f1=0.8114, best_func_threshold=0.8987, saved to ./graph_model/20260611_132647/checkpoint-best-func_f1.pt
+06/11/2026 13:30:15 - INFO - __main__ -   ******** Epoch 3/20 ******** positive_top_k=6, consistency_weight=0.0300
+06/11/2026 13:31:47 - INFO - __main__ -   Epoch 3 finished. train_loss=0.11776, line_loss=0.10894, func_loss=0.04175, consistency_loss=0.01545, grad_norm_pre_clip=0.53666
+06/11/2026 13:31:50 - INFO - __main__ -       Accuracy            = 0.9831
+06/11/2026 13:31:50 - INFO - __main__ -       Precision           = 0.9297
+06/11/2026 13:31:50 - INFO - __main__ -       Recall              = 0.7429
+06/11/2026 13:31:50 - INFO - __main__ -       F1                  = 0.8258
+06/11/2026 13:31:50 - INFO - __main__ -       IoU                 = 0.1384
+06/11/2026 13:31:50 - INFO - __main__ -       MAR                 = 12.7843
+06/11/2026 13:31:50 - INFO - __main__ -       MFR                 = 9.8901
+06/11/2026 13:31:50 - INFO - __main__ -       IFA                 = 8.8901
+06/11/2026 13:31:50 - INFO - __main__ -       Top_5%_accuracy     = 0.1511
+06/11/2026 13:31:50 - INFO - __main__ -       Top_10%_accuracy    = 0.1872
+06/11/2026 13:31:50 - INFO - __main__ -       Top_1_accuracy      = 0.1270
+06/11/2026 13:31:50 - INFO - __main__ -       Top_3_accuracy      = 0.3476
+06/11/2026 13:31:50 - INFO - __main__ -       Top_5_accuracy      = 0.4652
+06/11/2026 13:31:50 - INFO - __main__ -       Top_10_accuracy     = 0.6751
+06/11/2026 13:31:50 - INFO - __main__ -   New best eval_f1=0.8258, best_func_threshold=0.8033, saved to ./graph_model/20260611_132647/checkpoint-best-func_f1.pt
+06/11/2026 13:31:50 - INFO - __main__ -   New best ranking checkpoint under F1>=0.82: IFA=8.8901, Top1=0.1270, F1=0.8258, best_func_threshold=0.8033, saved to ./graph_model/20260611_132647/checkpoint-best-ifa-top1-under-f1.pt
+06/11/2026 13:31:50 - INFO - __main__ -   ******** Epoch 4/20 ******** positive_top_k=6, consistency_weight=0.0300
+06/11/2026 13:33:22 - INFO - __main__ -   Epoch 4 finished. train_loss=0.11146, line_loss=0.10315, func_loss=0.03982, consistency_loss=0.01171, grad_norm_pre_clip=0.48858
+06/11/2026 13:33:24 - INFO - __main__ -       Accuracy            = 0.9826
+06/11/2026 13:33:24 - INFO - __main__ -       Precision           = 0.9039
+06/11/2026 13:33:24 - INFO - __main__ -       Recall              = 0.7596
+06/11/2026 13:33:24 - INFO - __main__ -       F1                  = 0.8255
+06/11/2026 13:33:24 - INFO - __main__ -       IoU                 = 0.1548
+06/11/2026 13:33:24 - INFO - __main__ -       MAR                 = 13.0127
+06/11/2026 13:33:24 - INFO - __main__ -       MFR                 = 10.0950
+06/11/2026 13:33:24 - INFO - __main__ -       IFA                 = 9.0950
+06/11/2026 13:33:24 - INFO - __main__ -       Top_5%_accuracy     = 0.1564
+06/11/2026 13:33:24 - INFO - __main__ -       Top_10%_accuracy    = 0.2005
+06/11/2026 13:33:24 - INFO - __main__ -       Top_1_accuracy      = 0.1484
+06/11/2026 13:33:24 - INFO - __main__ -       Top_3_accuracy      = 0.3516
+06/11/2026 13:33:24 - INFO - __main__ -       Top_5_accuracy      = 0.4733
+06/11/2026 13:33:24 - INFO - __main__ -       Top_10_accuracy     = 0.6551
+06/11/2026 13:33:24 - INFO - __main__ -   ******** Epoch 5/20 ******** positive_top_k=6, consistency_weight=0.0300
+06/11/2026 13:34:57 - INFO - __main__ -   Epoch 5 finished. train_loss=0.10229, line_loss=0.09468, func_loss=0.03663, consistency_loss=0.00969, grad_norm_pre_clip=0.45589
+06/11/2026 13:35:00 - INFO - __main__ -       Accuracy            = 0.9840
+06/11/2026 13:35:00 - INFO - __main__ -       Precision           = 0.9312
+06/11/2026 13:35:00 - INFO - __main__ -       Recall              = 0.7606
+06/11/2026 13:35:00 - INFO - __main__ -       F1                  = 0.8373
+06/11/2026 13:35:00 - INFO - __main__ -       IoU                 = 0.1612
+06/11/2026 13:35:00 - INFO - __main__ -       MAR                 = 11.1256
+06/11/2026 13:35:00 - INFO - __main__ -       MFR                 = 8.0733
+06/11/2026 13:35:00 - INFO - __main__ -       IFA                 = 7.0733
+06/11/2026 13:35:00 - INFO - __main__ -       Top_5%_accuracy     = 0.2299
+06/11/2026 13:35:00 - INFO - __main__ -       Top_10%_accuracy    = 0.2794
+06/11/2026 13:35:00 - INFO - __main__ -       Top_1_accuracy      = 0.1925
+06/11/2026 13:35:00 - INFO - __main__ -       Top_3_accuracy      = 0.4358
+06/11/2026 13:35:00 - INFO - __main__ -       Top_5_accuracy      = 0.5655
+06/11/2026 13:35:00 - INFO - __main__ -       Top_10_accuracy     = 0.7273
+06/11/2026 13:35:00 - INFO - __main__ -   New best eval_f1=0.8373, best_func_threshold=0.8947, saved to ./graph_model/20260611_132647/checkpoint-best-func_f1.pt
+06/11/2026 13:35:00 - INFO - __main__ -   New best ranking checkpoint under F1>=0.82: IFA=7.0733, Top1=0.1925, F1=0.8373, best_func_threshold=0.8947, saved to ./graph_model/20260611_132647/checkpoint-best-ifa-top1-under-f1.pt
+06/11/2026 13:35:00 - INFO - __main__ -   ******** Epoch 6/20 ******** positive_top_k=6, consistency_weight=0.0300
+06/11/2026 13:36:33 - INFO - __main__ -   Epoch 6 finished. train_loss=0.09439, line_loss=0.08696, func_loss=0.03575, consistency_loss=0.00946, grad_norm_pre_clip=0.45037
+06/11/2026 13:36:35 - INFO - __main__ -       Accuracy            = 0.9839
+06/11/2026 13:36:35 - INFO - __main__ -       Precision           = 0.9332
+06/11/2026 13:36:35 - INFO - __main__ -       Recall              = 0.7567
+06/11/2026 13:36:35 - INFO - __main__ -       F1                  = 0.8357
+06/11/2026 13:36:35 - INFO - __main__ -       IoU                 = 0.1653
+06/11/2026 13:36:35 - INFO - __main__ -       MAR                 = 10.6408
+06/11/2026 13:36:35 - INFO - __main__ -       MFR                 = 7.5305
+06/11/2026 13:36:35 - INFO - __main__ -       IFA                 = 6.5305
+06/11/2026 13:36:35 - INFO - __main__ -       Top_5%_accuracy     = 0.2968
+06/11/2026 13:36:35 - INFO - __main__ -       Top_10%_accuracy    = 0.3610
+06/11/2026 13:36:35 - INFO - __main__ -       Top_1_accuracy      = 0.2607
+06/11/2026 13:36:35 - INFO - __main__ -       Top_3_accuracy      = 0.4826
+06/11/2026 13:36:35 - INFO - __main__ -       Top_5_accuracy      = 0.6003
+06/11/2026 13:36:35 - INFO - __main__ -       Top_10_accuracy     = 0.7460
+06/11/2026 13:36:35 - INFO - __main__ -   New best ranking checkpoint under F1>=0.82: IFA=6.5305, Top1=0.2607, F1=0.8357, best_func_threshold=0.8389, saved to ./graph_model/20260611_132647/checkpoint-best-ifa-top1-under-f1.pt
+06/11/2026 13:36:35 - INFO - __main__ -   ******** Epoch 7/20 ******** positive_top_k=6, consistency_weight=0.0300
+06/11/2026 13:38:09 - INFO - __main__ -   Epoch 7 finished. train_loss=0.08648, line_loss=0.07933, func_loss=0.03441, consistency_loss=0.00870, grad_norm_pre_clip=0.43991
+06/11/2026 13:38:11 - INFO - __main__ -       Accuracy            = 0.9834
+06/11/2026 13:38:11 - INFO - __main__ -       Precision           = 0.8834
+06/11/2026 13:38:11 - INFO - __main__ -       Recall              = 0.7990
+06/11/2026 13:38:11 - INFO - __main__ -       F1                  = 0.8391
+06/11/2026 13:38:11 - INFO - __main__ -       IoU                 = 0.1805
+06/11/2026 13:38:11 - INFO - __main__ -       MAR                 = 9.7541
+06/11/2026 13:38:11 - INFO - __main__ -       MFR                 = 6.7924
+06/11/2026 13:38:11 - INFO - __main__ -       IFA                 = 5.7924
+06/11/2026 13:38:11 - INFO - __main__ -       Top_5%_accuracy     = 0.3182
+06/11/2026 13:38:11 - INFO - __main__ -       Top_10%_accuracy    = 0.3957
+06/11/2026 13:38:11 - INFO - __main__ -       Top_1_accuracy      = 0.2807
+06/11/2026 13:38:11 - INFO - __main__ -       Top_3_accuracy      = 0.5254
+06/11/2026 13:38:11 - INFO - __main__ -       Top_5_accuracy      = 0.6230
+06/11/2026 13:38:11 - INFO - __main__ -       Top_10_accuracy     = 0.7687
+06/11/2026 13:38:11 - INFO - __main__ -   New best eval_f1=0.8391, best_func_threshold=0.9174, saved to ./graph_model/20260611_132647/checkpoint-best-func_f1.pt
+06/11/2026 13:38:11 - INFO - __main__ -   New best ranking checkpoint under F1>=0.82: IFA=5.7924, Top1=0.2807, F1=0.8391, best_func_threshold=0.9174, saved to ./graph_model/20260611_132647/checkpoint-best-ifa-top1-under-f1.pt
+06/11/2026 13:38:11 - INFO - __main__ -   ******** Epoch 8/20 ******** positive_top_k=6, consistency_weight=0.0300
+06/11/2026 13:39:44 - INFO - __main__ -   Epoch 8 finished. train_loss=0.07888, line_loss=0.07230, func_loss=0.03135, consistency_loss=0.01027, grad_norm_pre_clip=0.42676
+06/11/2026 13:39:47 - INFO - __main__ -       Accuracy            = 0.9865
+06/11/2026 13:39:47 - INFO - __main__ -       Precision           = 0.9309
+06/11/2026 13:39:47 - INFO - __main__ -       Recall              = 0.8099
+06/11/2026 13:39:47 - INFO - __main__ -       F1                  = 0.8662
+06/11/2026 13:39:47 - INFO - __main__ -       IoU                 = 0.1791
+06/11/2026 13:39:47 - INFO - __main__ -       MAR                 = 10.3817
+06/11/2026 13:39:47 - INFO - __main__ -       MFR                 = 7.3514
+06/11/2026 13:39:47 - INFO - __main__ -       IFA                 = 6.3514
+06/11/2026 13:39:47 - INFO - __main__ -       Top_5%_accuracy     = 0.2634
+06/11/2026 13:39:47 - INFO - __main__ -       Top_10%_accuracy    = 0.3235
+06/11/2026 13:39:47 - INFO - __main__ -       Top_1_accuracy      = 0.2353
+06/11/2026 13:39:47 - INFO - __main__ -       Top_3_accuracy      = 0.4786
+06/11/2026 13:39:47 - INFO - __main__ -       Top_5_accuracy      = 0.6029
+06/11/2026 13:39:47 - INFO - __main__ -       Top_10_accuracy     = 0.7487
+06/11/2026 13:39:47 - INFO - __main__ -   New best eval_f1=0.8662, best_func_threshold=0.9310, saved to ./graph_model/20260611_132647/checkpoint-best-func_f1.pt
+06/11/2026 13:39:47 - INFO - __main__ -   ******** Epoch 9/20 ******** positive_top_k=6, consistency_weight=0.0300
+06/11/2026 13:41:20 - INFO - __main__ -   Epoch 9 finished. train_loss=0.07209, line_loss=0.06605, func_loss=0.02873, consistency_loss=0.00986, grad_norm_pre_clip=0.39479
+06/11/2026 13:41:22 - INFO - __main__ -       Accuracy            = 0.9861
+06/11/2026 13:41:22 - INFO - __main__ -       Precision           = 0.9295
+06/11/2026 13:41:22 - INFO - __main__ -       Recall              = 0.8049
+06/11/2026 13:41:22 - INFO - __main__ -       F1                  = 0.8627
+06/11/2026 13:41:22 - INFO - __main__ -       IoU                 = 0.1893
+06/11/2026 13:41:22 - INFO - __main__ -       MAR                 = 7.0297
+06/11/2026 13:41:22 - INFO - __main__ -       MFR                 = 4.2836
+06/11/2026 13:41:22 - INFO - __main__ -       IFA                 = 3.2836
+06/11/2026 13:41:22 - INFO - __main__ -       Top_5%_accuracy     = 0.5348
+06/11/2026 13:41:22 - INFO - __main__ -       Top_10%_accuracy    = 0.6096
+06/11/2026 13:41:22 - INFO - __main__ -       Top_1_accuracy      = 0.4639
+06/11/2026 13:41:22 - INFO - __main__ -       Top_3_accuracy      = 0.6671
+06/11/2026 13:41:22 - INFO - __main__ -       Top_5_accuracy      = 0.7781
+06/11/2026 13:41:22 - INFO - __main__ -       Top_10_accuracy     = 0.8783
+06/11/2026 13:41:22 - INFO - __main__ -   New best ranking checkpoint under F1>=0.82: IFA=3.2836, Top1=0.4639, F1=0.8627, best_func_threshold=0.9619, saved to ./graph_model/20260611_132647/checkpoint-best-ifa-top1-under-f1.pt
+06/11/2026 13:41:22 - INFO - __main__ -   ******** Epoch 10/20 ******** positive_top_k=6, consistency_weight=0.0300
+06/11/2026 13:42:55 - INFO - __main__ -   Epoch 10 finished. train_loss=0.06693, line_loss=0.06138, func_loss=0.02632, consistency_loss=0.00933, grad_norm_pre_clip=0.37933
+06/11/2026 13:42:57 - INFO - __main__ -       Accuracy            = 0.9877
+06/11/2026 13:42:57 - INFO - __main__ -       Precision           = 0.9455
+06/11/2026 13:42:57 - INFO - __main__ -       Recall              = 0.8207
+06/11/2026 13:42:57 - INFO - __main__ -       F1                  = 0.8787
+06/11/2026 13:42:57 - INFO - __main__ -       IoU                 = 0.1877
+06/11/2026 13:42:57 - INFO - __main__ -       MAR                 = 9.7360
+06/11/2026 13:42:57 - INFO - __main__ -       MFR                 = 6.6052
+06/11/2026 13:42:57 - INFO - __main__ -       IFA                 = 5.6052
+06/11/2026 13:42:57 - INFO - __main__ -       Top_5%_accuracy     = 0.3743
+06/11/2026 13:42:57 - INFO - __main__ -       Top_10%_accuracy    = 0.4519
+06/11/2026 13:42:57 - INFO - __main__ -       Top_1_accuracy      = 0.3329
+06/11/2026 13:42:57 - INFO - __main__ -       Top_3_accuracy      = 0.5455
+06/11/2026 13:42:57 - INFO - __main__ -       Top_5_accuracy      = 0.6484
+06/11/2026 13:42:57 - INFO - __main__ -       Top_10_accuracy     = 0.7901
+06/11/2026 13:42:57 - INFO - __main__ -   New best eval_f1=0.8787, best_func_threshold=0.9495, saved to ./graph_model/20260611_132647/checkpoint-best-func_f1.pt
+06/11/2026 13:42:57 - INFO - __main__ -   ******** Epoch 11/20 ******** positive_top_k=6, consistency_weight=0.0300
+06/11/2026 13:44:31 - INFO - __main__ -   Epoch 11 finished. train_loss=0.06153, line_loss=0.05645, func_loss=0.02394, consistency_loss=0.00964, grad_norm_pre_clip=0.37381
+06/11/2026 13:44:34 - INFO - __main__ -       Accuracy            = 0.9873
+06/11/2026 13:44:34 - INFO - __main__ -       Precision           = 0.9409
+06/11/2026 13:44:34 - INFO - __main__ -       Recall              = 0.8158
+06/11/2026 13:44:34 - INFO - __main__ -       F1                  = 0.8739
+06/11/2026 13:44:34 - INFO - __main__ -       IoU                 = 0.1917
+06/11/2026 13:44:34 - INFO - __main__ -       MAR                 = 10.5983
+06/11/2026 13:44:34 - INFO - __main__ -       MFR                 = 7.5685
+06/11/2026 13:44:34 - INFO - __main__ -       IFA                 = 6.5685
+06/11/2026 13:44:34 - INFO - __main__ -       Top_5%_accuracy     = 0.3102
+06/11/2026 13:44:34 - INFO - __main__ -       Top_10%_accuracy    = 0.3690
+06/11/2026 13:44:34 - INFO - __main__ -       Top_1_accuracy      = 0.2767
+06/11/2026 13:44:34 - INFO - __main__ -       Top_3_accuracy      = 0.4813
+06/11/2026 13:44:34 - INFO - __main__ -       Top_5_accuracy      = 0.5869
+06/11/2026 13:44:34 - INFO - __main__ -       Top_10_accuracy     = 0.7366
+06/11/2026 13:44:34 - INFO - __main__ -   ******** Epoch 12/20 ******** positive_top_k=6, consistency_weight=0.0300
+06/11/2026 13:46:07 - INFO - __main__ -   Epoch 12 finished. train_loss=0.05646, line_loss=0.05188, func_loss=0.02142, consistency_loss=0.00980, grad_norm_pre_clip=0.37173
+06/11/2026 13:46:09 - INFO - __main__ -       Accuracy            = 0.9872
+06/11/2026 13:46:09 - INFO - __main__ -       Precision           = 0.9438
+06/11/2026 13:46:09 - INFO - __main__ -       Recall              = 0.8108
+06/11/2026 13:46:09 - INFO - __main__ -       F1                  = 0.8723
+06/11/2026 13:46:09 - INFO - __main__ -       IoU                 = 0.1997
+06/11/2026 13:46:09 - INFO - __main__ -       MAR                 = 9.9885
+06/11/2026 13:46:09 - INFO - __main__ -       MFR                 = 6.9756
+06/11/2026 13:46:09 - INFO - __main__ -       IFA                 = 5.9756
+06/11/2026 13:46:09 - INFO - __main__ -       Top_5%_accuracy     = 0.3436
+06/11/2026 13:46:09 - INFO - __main__ -       Top_10%_accuracy    = 0.4131
+06/11/2026 13:46:09 - INFO - __main__ -       Top_1_accuracy      = 0.3048
+06/11/2026 13:46:09 - INFO - __main__ -       Top_3_accuracy      = 0.5187
+06/11/2026 13:46:09 - INFO - __main__ -       Top_5_accuracy      = 0.6257
+06/11/2026 13:46:09 - INFO - __main__ -       Top_10_accuracy     = 0.7607
+06/11/2026 13:46:09 - INFO - __main__ -   ******** Epoch 13/20 ******** positive_top_k=6, consistency_weight=0.0300
+06/11/2026 13:47:43 - INFO - __main__ -   Epoch 13 finished. train_loss=0.05163, line_loss=0.04752, func_loss=0.01902, consistency_loss=0.00997, grad_norm_pre_clip=0.34521
+06/11/2026 13:47:46 - INFO - __main__ -       Accuracy            = 0.9882
+06/11/2026 13:47:46 - INFO - __main__ -       Precision           = 0.9297
+06/11/2026 13:47:46 - INFO - __main__ -       Recall              = 0.8463
+06/11/2026 13:47:46 - INFO - __main__ -       F1                  = 0.8860
+06/11/2026 13:47:46 - INFO - __main__ -       IoU                 = 0.1830
+06/11/2026 13:47:46 - INFO - __main__ -       MAR                 = 9.7935
+06/11/2026 13:47:46 - INFO - __main__ -       MFR                 = 6.7897
+06/11/2026 13:47:46 - INFO - __main__ -       IFA                 = 5.7897
+06/11/2026 13:47:46 - INFO - __main__ -       Top_5%_accuracy     = 0.3115
+06/11/2026 13:47:46 - INFO - __main__ -       Top_10%_accuracy    = 0.3904
+06/11/2026 13:47:46 - INFO - __main__ -       Top_1_accuracy      = 0.2634
+06/11/2026 13:47:46 - INFO - __main__ -       Top_3_accuracy      = 0.5147
+06/11/2026 13:47:46 - INFO - __main__ -       Top_5_accuracy      = 0.6217
+06/11/2026 13:47:46 - INFO - __main__ -       Top_10_accuracy     = 0.7754
+06/11/2026 13:47:46 - INFO - __main__ -   New best eval_f1=0.8860, best_func_threshold=0.7741, saved to ./graph_model/20260611_132647/checkpoint-best-func_f1.pt
+06/11/2026 13:47:46 - INFO - __main__ -   ******** Epoch 14/20 ******** positive_top_k=6, consistency_weight=0.0300
+06/11/2026 13:49:20 - INFO - __main__ -   Epoch 14 finished. train_loss=0.04768, line_loss=0.04382, func_loss=0.01769, consistency_loss=0.01078, grad_norm_pre_clip=0.35596
+06/11/2026 13:49:22 - INFO - __main__ -       Accuracy            = 0.9885
+06/11/2026 13:49:22 - INFO - __main__ -       Precision           = 0.9474
+06/11/2026 13:49:22 - INFO - __main__ -       Recall              = 0.8345
+06/11/2026 13:49:22 - INFO - __main__ -       F1                  = 0.8874
+06/11/2026 13:49:22 - INFO - __main__ -       IoU                 = 0.1866
+06/11/2026 13:49:22 - INFO - __main__ -       MAR                 = 8.5292
+06/11/2026 13:49:22 - INFO - __main__ -       MFR                 = 5.5224
+06/11/2026 13:49:22 - INFO - __main__ -       IFA                 = 4.5224
+06/11/2026 13:49:22 - INFO - __main__ -       Top_5%_accuracy     = 0.4305
+06/11/2026 13:49:22 - INFO - __main__ -       Top_10%_accuracy    = 0.4880
+06/11/2026 13:49:22 - INFO - __main__ -       Top_1_accuracy      = 0.3676
+06/11/2026 13:49:22 - INFO - __main__ -       Top_3_accuracy      = 0.6190
+06/11/2026 13:49:22 - INFO - __main__ -       Top_5_accuracy      = 0.7059
+06/11/2026 13:49:22 - INFO - __main__ -       Top_10_accuracy     = 0.8182
+06/11/2026 13:49:22 - INFO - __main__ -   New best eval_f1=0.8874, best_func_threshold=0.8746, saved to ./graph_model/20260611_132647/checkpoint-best-func_f1.pt
+06/11/2026 13:49:22 - INFO - __main__ -   ******** Epoch 15/20 ******** positive_top_k=6, consistency_weight=0.0300
+06/11/2026 13:50:56 - INFO - __main__ -   Epoch 15 finished. train_loss=0.04281, line_loss=0.03940, func_loss=0.01546, consistency_loss=0.01052, grad_norm_pre_clip=0.33542
+06/11/2026 13:50:59 - INFO - __main__ -       Accuracy            = 0.9889
+06/11/2026 13:50:59 - INFO - __main__ -       Precision           = 0.9580
+06/11/2026 13:50:59 - INFO - __main__ -       Recall              = 0.8315
+06/11/2026 13:50:59 - INFO - __main__ -       F1                  = 0.8903
+06/11/2026 13:50:59 - INFO - __main__ -       IoU                 = 0.1996
+06/11/2026 13:50:59 - INFO - __main__ -       MAR                 = 7.6969
+06/11/2026 13:50:59 - INFO - __main__ -       MFR                 = 4.8046
+06/11/2026 13:50:59 - INFO - __main__ -       IFA                 = 3.8046
+06/11/2026 13:50:59 - INFO - __main__ -       Top_5%_accuracy     = 0.4799
+06/11/2026 13:50:59 - INFO - __main__ -       Top_10%_accuracy    = 0.5628
+06/11/2026 13:50:59 - INFO - __main__ -       Top_1_accuracy      = 0.4238
+06/11/2026 13:50:59 - INFO - __main__ -       Top_3_accuracy      = 0.6364
+06/11/2026 13:50:59 - INFO - __main__ -       Top_5_accuracy      = 0.7340
+06/11/2026 13:50:59 - INFO - __main__ -       Top_10_accuracy     = 0.8463
+06/11/2026 13:50:59 - INFO - __main__ -   New best eval_f1=0.8903, best_func_threshold=0.9903, saved to ./graph_model/20260611_132647/checkpoint-best-func_f1.pt
+06/11/2026 13:50:59 - INFO - __main__ -   ******** Epoch 16/20 ******** positive_top_k=6, consistency_weight=0.0300
+06/11/2026 13:52:32 - INFO - __main__ -   Epoch 16 finished. train_loss=0.03862, line_loss=0.03553, func_loss=0.01376, consistency_loss=0.01116, grad_norm_pre_clip=0.33178
+06/11/2026 13:52:35 - INFO - __main__ -       Accuracy            = 0.9891
+06/11/2026 13:52:35 - INFO - __main__ -       Precision           = 0.9572
+06/11/2026 13:52:35 - INFO - __main__ -       Recall              = 0.8365
+06/11/2026 13:52:35 - INFO - __main__ -       F1                  = 0.8927
+06/11/2026 13:52:35 - INFO - __main__ -       IoU                 = 0.1982
+06/11/2026 13:52:35 - INFO - __main__ -       MAR                 = 8.1260
+06/11/2026 13:52:35 - INFO - __main__ -       MFR                 = 5.2157
+06/11/2026 13:52:35 - INFO - __main__ -       IFA                 = 4.2157
+06/11/2026 13:52:35 - INFO - __main__ -       Top_5%_accuracy     = 0.4318
+06/11/2026 13:52:35 - INFO - __main__ -       Top_10%_accuracy    = 0.5027
+06/11/2026 13:52:35 - INFO - __main__ -       Top_1_accuracy      = 0.3610
+06/11/2026 13:52:35 - INFO - __main__ -       Top_3_accuracy      = 0.6150
+06/11/2026 13:52:35 - INFO - __main__ -       Top_5_accuracy      = 0.7126
+06/11/2026 13:52:35 - INFO - __main__ -       Top_10_accuracy     = 0.8289
+06/11/2026 13:52:35 - INFO - __main__ -   New best eval_f1=0.8927, best_func_threshold=0.9867, saved to ./graph_model/20260611_132647/checkpoint-best-func_f1.pt
+06/11/2026 13:52:35 - INFO - __main__ -   ******** Epoch 17/20 ******** positive_top_k=6, consistency_weight=0.0300
+06/11/2026 13:54:08 - INFO - __main__ -   Epoch 17 finished. train_loss=0.03513, line_loss=0.03224, func_loss=0.01276, consistency_loss=0.01152, grad_norm_pre_clip=0.33767
+06/11/2026 13:54:11 - INFO - __main__ -       Accuracy            = 0.9891
+06/11/2026 13:54:11 - INFO - __main__ -       Precision           = 0.9603
+06/11/2026 13:54:11 - INFO - __main__ -       Recall              = 0.8335
+06/11/2026 13:54:11 - INFO - __main__ -       F1                  = 0.8924
+06/11/2026 13:54:11 - INFO - __main__ -       IoU                 = 0.1965
+06/11/2026 13:54:11 - INFO - __main__ -       MAR                 = 8.1933
+06/11/2026 13:54:11 - INFO - __main__ -       MFR                 = 5.2361
+06/11/2026 13:54:11 - INFO - __main__ -       IFA                 = 4.2361
+06/11/2026 13:54:11 - INFO - __main__ -       Top_5%_accuracy     = 0.4385
+06/11/2026 13:54:11 - INFO - __main__ -       Top_10%_accuracy    = 0.5201
+06/11/2026 13:54:11 - INFO - __main__ -       Top_1_accuracy      = 0.3623
+06/11/2026 13:54:11 - INFO - __main__ -       Top_3_accuracy      = 0.6190
+06/11/2026 13:54:11 - INFO - __main__ -       Top_5_accuracy      = 0.7112
+06/11/2026 13:54:11 - INFO - __main__ -       Top_10_accuracy     = 0.8316
+06/11/2026 13:54:11 - INFO - __main__ -   ******** Epoch 18/20 ******** positive_top_k=6, consistency_weight=0.0300
+06/11/2026 13:55:44 - INFO - __main__ -   Epoch 18 finished. train_loss=0.03092, line_loss=0.02841, func_loss=0.01077, consistency_loss=0.01189, grad_norm_pre_clip=0.32530
+06/11/2026 13:55:47 - INFO - __main__ -       Accuracy            = 0.9887
+06/11/2026 13:55:47 - INFO - __main__ -       Precision           = 0.9426
+06/11/2026 13:55:47 - INFO - __main__ -       Recall              = 0.8414
+06/11/2026 13:55:47 - INFO - __main__ -       F1                  = 0.8891
+06/11/2026 13:55:47 - INFO - __main__ -       IoU                 = 0.2019
+06/11/2026 13:55:47 - INFO - __main__ -       MAR                 = 7.0702
+06/11/2026 13:55:47 - INFO - __main__ -       MFR                 = 4.3487
+06/11/2026 13:55:47 - INFO - __main__ -       IFA                 = 3.3487
+06/11/2026 13:55:47 - INFO - __main__ -       Top_5%_accuracy     = 0.5067
+06/11/2026 13:55:47 - INFO - __main__ -       Top_10%_accuracy    = 0.5949
+06/11/2026 13:55:47 - INFO - __main__ -       Top_1_accuracy      = 0.4345
+06/11/2026 13:55:47 - INFO - __main__ -       Top_3_accuracy      = 0.6684
+06/11/2026 13:55:47 - INFO - __main__ -       Top_5_accuracy      = 0.7527
+06/11/2026 13:55:47 - INFO - __main__ -       Top_10_accuracy     = 0.8636
+06/11/2026 13:55:47 - INFO - __main__ -   ******** Epoch 19/20 ******** positive_top_k=6, consistency_weight=0.0300
+06/11/2026 13:57:21 - INFO - __main__ -   Epoch 19 finished. train_loss=0.02758, line_loss=0.02531, func_loss=0.00949, consistency_loss=0.01245, grad_norm_pre_clip=0.31044
+06/11/2026 13:57:23 - INFO - __main__ -       Accuracy            = 0.9889
+06/11/2026 13:57:23 - INFO - __main__ -       Precision           = 0.9439
+06/11/2026 13:57:23 - INFO - __main__ -       Recall              = 0.8453
+06/11/2026 13:57:23 - INFO - __main__ -       F1                  = 0.8919
+06/11/2026 13:57:23 - INFO - __main__ -       IoU                 = 0.1989
+06/11/2026 13:57:23 - INFO - __main__ -       MAR                 = 6.8011
+06/11/2026 13:57:23 - INFO - __main__ -       MFR                 = 4.1275
+06/11/2026 13:57:23 - INFO - __main__ -       IFA                 = 3.1275
+06/11/2026 13:57:23 - INFO - __main__ -       Top_5%_accuracy     = 0.5134
+06/11/2026 13:57:23 - INFO - __main__ -       Top_10%_accuracy    = 0.5936
+06/11/2026 13:57:23 - INFO - __main__ -       Top_1_accuracy      = 0.4372
+06/11/2026 13:57:23 - INFO - __main__ -       Top_3_accuracy      = 0.6845
+06/11/2026 13:57:23 - INFO - __main__ -       Top_5_accuracy      = 0.7687
+06/11/2026 13:57:23 - INFO - __main__ -       Top_10_accuracy     = 0.8797
+06/11/2026 13:57:23 - INFO - __main__ -   New best ranking checkpoint under F1>=0.82: IFA=3.1275, Top1=0.4372, F1=0.8919, best_func_threshold=0.9627, saved to ./graph_model/20260611_132647/checkpoint-best-ifa-top1-under-f1.pt
+06/11/2026 13:57:23 - INFO - __main__ -   ******** Epoch 20/20 ******** positive_top_k=6, consistency_weight=0.0300
+06/11/2026 13:58:56 - INFO - __main__ -   Epoch 20 finished. train_loss=0.02496, line_loss=0.02285, func_loss=0.00856, consistency_loss=0.01354, grad_norm_pre_clip=0.30567
+06/11/2026 13:58:59 - INFO - __main__ -       Accuracy            = 0.9888
+06/11/2026 13:58:59 - INFO - __main__ -       Precision           = 0.9418
+06/11/2026 13:58:59 - INFO - __main__ -       Recall              = 0.8453
+06/11/2026 13:58:59 - INFO - __main__ -       F1                  = 0.8910
+06/11/2026 13:58:59 - INFO - __main__ -       IoU                 = 0.2035
+06/11/2026 13:58:59 - INFO - __main__ -       MAR                 = 6.5785
+06/11/2026 13:58:59 - INFO - __main__ -       MFR                 = 3.9539
+06/11/2026 13:58:59 - INFO - __main__ -       IFA                 = 2.9539
+06/11/2026 13:58:59 - INFO - __main__ -       Top_5%_accuracy     = 0.5094
+06/11/2026 13:58:59 - INFO - __main__ -       Top_10%_accuracy    = 0.6096
+06/11/2026 13:58:59 - INFO - __main__ -       Top_1_accuracy      = 0.4318
+06/11/2026 13:58:59 - INFO - __main__ -       Top_3_accuracy      = 0.7019
+06/11/2026 13:58:59 - INFO - __main__ -       Top_5_accuracy      = 0.7754
+06/11/2026 13:58:59 - INFO - __main__ -       Top_10_accuracy     = 0.8890
+06/11/2026 13:58:59 - INFO - __main__ -   New best ranking checkpoint under F1>=0.82: IFA=2.9539, Top1=0.4318, F1=0.8910, best_func_threshold=0.9784, saved to ./graph_model/20260611_132647/checkpoint-best-ifa-top1-under-f1.pt
+06/11/2026 13:58:59 - INFO - __main__ -   ======= Testing =======
+06/11/2026 13:58:59 - INFO - __main__ -   Loaded best checkpoint from ./graph_model/20260611_132647/checkpoint-best-func_f1.pt
+06/11/2026 13:59:01 - INFO - __main__ -   Use best_t_func=0.9867 for test evaluation. meta={'metric': 'f1', 'best_f1': 0.8927444794947704, 'num_samples': 18770, 'pos_ratio': 0.054075652637187}
+06/11/2026 13:59:03 - INFO - __main__ -   Use best_t_line=0.0000 for test evaluation. meta={'metric': 'iou', 'best_iou': 0.25262231937679425, 'num_funcs_used': 748, 'search_grid': 101, 't_range': [0.0, 1.0]}
+06/11/2026 13:59:07 - INFO - __main__ -   [test] func_threshold=0.9867, line_threshold=0.0000
+06/11/2026 13:59:07 - INFO - __main__ -       Accuracy          = 0.9892
+06/11/2026 13:59:07 - INFO - __main__ -       Precision         = 0.9422
+06/11/2026 13:59:07 - INFO - __main__ -       Recall            = 0.8419
+06/11/2026 13:59:07 - INFO - __main__ -       F1                = 0.8893
+06/11/2026 13:59:07 - INFO - __main__ -      ***************************
+06/11/2026 13:59:07 - INFO - __main__ -       IoU               = 0.2429
+06/11/2026 13:59:07 - INFO - __main__ -       MAR               = 8.2964
+06/11/2026 13:59:07 - INFO - __main__ -       MFR               = 5.6991
+06/11/2026 13:59:07 - INFO - __main__ -       IFA               = 4.6991
+06/11/2026 13:59:07 - INFO - __main__ -       Top_5%_accuracy   = 0.4023
+06/11/2026 13:59:07 - INFO - __main__ -       Top_10%_accuracy  = 0.4979
+06/11/2026 13:59:07 - INFO - __main__ -       Top_1_accuracy    = 0.3552
+06/11/2026 13:59:07 - INFO - __main__ -       Top_3_accuracy    = 0.5920
+06/11/2026 13:59:07 - INFO - __main__ -       Top_5_accuracy    = 0.6833
+06/11/2026 13:59:07 - INFO - __main__ -       Top_10_accuracy   = 0.8074
+06/11/2026 13:59:07 - INFO - __main__ -   ======= Testing (IFA-Top1-under-F1 ckpt) =======
+06/11/2026 13:59:12 - INFO - __main__ -   Use rank_t_func=0.9784, rank_t_line=0.0000 for ranking checkpoint. func_meta={'metric': 'f1', 'best_f1': 0.8909657320867289, 'num_samples': 18770, 'pos_ratio': 0.054075652637187}, line_meta={'metric': 'iou', 'best_iou': 0.25262231937679425, 'num_funcs_used': 748, 'search_grid': 101, 't_range': [0.0, 1.0]}
+06/11/2026 13:59:15 - INFO - __main__ -   [test_rank] func_threshold=0.9784, line_threshold=0.0000
+06/11/2026 13:59:15 - INFO - __main__ -       Accuracy          = 0.9886
+06/11/2026 13:59:15 - INFO - __main__ -       Precision         = 0.9217
+06/11/2026 13:59:15 - INFO - __main__ -       Recall            = 0.8512
+06/11/2026 13:59:15 - INFO - __main__ -       F1                = 0.8851
+06/11/2026 13:59:15 - INFO - __main__ -      ***************************
+06/11/2026 13:59:15 - INFO - __main__ -       IoU               = 0.2429
+06/11/2026 13:59:15 - INFO - __main__ -       MAR               = 6.6644
+06/11/2026 13:59:15 - INFO - __main__ -       MFR               = 4.2485
+06/11/2026 13:59:15 - INFO - __main__ -       IFA               = 3.2485
+06/11/2026 13:59:15 - INFO - __main__ -       Top_5%_accuracy   = 0.5350
+06/11/2026 13:59:15 - INFO - __main__ -       Top_10%_accuracy  = 0.6191
+06/11/2026 13:59:15 - INFO - __main__ -       Top_1_accuracy    = 0.4622
+06/11/2026 13:59:15 - INFO - __main__ -       Top_3_accuracy    = 0.6762
+06/11/2026 13:59:15 - INFO - __main__ -       Top_5_accuracy    = 0.7746
+06/11/2026 13:59:15 - INFO - __main__ -       Top_10_accuracy   = 0.8816

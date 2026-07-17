@@ -1,0 +1,38 @@
+[
+  {
+    "checkpoint": "graph_model/20260623_202838/checkpoint-best-func_f1.pt",
+    "threshold": 0.9629663825035095,
+    "threshold_meta": {
+      "metric": "f1",
+      "best_f1": 0.9274004683835753,
+      "num_samples": 18854,
+      "pos_ratio": 0.058290018033308584
+    },
+    "total": 18845,
+    "positive_total": 1036,
+    "accuracy": 0.9912974263730433,
+    "precision": 0.9476386036960985,
+    "recall": 0.890926640926641,
+    "f1": 0.9184079601990051,
+    "cwe_metrics_csv": "graph_model/20260623_202838/cwe_detection/checkpoint-best-func_f1.cwe_metrics.csv",
+    "predictions_csv": "graph_model/20260623_202838/cwe_detection/checkpoint-best-func_f1.predictions.csv"
+  },
+  {
+    "checkpoint": "graph_model/20260623_202838/checkpoint-best-ifa-top1-under-f1.pt",
+    "threshold": 0.9972882270812988,
+    "threshold_meta": {
+      "metric": "f1",
+      "best_f1": 0.8565697091268873,
+      "num_samples": 18854,
+      "pos_ratio": 0.058290018033308584
+    },
+    "total": 18845,
+    "positive_total": 1036,
+    "accuracy": 0.9857256566728575,
+    "precision": 0.9485380116959065,
+    "recall": 0.7828185328185329,
+    "f1": 0.8577472236911688,
+    "cwe_metrics_csv": "graph_model/20260623_202838/cwe_detection/checkpoint-best-ifa-top1-under-f1.cwe_metrics.csv",
+    "predictions_csv": "graph_model/20260623_202838/cwe_detection/checkpoint-best-ifa-top1-under-f1.predictions.csv"
+  }
+]
