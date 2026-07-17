@@ -78,24 +78,4 @@ python Entry/StagedBert_line_vul_graph.py \
 
 When `--eval_checkpoint` is provided, training is disabled automatically. Function and line thresholds are selected on the validation split before test evaluation.
 
-## Included results
-
-The repository contains two checkpoints from the `20260623_202838` run. The included test summaries report:
-
-| Checkpoint | Precision | Recall | Function F1 | Line IoU | IFA |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Best function F1 | 0.9476 | 0.8909 | 0.9184 | 0.2212 | 14.9401 |
-| Best ranking checkpoint under the F1 constraint | 0.9485 | 0.7828 | 0.8577 | 0.2212 | 9.3675 |
-
-The first checkpoint prioritizes function-level detection performance, while the second improves inspection effort as measured by IFA under the configured F1 constraint.
-
-## Evaluation metrics
-
-- **Precision / Recall / F1:** function-level vulnerability-detection metrics.
-- **IoU:** overlap between predicted and ground-truth vulnerable lines.
-- **Top-k accuracy:** whether a vulnerable line appears among the top-ranked lines.
-- **MAR:** mean average rank of vulnerable lines.
-- **MFR:** mean first rank of a vulnerable line.
-- **IFA:** initial false alarms before the first vulnerable line is found.
-
 
